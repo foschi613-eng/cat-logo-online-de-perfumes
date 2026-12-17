@@ -76,11 +76,14 @@
   const selo = (p) =>
     p.emBreve
       ? `<span class="selo breve">Em breve</span>`
+      : p.vendido
+      ? `<span class="selo esgotado">Vendido</span>`
       : p.disponivel === false
       ? `<span class="selo esgotado">Esgotado</span>`
       : p.destaque
       ? `<span class="selo">Destaque</span>`
       : "";
+  const ordem = (p) => (p.emBreve ? 2 : p.vendido || p.disponivel === false ? 1 : 0);
   const classeArte = (p) => (p.imagem ? " foto" : "");
 
   /* ---------- Filtros ---------- */
@@ -119,14 +122,16 @@
   function listar() {
     const itens = PRODUTOS.map((p, i) => [p, i])
       .filter(([p]) => passa(p))
-      .sort(([a], [b]) => Number(!!a.emBreve) - Number(!!b.emBreve));
+      .sort(([a], [b]) => ordem(a) - ordem(b));
     $("#grade").innerHTML = itens
       .map(([p, i]) => {
-        const fora = p.disponivel === false || p.emBreve;
+        const fora = p.disponivel === false || p.emBreve || p.vendido;
         const notas = ((p.notas && p.notas.topo) || p.ativos || []).slice(0, 3).map(esc).join(" · ");
         const pr = precos(p);
         const preco = p.emBreve
           ? "Em breve"
+          : p.vendido
+          ? "Vendido"
           : pr.length
           ? `${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
           : "<small>Consulte o valor</small>";
@@ -155,7 +160,7 @@
     if (i < 0) return fechar();
     const p = PRODUTOS[i];
     const n = p.notas || {};
-    const esgotado = p.disponivel === false;
+    const esgotado = p.disponivel === false || !!p.vendido;
     const camada = (titulo, legenda, lista) =>
       lista && lista.length
         ? `<div class="camada"><dt>${titulo}<small>${legenda}</small></dt><dd>${lista.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>`
@@ -192,7 +197,7 @@
   ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
-  ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
+  ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : p.vendido ? `<p class="aviso">Vendido. Consulte nova remessa.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
   ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${p.emBreve || esgotado ? "Avise-me quando chegar" : "Pedir pelo WhatsApp"}</a>` : ""}
 </div>`;
     if (!ficha.open) ficha.showModal();

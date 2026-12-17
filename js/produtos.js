@@ -29,6 +29,7 @@ const LOJA = {
    cor         cor do frasco ilustrado (usada quando não há foto)
    destaque    opcional — true mostra o selo "Destaque"
    emBreve     opcional — true mostra o selo "Em breve" (ainda não disponível)
+   vendido     opcional — true mostra o selo "Vendido" (já foi vendido)
    disponivel  opcional — false mostra "Esgotado"
 
    Notas e fotos: site oficial da Wepink (wepink.com.br), consultado em 17/12/2026.
@@ -163,6 +164,26 @@ const PRODUTOS = [
     tamanhos: [{ ml: 200 }],
     imagem: "img/heaven-pink-cream.webp",
     cor: "#f0a8c4"
+  },
+  {
+    id: "lion-noir",
+    nome: "Lion Noir",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Masculino",
+    familia: "Amadeirado Cítrico",
+    concentracao: "Desodorante Colônia",
+    frase: "Um corajoso bem-estar para encantar os sentidos.",
+    descricao: "Fragrância masculina intensa e refrescante: explosão cítrica com pimenta rosa, coração caloroso com jasmim e fundo doce e amadeirado.",
+    notas: {
+      topo: ["Toranja", "Limão", "Pimenta rosa"],
+      coracao: ["Gengibre", "Noz-moscada", "Jasmim"],
+      fundo: ["Cedro", "Vetiver", "Patchouli", "Sândalo", "Musk"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/lion-noir.webp",
+    cor: "#1b1917",
+    vendido: true
   },
   {
     id: "vf-golden",
