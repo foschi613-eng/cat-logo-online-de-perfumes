@@ -72,7 +72,16 @@
   const arte = (p, i, pre) =>
     p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">` : frasco(p, i, pre);
 
-  const menorPreco = (p) => Math.min(...(p.tamanhos || []).map((t) => t.preco));
+  const precos = (p) => (p.tamanhos || []).map((t) => t.preco).filter((v) => typeof v === "number");
+  const selo = (p) =>
+    p.emBreve
+      ? `<span class="selo breve">Em breve</span>`
+      : p.disponivel === false
+      ? `<span class="selo esgotado">Esgotado</span>`
+      : p.destaque
+      ? `<span class="selo">Destaque</span>`
+      : "";
+  const classeArte = (p) => (p.imagem ? " foto" : "");
 
   /* ---------- Filtros ---------- */
   function chips(el, opcoes, chave) {
@@ -102,34 +111,40 @@
     if (estado.familia !== "Todas" && p.familia !== estado.familia) return false;
     if (!estado.busca) return true;
     const n = p.notas || {};
-    const alvo = semAcento([p.nome, p.marca, p.familia, p.concentracao, ...(n.topo || []), ...(n.coracao || []), ...(n.fundo || [])].join(" "));
+    const alvo = semAcento([p.nome, p.marca, p.tipo, p.familia, p.concentracao, ...(n.topo || []), ...(n.coracao || []), ...(n.fundo || []), ...(p.ativos || [])].join(" "));
     return alvo.includes(estado.busca);
   }
 
   /* ---------- Grade ---------- */
   function listar() {
-    const itens = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => passa(p));
+    const itens = PRODUTOS.map((p, i) => [p, i])
+      .filter(([p]) => passa(p))
+      .sort(([a], [b]) => Number(!!a.emBreve) - Number(!!b.emBreve));
     $("#grade").innerHTML = itens
       .map(([p, i]) => {
-        const esgotado = p.disponivel === false;
-        const selo = esgotado ? `<span class="selo esgotado">Esgotado</span>` : p.destaque ? `<span class="selo">Destaque</span>` : "";
-        const notas = ((p.notas && p.notas.topo) || []).slice(0, 3).map(esc).join(" · ");
-        const varios = (p.tamanhos || []).length > 1;
+        const fora = p.disponivel === false || p.emBreve;
+        const notas = ((p.notas && p.notas.topo) || p.ativos || []).slice(0, 3).map(esc).join(" · ");
+        const pr = precos(p);
+        const preco = p.emBreve
+          ? "Em breve"
+          : pr.length
+          ? `${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
+          : "<small>Consulte o valor</small>";
         return `
-<a class="cartao${esgotado ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
-  <div class="cartao-arte">${selo}${arte(p, i)}</div>
+<a class="cartao${fora ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
+  <div class="cartao-arte${classeArte(p)}">${selo(p)}${arte(p, i)}</div>
   <div class="cartao-info">
-    <p class="cartao-marca">${esc(p.marca)}</p>
+    <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
     <h2 class="cartao-nome">${esc(p.nome)}</h2>
     <p class="cartao-meta">${esc(p.familia)} · ${esc(p.genero)}</p>
     <p class="cartao-notas">${notas}</p>
-    <p class="cartao-preco">${varios ? "<small>a partir de</small> " : ""}${brl.format(menorPreco(p))}</p>
+    <p class="cartao-preco">${preco}</p>
   </div>
 </a>`;
       })
       .join("");
     $("#vazio").hidden = itens.length > 0;
-    $("#contagem").textContent = itens.length === 1 ? "1 fragrância" : `${itens.length} fragrâncias`;
+    $("#contagem").textContent = itens.length === 1 ? "1 produto" : `${itens.length} produtos`;
   }
 
   /* ---------- Ficha do perfume ---------- */
@@ -146,27 +161,39 @@
         ? `<div class="camada"><dt>${titulo}<small>${legenda}</small></dt><dd>${lista.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>`
         : "";
     const tamanhos = (p.tamanhos || [])
-      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${brl.format(t.preco)}</strong></li>`)
+      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}</strong></li>`)
       .join("");
-    const pedido = linkWhats(`Olá! Tenho interesse no perfume ${p.nome}${p.marca ? " (" + p.marca + ")" : ""}.`);
+    const rotulo = [p.tipo, p.nome].filter(Boolean).join(" ");
+    const pedido = linkWhats(
+      p.emBreve || esgotado
+        ? `Olá! Quero ser avisado(a) quando chegar: ${rotulo}${p.marca ? " (" + p.marca + ")" : ""}.`
+        : `Olá! Tenho interesse em: ${rotulo}${p.marca ? " (" + p.marca + ")" : ""}.`
+    );
+    const temNotas = n.topo || n.coracao || n.fundo;
 
     $("#ficha-corpo").innerHTML = `
-<div class="ficha-arte" style="--cor:${esc(p.cor || "#c9a96e")}">${arte(p, i, "m")}</div>
+<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${arte(p, i, "m")}</div>
 <div class="ficha-texto">
-  <p class="cartao-marca">${esc(p.marca)}</p>
+  <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
   <h2 id="ficha-nome">${esc(p.nome)}</h2>
   <p class="cartao-meta">${[p.concentracao, p.familia, p.genero].filter(Boolean).map(esc).join(" · ")}</p>
+  ${p.frase ? `<p class="ficha-frase">${esc(p.frase)}</p>` : ""}
   <p class="ficha-descricao">${esc(p.descricao)}</p>
-  <h3>Pirâmide olfativa</h3>
+  ${
+    temNotas
+      ? `<h3>Pirâmide olfativa</h3>
   <dl class="piramide">
-    ${camada("Topo", "primeira impressão", n.topo)}
-    ${camada("Coração", "corpo da fragrância", n.coracao)}
+    ${camada("Topo", "notas de saída", n.topo)}
+    ${camada("Coração", "notas de corpo", n.coracao)}
     ${camada("Fundo", "o que permanece", n.fundo)}
-  </dl>
+  </dl>`
+      : ""
+  }
+  ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
-  ${esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
-  ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${esgotado ? "Avise-me quando chegar" : "Pedir pelo WhatsApp"}</a>` : ""}
+  ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
+  ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${p.emBreve || esgotado ? "Avise-me quando chegar" : "Pedir pelo WhatsApp"}</a>` : ""}
 </div>`;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0;

@@ -121,7 +121,13 @@ ul { list-style: none; }
   color: #fff; background: var(--ouro);
 }
 .selo.esgotado { color: var(--suave); background: rgba(255, 255, 255, 0.9); border: 1px solid var(--linha); }
-.indisponivel .cartao-arte svg, .indisponivel .cartao-arte img { opacity: 0.45; }
+.selo.breve { color: #fff; background: var(--texto); }
+.indisponivel .cartao-arte svg, .indisponivel .cartao-arte img { opacity: 0.5; }
+.cartao-arte.foto, .ficha-arte.foto { background: #fff; }
+.cartao-arte.foto { aspect-ratio: 1 / 1; border-bottom: 1px solid var(--linha); }
+.cartao-arte.foto img, .ficha-arte.foto img { object-fit: contain; }
+.cartao:hover .cartao-arte img { transform: scale(1.04); }
+.cartao-arte img { transition: transform 0.5s ease; }
 .cartao-info { display: flex; flex-direction: column; gap: 3px; padding: 14px 14px 16px; flex: 1; }
 .cartao-marca { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ouro); }
 .cartao-nome { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.25rem, 3.6vw, 1.55rem); line-height: 1.12; }
@@ -149,6 +155,11 @@ ul { list-style: none; }
 .ficha-arte svg { width: 190px; }
 .ficha-texto { padding: 26px clamp(20px, 5vw, 44px) 36px; }
 .ficha-texto h2 { margin: 6px 0; font-family: var(--serifa); font-weight: 400; font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.05; }
+.ficha-frase { margin-top: 14px; font-family: var(--serifa); font-style: italic; font-size: 1.3rem; line-height: 1.25; color: var(--ouro-claro); }
+.ativos { display: flex; flex-wrap: wrap; gap: 6px; }
+.ativos span { padding: 5px 12px; font-size: 0.82rem; border: 1px solid var(--linha); border-radius: 999px; background: var(--superficie-2); }
+.ficha-arte.foto { padding: 0; }
+.ficha-arte.foto img { max-height: 46dvh; }
 .ficha-descricao { margin-top: 16px; color: #4a433b; font-size: 1.02rem; }
 .ficha-texto h3 {
   margin: 30px 0 12px; padding-top: 22px; border-top: 1px solid var(--linha);
@@ -175,6 +186,7 @@ ul { list-style: none; }
   .ficha-corpo { grid-template-columns: 5fr 6fr; }
   .ficha-arte { position: sticky; top: 0; align-self: start; min-height: min(640px, 90dvh); }
   .ficha-arte svg { width: 230px; }
+  .ficha-arte.foto img { max-height: none; }
 }
 
 /* ---------- Rodapé ---------- */

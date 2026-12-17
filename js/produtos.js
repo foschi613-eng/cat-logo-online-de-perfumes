@@ -7,156 +7,181 @@ const LOJA = {
   assinatura: "Perfumaria",               // linha pequena abaixo do nome
   colecao: "2026",                        // aparece no topo: "Catálogo 2026"
   apresentacao:
-    "Uma seleção de perfumes escolhidos a dedo. Toque em uma fragrância para ver as notas, os tamanhos e os valores.",
+    "Body splashes e cuidados perfumados Wepink. Toque em um produto para ver as notas olfativas e os detalhes.",
   whatsapp: "",                           // só números, com DDI e DDD. Ex.: "5517999999999"
   instagram: "",                          // sem @. Ex.: "minhaloja"
   cidade: ""                              // Ex.: "Araçatuba · SP"
 };
 
-/* Cada perfume:
+/* Cada produto:
    id          identificador único, sem espaços (vira o link direto: .../#id)
    nome, marca
+   tipo        "Body Splash", "Body Cream", "Perfume"...
    genero      "Feminino" | "Masculino" | "Unissex"
-   familia     família olfativa (Floral, Amadeirado, Oriental, Cítrico, Fougère...)
-   concentracao "Eau de Parfum", "Eau de Toilette", "Parfum"...
+   familia     caminho olfativo
+   concentracao "Desodorante Colônia", "Eau de Parfum"...
+   frase       opcional — frase curta de destaque
    descricao   texto curto
-   notas       { topo: [...], coracao: [...], fundo: [...] }
-   tamanhos    [{ ml: 50, preco: 289.9 }, ...]
+   notas       opcional — { topo: [...], coracao: [...], fundo: [...] }
+   ativos      opcional — lista de ativos (para hidratantes)
+   tamanhos    [{ ml: 200, preco: 59.9 }] — sem "preco" aparece "Consulte"
+   imagem      opcional — caminho da foto, ex.: "img/heaven-pink.webp"
    cor         cor do frasco ilustrado (usada quando não há foto)
-   imagem      opcional — caminho da foto, ex.: "img/noite-ambar.jpg"
    destaque    opcional — true mostra o selo "Destaque"
+   emBreve     opcional — true mostra o selo "Em breve" (ainda não disponível)
    disponivel  opcional — false mostra "Esgotado"
+
+   Notas e fotos: site oficial da Wepink (wepink.com.br), consultado em 17/12/2026.
 */
 const PRODUTOS = [
   {
-    id: "noite-de-ambar",
-    nome: "Noite de Âmbar",
-    marca: "Exemplo",
+    id: "heaven-pink",
+    nome: "Heaven Pink",
+    marca: "Wepink",
+    tipo: "Body Splash",
     genero: "Feminino",
-    familia: "Oriental",
-    concentracao: "Eau de Parfum",
-    descricao: "Quente e envolvente, para noites longas. Abre luminoso e repousa em um âmbar cremoso.",
+    familia: "Floral Amadeirado",
+    concentracao: "Desodorante Colônia",
+    frase: "Uma nova atmosfera, a mesma essência.",
+    descricao: "Combina a luminosidade das frutas, a delicadeza de um bouquet floral e a cremosidade das madeiras e da baunilha.",
     notas: {
-      topo: ["Bergamota", "Pimenta rosa", "Pera"],
-      coracao: ["Jasmim", "Flor de laranjeira", "Íris"],
-      fundo: ["Âmbar", "Baunilha", "Patchouli"]
+      topo: ["Pêssego", "Pera", "Amora", "Mandarina", "Toranja"],
+      coracao: ["Lírio-do-vale", "Jasmim", "Rosa", "Flor de laranjeira", "Frésia", "Ylang-ylang", "Magnólia", "Tuberosa", "Peônia", "Violeta"],
+      fundo: ["Musk", "Cedro", "Sândalo", "Baunilha"]
     },
-    tamanhos: [{ ml: 50, preco: 289.9 }, { ml: 100, preco: 429.9 }],
-    cor: "#c98a4b",
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/heaven-pink.webp",
+    cor: "#e8a9bb",
     destaque: true
   },
   {
-    id: "jardim-branco",
-    nome: "Jardim Branco",
-    marca: "Exemplo",
-    genero: "Feminino",
-    familia: "Floral",
-    concentracao: "Eau de Parfum",
-    descricao: "Um buquê de flores brancas, limpo e elegante, com fundo de almíscar macio.",
-    notas: {
-      topo: ["Néroli", "Mandarina", "Folhas verdes"],
-      coracao: ["Tuberosa", "Gardênia", "Jasmim sambac"],
-      fundo: ["Almíscar", "Sândalo", "Cedro"]
-    },
-    tamanhos: [{ ml: 30, preco: 189.9 }, { ml: 75, preco: 339.9 }],
-    cor: "#d9cdb8"
-  },
-  {
-    id: "couro-e-fumo",
-    nome: "Couro & Fumo",
-    marca: "Exemplo",
-    genero: "Masculino",
-    familia: "Amadeirado",
-    concentracao: "Parfum",
-    descricao: "Denso e marcante. Couro macio, tabaco adocicado e madeiras escuras.",
-    notas: {
-      topo: ["Cardamomo", "Açafrão", "Toranja"],
-      coracao: ["Couro", "Folha de tabaco", "Lavanda"],
-      fundo: ["Oud", "Vetiver", "Fava tonka"]
-    },
-    tamanhos: [{ ml: 100, preco: 519.9 }],
-    cor: "#6b3f2a",
-    destaque: true
-  },
-  {
-    id: "costa-azul",
-    nome: "Costa Azul",
-    marca: "Exemplo",
-    genero: "Masculino",
-    familia: "Cítrico",
-    concentracao: "Eau de Toilette",
-    descricao: "Fresco e salgado, como brisa de fim de tarde. Ideal para o dia a dia.",
-    notas: {
-      topo: ["Limão siciliano", "Bergamota", "Notas marinhas"],
-      coracao: ["Alecrim", "Gerânio", "Sálvia"],
-      fundo: ["Ambroxan", "Cedro", "Almíscar branco"]
-    },
-    tamanhos: [{ ml: 60, preco: 219.9 }, { ml: 100, preco: 299.9 }],
-    cor: "#5f8fa8"
-  },
-  {
-    id: "figo-e-cedro",
-    nome: "Figo & Cedro",
-    marca: "Exemplo",
+    id: "heaven-blue",
+    nome: "Heaven Blue",
+    marca: "Wepink",
+    tipo: "Body Splash",
     genero: "Unissex",
-    familia: "Amadeirado",
-    concentracao: "Eau de Parfum",
-    descricao: "Verde, leitoso e seco ao mesmo tempo. Um amadeirado sereno e contemporâneo.",
+    familia: "Cítrico Aromático",
+    concentracao: "Desodorante Colônia",
+    frase: "Um convite divino.",
+    descricao: "Refrescante e sofisticado, traz paz e serenidade como uma sessão luxuosa no spa.",
     notas: {
-      topo: ["Folha de figueira", "Cassis", "Bergamota"],
-      coracao: ["Figo", "Leite de coco", "Violeta"],
-      fundo: ["Cedro", "Almíscar", "Vetiver"]
+      topo: ["Bergamota", "Menta", "Pimenta rosa", "Cedrato", "Gengibre"],
+      coracao: ["Néroli", "Cedro", "Canela", "Incenso", "Lírio-do-vale"],
+      fundo: ["Chá preto", "Âmbar", "Sândalo", "Musk"]
     },
-    tamanhos: [{ ml: 50, preco: 349.9 }, { ml: 100, preco: 499.9 }],
-    cor: "#8a9a6b"
+    tamanhos: [{ ml: 200, preco: 55 }],
+    imagem: "img/heaven-blue.webp",
+    cor: "#a9d8dc"
   },
   {
-    id: "rosa-de-inverno",
-    nome: "Rosa de Inverno",
-    marca: "Exemplo",
-    genero: "Feminino",
-    familia: "Floral",
-    concentracao: "Eau de Parfum",
-    descricao: "Rosa aveludada com um toque especiado e fundo de madeiras claras.",
-    notas: {
-      topo: ["Lichia", "Pimenta rosa", "Framboesa"],
-      coracao: ["Rosa damascena", "Peônia", "Magnólia"],
-      fundo: ["Incenso", "Madeira de cashmere", "Âmbar"]
-    },
-    tamanhos: [{ ml: 50, preco: 309.9 }],
-    cor: "#b0596a",
-    disponivel: false
-  },
-  {
-    id: "lavanda-real",
-    nome: "Lavanda Real",
-    marca: "Exemplo",
-    genero: "Masculino",
-    familia: "Fougère",
-    concentracao: "Eau de Toilette",
-    descricao: "Clássico de barbearia revisitado: lavanda limpa, ervas e um fundo quente de fava tonka.",
-    notas: {
-      topo: ["Lavanda", "Hortelã", "Bergamota"],
-      coracao: ["Gerânio", "Sálvia esclareia", "Canela"],
-      fundo: ["Fava tonka", "Musgo de carvalho", "Âmbar"]
-    },
-    tamanhos: [{ ml: 100, preco: 259.9 }],
-    cor: "#8478a8"
-  },
-  {
-    id: "baunilha-negra",
-    nome: "Baunilha Negra",
-    marca: "Exemplo",
+    id: "heaven-v",
+    nome: "Heaven V",
+    marca: "Wepink",
+    tipo: "Body Splash",
     genero: "Unissex",
-    familia: "Oriental",
-    concentracao: "Parfum",
-    descricao: "Baunilha escura e pouco doce, com rum, especiarias e resinas.",
+    familia: "Cítrico Aromático",
+    concentracao: "Desodorante Colônia",
+    frase: "A arte de transcender os sentidos.",
+    descricao: "Cítrico e aromático, abre com toranja e gengibre e repousa em âmbar, sândalo e musks.",
     notas: {
-      topo: ["Rum", "Canela", "Laranja amarga"],
-      coracao: ["Baunilha bourbon", "Orquídea", "Cacau"],
-      fundo: ["Benjoim", "Sândalo", "Âmbar"]
+      topo: ["Toranja", "Bergamota", "Gengibre", "Mandarina"],
+      coracao: ["Sementes de ambreta", "Vetiver", "Lírio-do-vale", "Íris", "Flor de laranjeira", "Cassis"],
+      fundo: ["Âmbar", "Sândalo", "Mix de musks", "Patchouli", "Ambroxan", "Cedro", "Vetiver"]
     },
-    tamanhos: [{ ml: 30, preco: 269.9 }, { ml: 50, preco: 389.9 }],
-    cor: "#3d2a22"
+    tamanhos: [{ ml: 200, preco: 55 }],
+    imagem: "img/heaven-v.webp",
+    cor: "#0f5a55"
+  },
+  {
+    id: "celebrate-life",
+    nome: "Celebrate Life",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Frutado Oriental",
+    concentracao: "Desodorante Colônia",
+    frase: "Celebre o extraordinário bem-estar.",
+    descricao: "Aroma doce e suave: começa fresco, com um toque vibrante de pimenta rosa, ganha um bouquet floral romântico e termina amadeirado e envolvente.",
+    notas: {
+      topo: ["Maçã", "Frésia", "Pimenta rosa"],
+      coracao: ["Lírio-do-vale", "Rosa", "Jasmim"],
+      fundo: ["Musk", "Madeiras de camurça", "Praline"]
+    },
+    tamanhos: [{ ml: 200, preco: 49 }],
+    imagem: "img/celebrate-life.webp",
+    cor: "#e9a3b0"
+  },
+  {
+    id: "lauv-green",
+    nome: "Lauv Green",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Unissex",
+    familia: "Cítrico Aromático Âmbar",
+    concentracao: "Desodorante Colônia",
+    frase: "O equilíbrio perfeito entre o frescor do cítrico e a profundidade amadeirada.",
+    descricao: "Cítrico e herbal na saída, com fundo de musgo de carvalho e cedro.",
+    notas: {
+      topo: ["Mandarina", "Gengibre", "Lavandin", "Sálvia"],
+      coracao: ["Lírio-do-vale", "Flor de laranjeira", "Cedro"],
+      fundo: ["Musgo de carvalho", "Cedro"]
+    },
+    tamanhos: [{ ml: 200, preco: 49 }],
+    imagem: "img/lauv-green.webp",
+    cor: "#17635c"
+  },
+  {
+    id: "perfect-pear",
+    nome: "Perfect Pear",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Floral Frutado",
+    concentracao: "Desodorante Colônia",
+    frase: "Refresque-se em doçura e leveza!",
+    descricao: "Frutado e leve, com pera e maçã verde na saída, coração floral e fundo macio de musk e sândalo.",
+    notas: {
+      topo: ["Pera", "Folhas de violeta", "Maçã verde"],
+      coracao: ["Lírio-do-vale", "Violeta", "Rosa damascena"],
+      fundo: ["Musk", "Patchouli", "Sândalo", "Âmbar"]
+    },
+    tamanhos: [{ ml: 200, preco: 49 }],
+    imagem: "img/perfect-pear.webp",
+    cor: "#f1dfa0"
+  },
+  {
+    id: "body-cream-heaven-pink",
+    nome: "Heaven Pink Body Cream",
+    marca: "Wepink",
+    tipo: "Body Cream",
+    genero: "Feminino",
+    familia: "Floral Amadeirado",
+    concentracao: "Loção Corporal Desodorante Hidratante",
+    frase: "Uma hidratação delicadamente majestosa.",
+    descricao: "Loção corporal que hidrata e perfuma, com a fragrância Heaven Pink.",
+    ativos: ["Vitamina E", "Ácido hialurônico", "Óleo de amêndoas", "Óleo de framboesa", "Óleo de algodão", "Extrato de rosa branca", "Extrato de lavanda", "Extrato de rosa mosqueta"],
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/heaven-pink-cream.webp",
+    cor: "#f0a8c4"
+  },
+  {
+    id: "vf-golden",
+    nome: "VF Golden",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Floral Oriental",
+    concentracao: "Desodorante Colônia",
+    frase: "Uma fragrância preciosa como ouro, que torna cada momento inesquecível.",
+    descricao: "Marcante: notas vibrantes de pimenta rosa e mandarina, a elegância do jasmim sambac e um final doce de praline com âmbar.",
+    notas: {
+      topo: ["Pimenta rosa", "Bergamota", "Mandarina"],
+      coracao: ["Jasmim sambac", "Lavanda", "Peônia"],
+      fundo: ["Âmbar", "Musk", "Praline"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/vf-golden.webp",
+    cor: "#d9a22e",
+    emBreve: true
   }
 ];
