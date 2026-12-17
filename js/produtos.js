@@ -251,6 +251,86 @@ const PRODUTOS = [
     emBreve: true
   },
   {
+    id: "vf",
+    nome: "VF Tradicional",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Floral Âmbar",
+    concentracao: "Desodorante Colônia",
+    frase: "Prolonga a sensação de bem-estar do banho e deixa a pele perfumada.",
+    descricao: "O VF original, da Virginia Fonseca: frutado e floral, com jasmim e tuberosa no coração e um fundo adocicado e elegante de âmbar e patchouli.",
+    notas: {
+      topo: ["Pera", "Flor de laranjeira"],
+      coracao: ["Jasmim", "Tuberosa"],
+      fundo: ["Âmbar", "Patchouli"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/vf.webp",
+    cor: "#e0457b",
+    emBreve: true
+  },
+  {
+    id: "lion-blanc",
+    nome: "Lion Blanc",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Masculino",
+    familia: "Âmbar Amadeirado",
+    concentracao: "Desodorante Colônia",
+    frase: "Um poderoso aroma para despertar sua energia marcante.",
+    descricao: "Amadeirado e elegante: abre com especiarias e cítricos, passa por lavanda e jasmim e termina doce e ambarado, com baunilha e fava tonka.",
+    notas: {
+      topo: ["Noz-moscada", "Cardamomo", "Notas cítricas"],
+      coracao: ["Lavanda", "Jasmim"],
+      fundo: ["Baunilha", "Âmbar", "Fava tonka"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/lion-blanc.webp",
+    cor: "#d9d7d2",
+    emBreve: true
+  },
+  {
+    id: "liberte-affair",
+    nome: "Liberté Affair",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Floral Frutado Amadeirado",
+    concentracao: "Desodorante Colônia",
+    frase: "O prazer de ser livre.",
+    descricao: "Floral frutado e envolvente: a suculência da framboesa, o romantismo da rosa e um fundo macio de sândalo, tonka e musk.",
+    notas: {
+      topo: ["Framboesa", "Pera", "Folhas verdes"],
+      coracao: ["Rosa Copenhagen", "Íris", "Flor de pêssego"],
+      fundo: ["Cedro", "Sândalo", "Tonka", "Musk"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/liberte-affair.webp",
+    cor: "#8c1d3f",
+    emBreve: true
+  },
+  {
+    id: "obsessed",
+    nome: "Obsessed",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Chypre Floral Amadeirado",
+    concentracao: "Desodorante Colônia",
+    frase: "Revele a ousadia de uma pele bem perfumada.",
+    descricao: "Sensual e marcante: um toque de cereja com notas cítricas, a nobreza da gardênia e a doçura de mel e caramelo.",
+    notas: {
+      topo: ["Laranja sanguínea", "Mandarina", "Cereja"],
+      coracao: ["Gardênia", "Mel", "Flor de laranjeira", "Pêssego", "Ylang-ylang"],
+      fundo: ["Patchouli", "Baunilha", "Caramelo", "Musk", "Cedro"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/obsessed.webp",
+    cor: "#7a1420",
+    emBreve: true
+  },
+  {
     id: "vf-golden-perfume",
     nome: "VF Golden Perfume",
     marca: "Wepink",
