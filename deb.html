@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Déb — teste de animações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/deb.css">
+<style>
+  :root { --fundo: #faf7f2; --texto: #1f1b17; --suave: #7a6f64; --linha: #e7dfd3; --rosa: #e98fa9; --rosa-claro: #fdeef2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font-family: Jost, system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 16px 190px; text-align: center; }
+  h1 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.9rem; margin: 0 0 8px; line-height: 1; }
+  h1 small { font-family: Jost, sans-serif; font-weight: 400; font-size: .9rem; color: var(--suave); margin-left: 8px; }
+  .topo { position: sticky; top: 0; z-index: 3; background: var(--fundo); padding: 6px 0 4px; }
+  .palco {
+    position: relative; display: flex; justify-content: center; align-items: flex-end;
+    height: min(40vh, 340px); margin: 0 auto; border: 1px solid var(--linha); border-radius: 22px;
+    background: radial-gradient(circle at 50% 38%, #fff 0, #fff 30%, var(--rosa-claro) 100%); overflow: hidden;
+  }
+  .palco .deb { --deb-h: min(36vh, 310px); cursor: pointer; }
+  .estado { margin: 8px 0 0; color: var(--suave); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+  .estado b { color: var(--texto); font-weight: 500; }
+  .botoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .botoes button {
+    font: inherit; font-size: 1rem; line-height: 1.2; padding: 8px 10px; border-radius: 16px; cursor: pointer;
+    border: 1.5px solid #f3c3d0; background: #fff; color: var(--texto); transition: background .15s, border-color .15s;
+  }
+  .botoes button:hover { background: var(--rosa-claro); }
+  .botoes button.ativo { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+  .botoes small { display: block; font-size: .74rem; color: var(--suave); }
+  .botoes button.ativo small { color: #fff; }
+  .nota { margin: 18px auto 0; max-width: 560px; color: var(--suave); font-size: .92rem; line-height: 1.5; text-align: left; padding-right: 150px; }
+  .canto { position: fixed; right: 6px; bottom: 0; z-index: 5; }
+  .canto .deb { --deb-h: 150px; cursor: pointer; }
+  .canto-rotulo {
+    position: fixed; right: 158px; bottom: 30px; z-index: 5; max-width: 140px; padding: 7px 11px; font-size: .8rem;
+    color: var(--suave); background: #fff; border: 1px solid var(--linha); border-radius: 12px; text-align: left;
+  }
+  @media (min-width: 720px) {
+    .botoes { grid-template-columns: repeat(4, 1fr); }
+    .palco { height: min(48vh, 400px); }
+    .palco .deb { --deb-h: min(44vh, 360px); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <h1>Déb <small>teste das animações</small></h1>
+    <div class="palco" id="palco"></div>
+    <p class="estado">Animação: <b id="nome-estado">parada</b></p>
+  </div>
+
+  <div class="botoes" id="botoes">
+    <button data-e="parada">Parada<small>pisca e borrifa sozinha</small></button>
+    <button data-e="ola">Olá!<small>acena falando</small></button>
+    <button data-e="acenar">Acenar<small>só o aceno</small></button>
+    <button data-e="falando">Falando<small>mexe a boca</small></button>
+    <button data-e="borrifar">Borrifar<small>perfume</small></button>
+    <button data-e="pensando">Pensando<small>procurando</small></button>
+    <button data-e="animada">Animada<small>compra / boa escolha</small></button>
+    <button data-e="obrigada">Obrigada<small>agradece</small></button>
+  </div>
+
+  <p class="nota">Toque nos botões para ver cada animação, ou na própria Déb para ela dar oi.
+    A Déb pequena, no canto de baixo, está no tamanho em que vai aparecer no catálogo.</p>
+</main>
+
+<div class="canto-rotulo">Tamanho real no catálogo</div>
+<div class="canto" id="canto"></div>
+
+<script src="js/deb.js"></script>
+<script>
+  var NOMES = { parada: "parada", ola: "olá!", acenar: "acenar", falando: "falando", borrifar: "borrifar",
+                pensando: "pensando", animada: "animada", obrigada: "obrigada" };
+  var deb = Deb.criar(document.getElementById("palco"));
+  var mini = Deb.criar(document.getElementById("canto"));
+  var botoes = document.querySelectorAll("#botoes button");
+  deb.aoMudar(function (e) {
+    document.getElementById("nome-estado").textContent = NOMES[e] || e;
+    botoes.forEach(function (b) { b.classList.toggle("ativo", b.dataset.e === e); });
+  });
+  botoes.forEach(function (b) {
+    b.addEventListener("click", function () { deb.estado(b.dataset.e); mini.estado(b.dataset.e); });
+  });
+  deb.elemento.addEventListener("click", function () { deb.estado("ola"); });
+  mini.elemento.addEventListener("click", function () { mini.estado("ola"); });
+  deb.estado("ola");
+</script>
+</body>
+</html>
