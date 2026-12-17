@@ -1,9 +1,9 @@
-/* Déb — personagem da assistente virtual (desenho e animações) */
+/* Déb — personagem da assistente virtual (arte original em vetor, recortada em partes e animada) */
 
 .deb {
-  --deb-h: 220px;
+  --deb-h: 420px;                                  /* altura do corpo inteiro */
   position: relative;
-  width: calc(var(--deb-h) * 400 / 360);
+  width: calc(var(--deb-h) * 830 / 1530);
   height: var(--deb-h);
   user-select: none;
   -webkit-user-select: none;
@@ -16,12 +16,17 @@
   inset: 0;
 }
 
-.deb-corpo svg {
+/* cada parte é uma camada própria: mover uma parte não redesenha as outras */
+.deb-g {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.deb-f {
+  position: absolute;
   display: block;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
-  filter: drop-shadow(0 5px 9px rgba(140, 70, 85, .16));
+  will-change: transform;
 }
 
 /* efeitos: brilhos, corações, névoa do perfume, balãozinho de pensamento */
@@ -32,7 +37,7 @@
   left: 0;
   top: 0;
   line-height: 1;
-  font-size: calc(var(--deb-h) * .1);
+  font-size: calc(var(--deb-h) * .058);
   transform: translate(-50%, -50%);
   animation: deb-sobe var(--dur, 1.2s) ease-out forwards;
   will-change: transform, opacity;
@@ -40,8 +45,8 @@
 .deb-p.brilho { color: #e2b453; text-shadow: 0 0 6px rgba(255, 226, 150, .9); }
 .deb-p.coracao { color: #f08aa6; }
 .deb-p.nevoa {
-  width: calc(var(--deb-h) * .05);
-  height: calc(var(--deb-h) * .05);
+  width: calc(var(--deb-h) * .03);
+  height: calc(var(--deb-h) * .03);
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #fff, #f9cfdc 70%);
   box-shadow: 0 0 8px rgba(249, 190, 208, .9);
@@ -61,12 +66,12 @@
 
 .deb-pensa {
   position: absolute;
-  left: 74%;
-  top: 3%;
+  left: 88%;
+  top: 7%;
   display: none;
   align-items: center;
-  gap: calc(var(--deb-h) * .022);
-  padding: calc(var(--deb-h) * .035) calc(var(--deb-h) * .05);
+  gap: calc(var(--deb-h) * .013);
+  padding: calc(var(--deb-h) * .021) calc(var(--deb-h) * .03);
   background: #fff;
   border: 1.5px solid #f3c3d0;
   border-radius: 999px;
@@ -84,8 +89,8 @@
 .deb-pensa::before { width: 26%; aspect-ratio: 1; left: -6%; bottom: -34%; }
 .deb-pensa::after { width: 14%; aspect-ratio: 1; left: -22%; bottom: -62%; }
 .deb-pensa i {
-  width: calc(var(--deb-h) * .032);
-  height: calc(var(--deb-h) * .032);
+  width: calc(var(--deb-h) * .019);
+  height: calc(var(--deb-h) * .019);
   border-radius: 50%;
   background: #e98fa9;
   animation: deb-ponto 1.2s ease-in-out infinite;
@@ -110,7 +115,7 @@
 /* ---------- Assistente em balões de fala ---------- */
 
 .deba {
-  --h: 150px;
+  --h: 176px;                                     /* altura visível da Déb no canto */
   position: fixed;
   right: max(4px, env(safe-area-inset-right));
   bottom: 0;
@@ -124,9 +129,9 @@
 }
 .deba > * { pointer-events: auto; }
 .deba [hidden] { display: none !important; }
-.deba .deb { --deb-h: var(--h); }
+.deba .deb { --deb-h: calc(var(--h) * 1.5); }
 .deba .deb-pensa { display: none !important; }
-.deba-deb { cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
+.deba-deb { height: var(--h); cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
 .deba-deb:focus-visible { outline: 2px solid #ef8fa6; outline-offset: -4px; }
 
 .deba-balao {
@@ -213,7 +218,7 @@
 .deba-rabo {
   display: block;
   position: absolute;
-  right: calc(var(--h) * .5);
+  right: calc(var(--h) * .38);
   bottom: -11px;
   width: 20px;
   height: 20px;
@@ -325,8 +330,8 @@
 /* balão de reação (estrela) */
 .deba-reacao {
   position: absolute;
-  right: calc(var(--h) * .9);
-  bottom: calc(var(--h) * .3);
+  right: calc(var(--h) * .82);
+  bottom: calc(var(--h) * .42);
   width: 104px;
   height: 104px;
   filter: drop-shadow(0 0 1.5px #e98fa9) drop-shadow(0 5px 8px rgba(140, 70, 85, .22));
@@ -360,7 +365,7 @@
 }
 
 @media (min-width: 720px) {
-  .deba { --h: 180px; right: 14px; }
+  .deba { --h: 206px; right: 14px; }
   .deba-balao { width: 370px; }
 }
 @media (prefers-reduced-motion: reduce) {
