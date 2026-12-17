@@ -34,15 +34,12 @@
   .botoes button.ativo { background: var(--rosa); border-color: var(--rosa); color: #fff; }
   .botoes small { display: block; font-size: .74rem; color: var(--suave); }
   .botoes button.ativo small { color: #fff; }
+  h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.5rem; margin: 22px 0 0; }
   .nota { margin: 18px auto 0; max-width: 560px; color: var(--suave); font-size: .92rem; line-height: 1.5; text-align: left; padding-right: 150px; }
-  .canto { position: fixed; right: 6px; bottom: 0; z-index: 5; }
-  .canto .deb { --deb-h: 150px; cursor: pointer; }
-  .canto-rotulo {
-    position: fixed; right: 158px; bottom: 30px; z-index: 5; max-width: 140px; padding: 7px 11px; font-size: .8rem;
-    color: var(--suave); background: #fff; border: 1px solid var(--linha); border-radius: 12px; text-align: left;
-  }
+  #baloes { grid-template-columns: 1fr; padding-right: 172px; }
   @media (min-width: 720px) {
     .botoes { grid-template-columns: repeat(4, 1fr); }
+    #baloes { grid-template-columns: repeat(3, 1fr); padding-right: 210px; }
     .palco { height: min(48vh, 400px); }
     .palco .deb { --deb-h: min(44vh, 360px); }
   }
@@ -67,29 +64,57 @@
     <button data-e="obrigada">Obrigada<small>agradece</small></button>
   </div>
 
-  <p class="nota">Toque nos botões, ou na própria Déb para ela dar oi.
-    A Déb pequena aqui ao lado está no tamanho do catálogo.</p>
+  <h2>Balões de fala</h2>
+  <div class="botoes" id="baloes">
+    <button data-b="convite">Convite<small>balão pequeno de chegada</small></button>
+    <button data-b="fala">Fala<small>apresentação e menu</small></button>
+    <button data-b="pensa">Pensamento<small>enquanto procura</small></button>
+    <button data-b="dica">Dica<small>balão amarelo</small></button>
+    <button data-b="reacao">Reação<small>estrela "Boa escolha!"</small></button>
+    <button data-b="produtos">Produtos<small>receita com cartões</small></button>
+    <button data-b="whats">WhatsApp<small>link da vendedora</small></button>
+    <button data-b="pergunta">Pergunta escrita<small>"tem heaven blue?"</small></button>
+  </div>
+
+  <p class="nota">A Déb do canto já funciona como no catálogo: toque nela para abrir a conversa,
+    escolha as opções ou escreva uma dúvida. Tocar no balão enquanto ela escreve mostra o texto todo.</p>
 </main>
 
-<div class="canto" id="canto"></div>
-
+<script src="js/produtos.js"></script>
 <script src="js/deb.js"></script>
+<script src="js/deb-assistente.js"></script>
 <script>
   var NOMES = { parada: "parada", ola: "olá!", acenar: "acenar", falando: "falando", borrifar: "borrifar",
                 pensando: "pensando", animada: "animada", obrigada: "obrigada" };
   var deb = Deb.criar(document.getElementById("palco"));
-  var mini = Deb.criar(document.getElementById("canto"));
+  var assist = DebAssistente.iniciar({ catalogo: "index.html" });
   var botoes = document.querySelectorAll("#botoes button");
   deb.aoMudar(function (e) {
     document.getElementById("nome-estado").textContent = NOMES[e] || e;
     botoes.forEach(function (b) { b.classList.toggle("ativo", b.dataset.e === e); });
   });
   botoes.forEach(function (b) {
-    b.addEventListener("click", function () { deb.estado(b.dataset.e); mini.estado(b.dataset.e); });
+    b.addEventListener("click", function () { deb.estado(b.dataset.e); });
   });
   deb.elemento.addEventListener("click", function () { deb.estado("ola"); });
-  mini.elemento.addEventListener("click", function () { mini.estado("ola"); });
   deb.estado("ola");
+
+  var BALOES = {
+    convite: function () { assist.fechar(); assist.convidar(); },
+    fala: function () { assist.executar("inicio"); },
+    pensa: function () {
+      assist.dizer({ pensando: "Hum… será que combina mais um cítrico ou um doce?", demora: 2600,
+        texto: "Para hoje eu receito um floral bem leve! 🌸", opcoes: [["Ver florais", "gosto:floral"], ["Voltar ao início", "inicio"]] });
+    },
+    dica: function () { assist.executar("dicas"); },
+    reacao: function () { assist.reagir("Boa escolha!"); assist.deb.estado("animada"); },
+    produtos: function () { assist.executar("gosto:floral"); },
+    whats: function () { assist.executar("vendedora"); },
+    pergunta: function () { assist.responder("tem heaven blue?"); }
+  };
+  document.querySelectorAll("#baloes button").forEach(function (b) {
+    b.addEventListener("click", function () { BALOES[b.dataset.b](); });
+  });
 </script>
 </body>
 </html>
