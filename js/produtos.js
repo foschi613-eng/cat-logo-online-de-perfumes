@@ -8,7 +8,10 @@ const LOJA = {
   colecao: "2026",                        // aparece no topo: "Catálogo 2026"
   apresentacao:
     "Body splashes e cuidados perfumados Wepink. Toque em um produto para ver as notas olfativas e os detalhes.",
-  whatsapp: "",                           // só números, com DDI e DDD. Ex.: "5517999999999"
+  whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
+  assistente: "Lis",                      // nome da assistente virtual (bonequinha do canto da tela)
+  pagamento: "",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
+  entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"
   cidade: ""                              // Ex.: "Araçatuba · SP"
 };
