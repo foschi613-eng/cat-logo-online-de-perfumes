@@ -31,9 +31,15 @@
   function rosto() {   // o que não existe na arte: boca aberta, olhos de alegria, rubor extra
     var f = A.folhas.cabeca, e = PV.olhoE, d = PV.olhoD;
     function feliz(c) { return 'M' + (c[0] - 40) + ' ' + (c[1] + 12) + ' Q' + c[0] + ' ' + (c[1] - 36) + ' ' + (c[0] + 40) + ' ' + (c[1] + 12); }
+    function fechado(c, s) {   // pálpebra fechada, com dois cílios no canto de fora (s = -1 esquerda, 1 direita)
+      var x = c[0] + s * 43, y = c[1] + 12;
+      return 'M' + (c[0] - 43) + ' ' + y + ' Q' + c[0] + ' ' + (c[1] + 42) + ' ' + (c[0] + 43) + ' ' + y +
+        'M' + x + ' ' + y + ' l' + (s * 13) + ' -4 M' + (x - s * 9) + ' ' + (y + 9) + ' l' + (s * 12) + ' 3';
+    }
     return '<svg class="deb-f" viewBox="' + f.join(" ") + '" style="left:' + pc(f[0], W) + ';top:' + pc(f[1], H) + ';width:' + pc(f[2], W) + ';height:' + pc(f[3], H) + '" aria-hidden="true" focusable="false">' +
       '<g data-j="corar" opacity="0" fill="#f58fa0"><ellipse cx="290" cy="487" rx="34" ry="15"/><ellipse cx="497" cy="487" rx="34" ry="15"/></g>' +
       '<g data-j="felizes" display="none" fill="none" stroke="#693534" stroke-width="10" stroke-linecap="round"><path d="' + feliz(e) + '"/><path d="' + feliz(d) + '"/></g>' +
+      '<g data-j="fechados" display="none" fill="none" stroke="#693534" stroke-width="8" stroke-linecap="round"><path d="' + fechado(e, -1) + '"/><path d="' + fechado(d, 1) + '"/></g>' +
       '<g data-j="boca" display="none">' +
         '<rect x="354" y="500" width="80" height="26" fill="#fce6d9"/>' +
         '<g data-j="boca-forma">' +
@@ -60,7 +66,9 @@
             folha("tampa") +
             grupo("bulbo", PV.bulbo, folha("bulbo")))) +
         folha("dedos")) +
-      grupo("bracoE", PV.bracoE, folha("bracoE")) +
+      grupo("bracoE", PV.bracoE,
+        folha("bracoE") +
+        grupo("anteE", PV.cotovelo, folha("anteE"))) +
       folha("mangaE"));
   }
 
@@ -70,28 +78,29 @@
     pulo: 0, incl: 0, esc: 0,
     cab: 0, caby: 0,
     be: 0, bex: 0, bey: 0, bes: 1,   // braço livre (à esquerda na tela): giro, deslize do ombro e esticada
+    bc: 0,                           // cotovelo do braço livre
     bd: 0, bdx: 0, bdy: 0,        // braço do frasco
     fr: 0, vira: 1, bulbo: 0,     // frasco: giro na mão, lado do bulbo (1 = original, -1 = virado) e aperto
     olhos: 1, boca: 0, corar: 0
   };
   var POSES = {
     parada: {},
-    falando: { bd: -5, be: 3 },
-    acenar: { be: 104, bex: -6, cab: -3, bd: -3 },
+    falando: { bd: -5, be: 3, bc: 7 },
+    acenar: { be: 40, bc: 77, cab: -3, bd: -3 },
     borrifar: { bd: -4, bdx: -40, fr: -60, vira: -1, cab: 3 },
     pensando: { cab: 6, be: -6, bd: 4 },
-    animada: { be: 122, bex: -6, bd: -17, corar: .5 },
+    animada: { be: 62, bc: 72, bd: -17, corar: .5 },
     obrigada: { be: -9, bd: 5, olhos: 0, corar: .6 }
   };
   POSES.ola = POSES.acenar;
-  var VELOC = { olhos: 42, boca: 30, pulo: 20, esc: 20, bulbo: 34, corar: 6, caby: 9, vira: 13, fr: 10, be: 9, bd: 9 };
+  var VELOC = { olhos: 42, boca: 30, pulo: 20, esc: 20, bulbo: 34, corar: 6, caby: 9, vira: 13, fr: 10, be: 9, bc: 10, bd: 9 };
   var OSCILA = {
-    parada: { cab: [1.3, .13], pulo: [5, .26], be: [1.6, .26], bd: [1.1, .2] },
-    falando: { cab: [1.8, .45], pulo: [4, .9], bd: [2.2, .7], be: [1.5, .4] },
-    acenar: { be: [15, 2.2], cab: [1.2, .6], pulo: [3, .5] },
+    parada: { cab: [1.3, .13], pulo: [5, .26], be: [1.6, .26], bc: [1.4, .2], bd: [1.1, .2] },
+    falando: { cab: [1.8, .45], pulo: [4, .9], bd: [2.2, .7], be: [1.5, .4], bc: [3.5, .7] },
+    acenar: { bc: [15, 2.2], be: [2.5, 2.2], cab: [1.2, .6], pulo: [3, .5] },
     borrifar: { cab: [.5, .2] },
     pensando: { cab: [1.5, .22], pulo: [3, .26] },
-    animada: { be: [11, 3], bd: [4, 3], cab: [1.8, 1.5] },
+    animada: { bc: [13, 3], be: [4, 3], bd: [4, 3], cab: [1.8, 1.5] },
     obrigada: {}
   };
   OSCILA.ola = OSCILA.acenar;
@@ -130,8 +139,8 @@
     function j(nome) { return raiz.querySelector('[data-j="' + nome + '"]'); }
     var el = {
       tudo: j("tudo"), cabeca: j("cabeca"), olhoE: j("olhoE"), olhoD: j("olhoD"),
-      bracoE: j("bracoE"), bracoD: j("bracoD"), maoD: j("maoD"), frasco: j("frasco"), bomba: j("bomba"), bulbo: j("bulbo"),
-      corar: j("corar"), felizes: j("felizes"), boca: j("boca"), bocaForma: j("boca-forma")
+      bracoE: j("bracoE"), anteE: j("anteE"), bracoD: j("bracoD"), maoD: j("maoD"), frasco: j("frasco"), bomba: j("bomba"), bulbo: j("bulbo"),
+      corar: j("corar"), felizes: j("felizes"), fechados: j("fechados"), boca: j("boca"), bocaForma: j("boca-forma")
     };
 
     var val = {}, alvoP = {}, amp = {}, ampAlvo = {}, freq = {}, k;
@@ -173,13 +182,16 @@
       el.tudo.style.transform = "translateY(" + px(v.pulo) + ") rotate(" + v.incl.toFixed(2) + "deg) scale(" + (1 - v.esc * .5).toFixed(4) + "," + (1 + v.esc).toFixed(4) + ")";
       el.cabeca.style.transform = "translateY(" + px(v.caby) + ") rotate(" + v.cab.toFixed(2) + "deg)";
       el.bracoE.style.transform = "translate(" + px(v.bex) + "," + px(v.bey) + ") rotate(" + v.be.toFixed(2) + "deg) scale(" + v.bes.toFixed(3) + ")";
+      el.anteE.style.transform = "rotate(" + v.bc.toFixed(2) + "deg)";
       el.bracoD.style.transform = el.maoD.style.transform = "translate(" + px(v.bdx) + "," + px(v.bdy) + ") rotate(" + v.bd.toFixed(2) + "deg)";
       el.frasco.style.transform = "rotate(" + v.fr.toFixed(2) + "deg)";
       el.bomba.style.transform = "scaleX(" + v.vira.toFixed(3) + ")";
       el.bulbo.style.transform = "scale(" + (1 - v.bulbo * .3).toFixed(3) + "," + (1 - v.bulbo * .42).toFixed(3) + ")";
 
       var feliz = olhoEstilo === "feliz" && v.olhos < .5;
-      var ey = feliz ? "scaleY(0)" : "scaleY(" + Math.max(.07, v.olhos).toFixed(3) + ")";
+      var fechado = !feliz && v.olhos < .22;            // quase fechado: troca o olho achatado pela pálpebra desenhada
+      var ey = (feliz || fechado) ? "scaleY(0)" : "scaleY(" + v.olhos.toFixed(3) + ")";
+      muda(el.fechados, "fc", fechado ? "inline" : "none", "display");
       muda(el.olhoE, "oe", ey, "style"); muda(el.olhoD, "od", ey, "style");
       muda(el.felizes, "fz", feliz ? "inline" : "none", "display");
       var aberta = v.boca > .07;
