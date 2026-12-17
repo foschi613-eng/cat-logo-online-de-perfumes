@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
   --fundo: #faf7f2;
   --superficie: #ffffff;
   --superficie-2: #f4eee5;
@@ -13,7 +14,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--fundo); }
 body {
   margin: 0;
   background: var(--fundo);
