@@ -16,7 +16,7 @@
 
   function iniciar(opc) {
     opc = opc || {};
-    var NOME = (window.LOJA && LOJA.assistente) || "Liz";
+    var NOME = (window.LOJA && LOJA.assistente) || "Béca";
     var catalogo = opc.catalogo || "";
     var whats = function (texto) {
       return LOJA.whatsapp ? "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(texto) : "";
@@ -167,7 +167,7 @@
       inicio: function (m) {
         dizer(Object.assign({
           pensar: false, anim: "ola",
-          texto: "Oi! Eu sou a " + NOME + ", a enfermeira dos perfumes da " + LOJA.nome + " 💕 Qual fragrância combina com você hoje? Posso te receitar o aroma perfeito!",
+          texto: "Oi! Eu sou a " + NOME + ", a enfermeira dos perfumes 💕 Que bom ter você aqui no " + LOJA.nome + "! Qual fragrância combina com você hoje? Posso te receitar o aroma perfeito!",
           opcoes: INICIO
         }, m));
       },
