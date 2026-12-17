@@ -293,10 +293,17 @@ const PRODUTOS = [
     marca: "Lab 8 Niche",
     tipo: "Perfume",
     genero: "Unissex",
-    familia: "",
-    concentracao: "Perfume compartilhável",
-    descricao: "Perfume da Lab 8, marca nacional que vem ganhando espaço. Notas e mais detalhes em breve.",
+    familia: "Cítrico Frutado",
+    concentracao: "Deo Parfum",
+    frase: "Energia que irradia, presença que marca.",
+    descricao: "Frutado tropical e cítrico luminoso: abre vibrante com manga e limão siciliano e fecha amadeirado, com oud e âmbar branco.",
+    notas: {
+      topo: ["Limão siciliano", "Manga", "Gengibre", "Frutas vermelhas"],
+      coracao: ["Flores brancas", "Cedro", "Cumarina"],
+      fundo: ["Agarwood (oud)", "Almíscar", "Âmbar branco", "Nagarmota"]
+    },
     tamanhos: [{ ml: 100 }],
+    imagem: "img/lab8-effervescent-summer.webp",
     cor: "#7fb6c9",
     emBreve: true
   },
@@ -308,9 +315,16 @@ const PRODUTOS = [
     genero: "Feminino",
     familia: "Floral",
     concentracao: "Eau de Toilette",
-    descricao: "Perfume floral da Aura Beauty, marca da Jade Picon. Notas e mais detalhes em breve.",
+    frase: "O despertar de uma deusa acontece quando o invisível perfuma.",
+    descricao: "O primeiro Eau de Toilette da Aura Beauty, marca da Jade Picon: abertura fresca, corpo de flores brancas e fundo amadeirado e adocicado.",
+    notas: {
+      topo: ["Neroli", "Bergamota", "Frutas vermelhas"],
+      coracao: ["Jasmim", "Tuberosa", "Flor de laranjeira"],
+      fundo: ["Musk", "Âmbar", "Gourmand"]
+    },
     tamanhos: [{ ml: 100 }],
-    cor: "#d8b7c9",
+    imagem: "img/aura-edt.webp",
+    cor: "#b9722c",
     emBreve: true
   }
 ];
