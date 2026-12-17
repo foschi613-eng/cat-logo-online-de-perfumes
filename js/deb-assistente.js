@@ -16,7 +16,7 @@
 
   function iniciar(opc) {
     opc = opc || {};
-    var NOME = (window.LOJA && LOJA.assistente) || "Lis";
+    var NOME = (window.LOJA && LOJA.assistente) || "Liz";
     var catalogo = opc.catalogo || "";
     var whats = function (texto) {
       return LOJA.whatsapp ? "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(texto) : "";

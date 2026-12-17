@@ -9,7 +9,7 @@ const LOJA = {
   apresentacao:
     "Body splashes e cuidados perfumados Wepink. Toque em um produto para ver as notas olfativas e os detalhes.",
   whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
-  assistente: "Lis",                      // nome da assistente virtual (a personagem do canto da tela)
+  assistente: "Liz",                      // nome da assistente virtual (a personagem do canto da tela)
   pagamento: "",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"
@@ -53,7 +53,7 @@ const PRODUTOS = [
       coracao: ["Lírio-do-vale", "Jasmim", "Rosa", "Flor de laranjeira", "Frésia", "Ylang-ylang", "Magnólia", "Tuberosa", "Peônia", "Violeta"],
       fundo: ["Musk", "Cedro", "Sândalo", "Baunilha"]
     },
-    tamanhos: [{ ml: 200 }],
+    tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/heaven-pink.webp",
     cor: "#e8a9bb",
     destaque: true
@@ -164,7 +164,7 @@ const PRODUTOS = [
     frase: "Uma hidratação delicadamente majestosa.",
     descricao: "Loção corporal que hidrata e perfuma, com a fragrância Heaven Pink.",
     ativos: ["Vitamina E", "Ácido hialurônico", "Óleo de amêndoas", "Óleo de framboesa", "Óleo de algodão", "Extrato de rosa branca", "Extrato de lavanda", "Extrato de rosa mosqueta"],
-    tamanhos: [{ ml: 200 }],
+    tamanhos: [{ ml: 200, preco: 85 }],
     imagem: "img/heaven-pink-cream.webp",
     cor: "#f0a8c4"
   },
