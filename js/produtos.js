@@ -9,7 +9,7 @@ const LOJA = {
   apresentacao:
     "Body splashes e cuidados perfumados Wepink. Toque em um produto para ver as notas olfativas e os detalhes.",
   whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
-  assistente: "Déb",                      // nome da assistente virtual (a personagem do canto da tela)
+  assistente: "Lis",                      // nome da assistente virtual (a personagem do canto da tela)
   pagamento: "",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"
