@@ -16,7 +16,7 @@
 
   function iniciar(opc) {
     opc = opc || {};
-    var NOME = "Déb";
+    var NOME = (window.LOJA && LOJA.assistente) || "Déb";
     var catalogo = opc.catalogo || "";
     var whats = function (texto) {
       return LOJA.whatsapp ? "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(texto) : "";
@@ -103,7 +103,7 @@
     async function dizer(m) {
       var id = ++vez;
       if (digitando) digitando = null;
-      balao.hidden = false; raiz.classList.add("aberta"); estado = "aberta";
+      balao.hidden = false; raiz.classList.add("aberta", "ativa"); estado = "aberta";
       elDeb.setAttribute("aria-expanded", "true");
       elExtra.innerHTML = ""; elOpcoes.innerHTML = ""; elExtra.classList.remove("entra"); elOpcoes.classList.remove("entra");
       elVoce.hidden = !m.voce; elVoce.textContent = m.voce ? "Você: " + m.voce : "";
@@ -297,13 +297,13 @@
       visto();
       if (estado === "aberta") return;
       if (!iniciou || estado === "convite") { iniciou = true; ACOES.inicio(); }
-      else { balao.hidden = false; raiz.classList.add("aberta"); estado = "aberta"; elDeb.setAttribute("aria-expanded", "true"); }
+      else { balao.hidden = false; raiz.classList.add("aberta", "ativa"); estado = "aberta"; elDeb.setAttribute("aria-expanded", "true"); }
       elDeb.setAttribute("aria-label", "Fechar a assistente virtual " + NOME);
     }
     function fechar() {
       vez++; digitando = null;
       if (estado === "convite") iniciou = false;
-      balao.hidden = true; raiz.classList.remove("aberta"); estado = "fechada";
+      balao.hidden = true; raiz.classList.remove("aberta", "ativa"); estado = "fechada";
       elDeb.setAttribute("aria-expanded", "false");
       elDeb.setAttribute("aria-label", "Abrir a assistente virtual " + NOME);
       deb.estado("parada");
@@ -312,7 +312,7 @@
       if (estado !== "fechada") return;
       var id = ++vez;
       estado = "convite";
-      balao.hidden = false; tipoBalao("convite");
+      balao.hidden = false; tipoBalao("convite"); raiz.classList.add("ativa");
       elVoce.hidden = true; elDica.hidden = true; elPontos.hidden = true; form.hidden = true;
       elExtra.innerHTML = ""; elOpcoes.innerHTML = "";
       deb.estado("ola");

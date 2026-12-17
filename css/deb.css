@@ -132,6 +132,9 @@
 .deba .deb { --deb-h: calc(var(--h) * 1.5); }
 .deba .deb-pensa { display: none !important; }
 .deba-deb { height: var(--h); cursor: pointer; border-radius: 24px; -webkit-tap-highlight-color: transparent; }
+/* No celular ela descansa menor, para não cobrir os produtos; cresce quando fala (classe "ativa"). */
+.deba-deb { transform-origin: 100% 100%; transform: scale(.72); transition: transform .3s cubic-bezier(.3, 1.35, .5, 1); }
+.deba.ativa .deba-deb { transform: none; }
 .deba-deb:focus-visible { outline: 2px solid #ef8fa6; outline-offset: -4px; }
 
 .deba-balao {
@@ -366,8 +369,10 @@
 
 @media (min-width: 720px) {
   .deba { --h: 206px; right: 14px; }
+  .deba-deb { transform: none; }
   .deba-balao { width: 370px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .deba-balao, .deba-extra.entra, .deba-opcoes.entra { animation: none; }
+  .deba-deb { transition: none; }
 }
