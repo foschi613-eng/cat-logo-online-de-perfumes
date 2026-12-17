@@ -123,14 +123,14 @@
     const itens = PRODUTOS.map((p, i) => [p, i])
       .filter(([p]) => passa(p))
       .sort(([a], [b]) => ordem(a) - ordem(b));
-    $("#grade").innerHTML = itens
+    const principais = itens.filter(([p]) => !p.emBreve);
+    const breve = itens.filter(([p]) => p.emBreve);
+    $("#grade").innerHTML = principais
       .map(([p, i]) => {
-        const fora = p.disponivel === false || p.emBreve || p.vendido;
+        const fora = p.disponivel === false || p.vendido;
         const notas = ((p.notas && p.notas.topo) || p.ativos || []).slice(0, 3).map(esc).join(" · ");
         const pr = precos(p);
-        const preco = p.emBreve
-          ? "Em breve"
-          : p.vendido
+        const preco = p.vendido
           ? "Vendido"
           : pr.length
           ? `${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
@@ -141,15 +141,30 @@
   <div class="cartao-info">
     <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
     <h2 class="cartao-nome">${esc(p.nome)}</h2>
-    <p class="cartao-meta">${esc(p.familia)} · ${esc(p.genero)}</p>
+    <p class="cartao-meta">${[p.familia, p.genero].filter(Boolean).map(esc).join(" · ")}</p>
     <p class="cartao-notas">${notas}</p>
     <p class="cartao-preco">${preco}</p>
   </div>
 </a>`;
       })
       .join("");
+    // "Em breve": seção separada no fim, com cartões menores
+    $("#grade-breve").innerHTML = breve
+      .map(
+        ([p, i]) => `
+<a class="cartao compacto" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
+  <div class="cartao-arte${classeArte(p)}">${arte(p, i)}</div>
+  <div class="cartao-info">
+    <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
+    <h3 class="cartao-nome">${esc(p.nome)}</h3>
+  </div>
+</a>`
+      )
+      .join("");
+    $("#breve").hidden = breve.length === 0;
+    $("#grade").hidden = principais.length === 0;
     $("#vazio").hidden = itens.length > 0;
-    $("#contagem").textContent = itens.length === 1 ? "1 produto" : `${itens.length} produtos`;
+    $("#contagem").textContent = principais.length === 1 ? "1 produto" : `${principais.length} produtos`;
   }
 
   /* ---------- Ficha do perfume ---------- */

@@ -136,6 +136,22 @@ ul { list-style: none; }
 .cartao-preco { margin-top: auto; padding-top: 12px; font-size: 1rem; font-weight: 400; color: var(--ouro-claro); }
 .cartao-preco small { font-size: 0.68rem; font-weight: 400; color: var(--suave); letter-spacing: 0.06em; }
 
+/* ---------- Em breve (menos destaque) ---------- */
+.breve { margin-top: clamp(44px, 8vw, 80px); padding-top: 26px; border-top: 1px solid var(--linha); }
+.breve[hidden], .grade[hidden] { display: none; }
+.breve-titulo { font-family: var(--serifa); font-weight: 400; font-size: 1.7rem; color: var(--suave); }
+.breve-texto { margin: 4px 0 18px; font-size: 0.86rem; color: var(--apagado); }
+.grade-breve { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 720px) { .grade-breve { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 1080px) { .grade-breve { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.cartao.compacto { background: transparent; opacity: 0.82; }
+.cartao.compacto:hover { opacity: 1; box-shadow: none; }
+.cartao.compacto .cartao-arte { aspect-ratio: 1 / 1; }
+.cartao.compacto .cartao-arte svg { width: 46%; }
+.cartao.compacto .cartao-info { padding: 8px 8px 10px; gap: 2px; }
+.cartao.compacto .cartao-marca { font-size: 0.52rem; letter-spacing: 0.16em; color: var(--apagado); }
+.cartao.compacto .cartao-nome { font-size: 1rem; line-height: 1.1; color: var(--suave); }
+
 /* ---------- Ficha ---------- */
 .ficha {
   width: min(960px, 100%); max-width: 100%; max-height: 100dvh; margin: auto; padding: 0;

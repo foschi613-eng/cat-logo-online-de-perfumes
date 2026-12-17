@@ -207,5 +207,110 @@ const PRODUTOS = [
     imagem: "img/vf-golden.webp",
     cor: "#d9a22e",
     emBreve: true
+  },
+
+  /* ---- Em breve: mais vendidos (pesquisa de 17/12/2026) ---- */
+  {
+    id: "obsessed-lovely",
+    nome: "Obsessed Lovely",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Frutado Floral",
+    concentracao: "Desodorante Colônia",
+    frase: "Uma declaração de amor em cada borrifada.",
+    descricao: "Apaixonantemente frutado, com o melhor da rosa e um fundo doce de baunilha e âmbar suave.",
+    notas: {
+      topo: ["Bergamota", "Pera", "Frutas vermelhas", "Figo leitoso"],
+      coracao: ["Rosa", "Incenso", "Acorde cremoso", "Magnólia"],
+      fundo: ["Âmbar suave", "Baunilha", "Musk", "Açúcar"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/obsessed-lovely.webp",
+    cor: "#e7a4b5",
+    emBreve: true
+  },
+  {
+    id: "fatal-black-for-her",
+    nome: "Fatal Black For Her",
+    marca: "Wepink",
+    tipo: "Body Splash",
+    genero: "Feminino",
+    familia: "Frutado Floral Oriental",
+    concentracao: "Desodorante Colônia",
+    frase: "Para mulheres memoráveis.",
+    descricao: "Um aroma moldado na beleza das flores, com uma aura doce de sedução.",
+    notas: {
+      topo: ["Bergamota", "Mandarina", "Ylang-ylang"],
+      coracao: ["Rosa", "Jasmim", "Flor de laranjeira"],
+      fundo: ["Baunilha", "Musk", "Âmbar"]
+    },
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/fatal-black-for-her.webp",
+    cor: "#2a2326",
+    emBreve: true
+  },
+  {
+    id: "vf-golden-perfume",
+    nome: "VF Golden Perfume",
+    marca: "Wepink",
+    tipo: "Perfume",
+    genero: "Feminino",
+    familia: "Floral Oriental",
+    concentracao: "Desodorante Colônia",
+    frase: "Uma fragrância tão preciosa quanto o ouro.",
+    descricao: "A versão perfume do VF Golden: vibrante e oriental, com coração floral e fundo doce e amadeirado.",
+    notas: {
+      topo: ["Pimenta rosa", "Bergamota", "Mandarina"],
+      coracao: ["Jasmim sambac", "Lavanda", "Peônia"],
+      fundo: ["Âmbar", "Musk", "Praline"]
+    },
+    tamanhos: [{ ml: 75 }],
+    imagem: "img/vf-golden-perfume.webp",
+    cor: "#d9a22e",
+    emBreve: true
+  },
+  {
+    id: "body-cream-vf-golden",
+    nome: "VF Golden Body Cream",
+    marca: "Wepink",
+    tipo: "Body Cream",
+    genero: "Feminino",
+    familia: "Floral Oriental",
+    concentracao: "Loção Corporal Desodorante Hidratante",
+    frase: "Celebre uma hidratação extraordinária!",
+    descricao: "Loção corporal que hidrata e nutre, com a fragrância VF Golden.",
+    ativos: ["Nano vitamina E", "Ácido hialurônico", "Óleo de amêndoas", "Óleo de linhaça dourada", "Óleo de macadâmia", "Extrato de jasmim", "Extrato de romã", "Extrato de lavanda"],
+    tamanhos: [{ ml: 200 }],
+    imagem: "img/vf-golden-cream.webp",
+    cor: "#e0b04a",
+    emBreve: true
+  },
+  // Outras marcas nacionais: dados básicos de lojas online; notas e foto oficiais ainda não conferidas
+  {
+    id: "lab8-effervescent-summer",
+    nome: "Effervescent Summer",
+    marca: "Lab 8 Niche",
+    tipo: "Perfume",
+    genero: "Unissex",
+    familia: "",
+    concentracao: "Perfume compartilhável",
+    descricao: "Perfume da Lab 8, marca nacional que vem ganhando espaço. Notas e mais detalhes em breve.",
+    tamanhos: [{ ml: 100 }],
+    cor: "#7fb6c9",
+    emBreve: true
+  },
+  {
+    id: "aura-beauty-edt",
+    nome: "Aura Eau de Toilette",
+    marca: "Aura Beauty",
+    tipo: "Perfume",
+    genero: "Feminino",
+    familia: "Floral",
+    concentracao: "Eau de Toilette",
+    descricao: "Perfume floral da Aura Beauty, marca da Jade Picon. Notas e mais detalhes em breve.",
+    tamanhos: [{ ml: 100 }],
+    cor: "#d8b7c9",
+    emBreve: true
   }
 ];
