@@ -1,5 +1,5 @@
-/* Déb — personagem da assistente virtual: arte original em vetor, recortada em partes (js/deb-arte.js)
-   e animada por código.
+/* Déb — personagem da assistente virtual: arte original em vetor, recortada em partes (js/deb-arte.js),
+   pintada em camadas de canvas e animada por código.
    Uso:  const deb = Deb.criar(elemento, { altura: 420 });
          deb.estado("acenar");   // parada | falando | acenar | ola | borrifar | pensando | animada | obrigada
          deb.falar(2500);        // fala por 2,5 s e volta a ficar parada
@@ -14,40 +14,76 @@
 
   /* ---------- montagem ---------- */
 
-  function instalaArte() {   // traçados compartilhados por todas as Débs da página
-    if (document.getElementById("deb-arte")) return;
-    var d = document.createElement("div");
-    d.innerHTML = '<svg id="deb-arte" xmlns="' + NS + '" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + A.defs + '</defs></svg>';
-    document.body.insertBefore(d.firstChild, document.body.firstChild);
-  }
+  /* A arte é pintada em <canvas>, uma camada por parte. Desenho vetorial solto na página seria recolorido
+     pelo modo escuro forçado de alguns navegadores (Samsung Internet); o que está num canvas eles não alteram. */
+
   function pc(v, t) { return (v / t * 100).toFixed(3) + "%"; }
-  function folha(nome) {
-    var f = A.folhas[nome];
-    return '<svg class="deb-f" viewBox="' + f.join(" ") + '" style="left:' + pc(f[0], W) + ';top:' + pc(f[1], H) + ';width:' + pc(f[2], W) + ';height:' + pc(f[3], H) + '" aria-hidden="true" focusable="false"><use href="#deb-f-' + nome + '"/></svg>';
-  }
-  function grupo(nome, pivo, dentro) {
-    return '<div class="deb-g" data-j="' + nome + '" style="transform-origin:' + pc(pivo[0], W) + ' ' + pc(pivo[1], H) + '">' + dentro + '</div>';
-  }
-  function rosto() {   // o que não existe na arte: boca aberta, olhos de alegria, rubor extra
-    var f = A.folhas.cabeca, e = PV.olhoE, d = PV.olhoD;
+  function caixa(f) { return 'left:' + pc(f[0], W) + ';top:' + pc(f[1], H) + ';width:' + pc(f[2], W) + ';height:' + pc(f[3], H); }
+
+  // o que não existe na arte: rubor extra, olhos de alegria, pálpebras fechadas, boca aberta
+  var EXTRA = (function () {
+    var e = PV.olhoE, d = PV.olhoD;
     function feliz(c) { return 'M' + (c[0] - 40) + ' ' + (c[1] + 12) + ' Q' + c[0] + ' ' + (c[1] - 36) + ' ' + (c[0] + 40) + ' ' + (c[1] + 12); }
     function fechado(c, s) {   // pálpebra fechada, com dois cílios no canto de fora (s = -1 esquerda, 1 direita)
       var x = c[0] + s * 43, y = c[1] + 12;
       return 'M' + (c[0] - 43) + ' ' + y + ' Q' + c[0] + ' ' + (c[1] + 42) + ' ' + (c[0] + 43) + ' ' + y +
         'M' + x + ' ' + y + ' l' + (s * 13) + ' -4 M' + (x - s * 9) + ' ' + (y + 9) + ' l' + (s * 12) + ' 3';
     }
-    return '<svg class="deb-f" viewBox="' + f.join(" ") + '" style="left:' + pc(f[0], W) + ';top:' + pc(f[1], H) + ';width:' + pc(f[2], W) + ';height:' + pc(f[3], H) + '" aria-hidden="true" focusable="false">' +
-      '<g data-j="corar" opacity="0" fill="#f58fa0"><ellipse cx="290" cy="487" rx="34" ry="15"/><ellipse cx="497" cy="487" rx="34" ry="15"/></g>' +
-      '<g data-j="felizes" display="none" fill="none" stroke="#693534" stroke-width="10" stroke-linecap="round"><path d="' + feliz(e) + '"/><path d="' + feliz(d) + '"/></g>' +
-      '<g data-j="fechados" display="none" fill="none" stroke="#693534" stroke-width="8" stroke-linecap="round"><path d="' + fechado(e, -1) + '"/><path d="' + fechado(d, 1) + '"/></g>' +
-      '<g data-j="boca" display="none">' +
-        '<rect x="354" y="500" width="80" height="26" fill="#fce6d9"/>' +
-        '<g data-j="boca-forma">' +
-          '<ellipse cx="394" cy="514" rx="19" ry="15" fill="#8a3b47" stroke="#693534" stroke-width="3.5"/>' +
-          '<ellipse cx="394" cy="523" rx="11" ry="6" fill="#ee8e9c"/>' +
-        '</g>' +
-      '</g>' +
-    '</svg>';
+    return {
+      corar: { f: [250, 466, 288, 42], d: '<g fill="#f58fa0"><ellipse cx="290" cy="487" rx="34" ry="15"/><ellipse cx="497" cy="487" rx="34" ry="15"/></g>' },
+      felizes: { f: [245, 394, 304, 46], d: '<g fill="none" stroke="#693534" stroke-width="10" stroke-linecap="round"><path d="' + feliz(e) + '"/><path d="' + feliz(d) + '"/></g>' },
+      fechados: { f: [230, 416, 334, 40], d: '<g fill="none" stroke="#693534" stroke-width="8" stroke-linecap="round"><path d="' + fechado(e, -1) + '"/><path d="' + fechado(d, 1) + '"/></g>' },
+      bocaFundo: { f: [354, 500, 80, 26], d: '<rect x="354" y="500" width="80" height="26" fill="#fce6d9"/>' },
+      bocaForma: { f: [370, 494, 48, 40], d: '<ellipse cx="394" cy="514" rx="19" ry="15" fill="#8a3b47" stroke="#693534" stroke-width="3.5"/><ellipse cx="394" cy="523" rx="11" ry="6" fill="#ee8e9c"/>' }
+    };
+  })();
+  function caixaDe(nome) { return A.folhas[nome] || EXTRA[nome].f; }
+  function conteudo(nome) { return A.folhas[nome] ? '<use href="#deb-f-' + nome + '"/>' : EXTRA[nome].d; }
+
+  // todas as partes lado a lado numa imagem só (uma "folha de figurinhas"), de onde cada camada é copiada
+  var FOLHA = (function () {
+    var nomes = Object.keys(A.folhas).concat(Object.keys(EXTRA));
+    nomes.sort(function (a, b) { return caixaDe(b)[3] - caixaDe(a)[3]; });
+    var pos = {}, x = 0, y = 0, alturaLinha = 0, larg = 0, LIM = 1500, FOLGA = 6;
+    nomes.forEach(function (n) {
+      var f = caixaDe(n);
+      if (x && x + f[2] > LIM) { x = 0; y += alturaLinha + FOLGA; alturaLinha = 0; }
+      pos[n] = [x, y]; x += f[2] + FOLGA; larg = Math.max(larg, x); alturaLinha = Math.max(alturaLinha, f[3]);
+    });
+    return { nomes: nomes, pos: pos, w: larg, h: y + alturaLinha };
+  })();
+  var imagens = {};   // altura em pixels -> promessa da imagem com todas as partes
+  function imagemDasPartes(alt) {
+    if (imagens[alt]) return imagens[alt];
+    var s = alt / H, svg = '<svg xmlns="' + NS + '" width="' + Math.ceil(FOLHA.w * s) + '" height="' + Math.ceil(FOLHA.h * s) + '" viewBox="0 0 ' + FOLHA.w + ' ' + FOLHA.h + '"><defs>' + A.defs + '</defs>';
+    FOLHA.nomes.forEach(function (n) {
+      var f = caixaDe(n), p = FOLHA.pos[n];
+      svg += '<svg x="' + p[0] + '" y="' + p[1] + '" width="' + f[2] + '" height="' + f[3] + '" viewBox="' + f.join(" ") + '" overflow="hidden">' + conteudo(n) + '</svg>';
+    });
+    svg += '</svg>';
+    return (imagens[alt] = new Promise(function (ok, falha) {
+      var url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), im = new Image();
+      im.onload = function () { URL.revokeObjectURL(url); ok(im); };
+      im.onerror = function () { URL.revokeObjectURL(url); delete imagens[alt]; falha(new Error("arte não carregou")); };
+      im.src = url;
+    }));
+  }
+  function instalaArte() {   // reserva: traçados na própria página, se a imagem das partes não puder ser usada
+    if (document.getElementById("deb-arte")) return;
+    var d = document.createElement("div");
+    d.innerHTML = '<svg id="deb-arte" xmlns="' + NS + '" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + A.defs + '</defs></svg>';
+    document.body.insertBefore(d.firstChild, document.body.firstChild);
+  }
+
+  function folha(nome, estilo) {
+    return '<canvas class="deb-f" data-f="' + nome + '" style="' + caixa(caixaDe(nome)) + (estilo || "") + '" aria-hidden="true"></canvas>';
+  }
+  function grupo(nome, pivo, dentro, estilo) {
+    return '<div class="deb-g" data-j="' + nome + '" style="transform-origin:' + pc(pivo[0], W) + ' ' + pc(pivo[1], H) + (estilo || "") + '">' + dentro + '</div>';
+  }
+  function rosto() {
+    return folha("corar", ";opacity:0") + folha("felizes", ";display:none") + folha("fechados", ";display:none") +
+      grupo("boca", [394, 514], folha("bocaFundo") + folha("bocaForma"), ";display:none");
   }
   function desenho() {
     return grupo("tudo", PV.pes,
@@ -125,7 +161,6 @@
 
   function criar(alvo, opc) {
     opc = opc || {};
-    instalaArte();
     var raiz = document.createElement("div");
     raiz.className = "deb";
     raiz.setAttribute("role", "img");
@@ -140,8 +175,37 @@
     var el = {
       tudo: j("tudo"), cabeca: j("cabeca"), olhoE: j("olhoE"), olhoD: j("olhoD"),
       bracoE: j("bracoE"), anteE: j("anteE"), bracoD: j("bracoD"), maoD: j("maoD"), frasco: j("frasco"), bomba: j("bomba"), bulbo: j("bulbo"),
-      corar: j("corar"), felizes: j("felizes"), fechados: j("fechados"), boca: j("boca"), bocaForma: j("boca-forma")
+      boca: j("boca")
     };
+    function f(nome) { return raiz.querySelector('[data-f="' + nome + '"]'); }
+    el.corar = f("corar"); el.felizes = f("felizes"); el.fechados = f("fechados"); el.bocaForma = f("bocaForma");
+
+    /* pinta as partes nos canvas, na resolução da tela */
+    var pintada = 0;
+    function pinta() {
+      var alt = Math.max(120, Math.round((raiz.offsetHeight || 300) * Math.min(window.devicePixelRatio || 1, 3)));
+      if (pintada && Math.abs(alt - pintada) / pintada < .12) return Promise.resolve();
+      pintada = alt;
+      var s = alt / H;
+      return imagemDasPartes(alt).then(function (im) {
+        if (pintada !== alt) return;
+        [].forEach.call(raiz.querySelectorAll("canvas[data-f]"), function (c) {
+          var n = c.getAttribute("data-f"), cx = caixaDe(n), p = FOLHA.pos[n];
+          c.width = Math.max(1, Math.round(cx[2] * s)); c.height = Math.max(1, Math.round(cx[3] * s));
+          c.getContext("2d").drawImage(im, p[0] * s, p[1] * s, cx[2] * s, cx[3] * s, 0, 0, c.width, c.height);
+        });
+      }).catch(function () {          // reserva: desenho vetorial na própria página
+        instalaArte();
+        [].forEach.call(raiz.querySelectorAll("canvas[data-f]"), function (c) {
+          var n = c.getAttribute("data-f"), d = document.createElement("div");
+          d.innerHTML = '<svg class="deb-f" data-f="' + n + '" viewBox="' + caixaDe(n).join(" ") + '" aria-hidden="true" focusable="false">' + conteudo(n) + '</svg>';
+          d.firstChild.style.cssText = c.style.cssText;
+          c.parentNode.replaceChild(d.firstChild, c);
+        });
+        el.corar = f("corar"); el.felizes = f("felizes"); el.fechados = f("fechados"); el.bocaForma = f("bocaForma");
+      });
+    }
+    var pronto = pinta();
 
     var val = {}, alvoP = {}, amp = {}, ampAlvo = {}, freq = {}, k;
     for (k in BASE) { val[k] = BASE[k]; alvoP[k] = BASE[k]; amp[k] = 0; ampAlvo[k] = 0; freq[k] = 1; }
@@ -160,11 +224,11 @@
     function muda(e, chave, valor, atributo) {
       if (visto[chave] === valor) return;
       visto[chave] = valor;
-      if (atributo === "style") e.style.transform = valor; else e.setAttribute(atributo, valor);
+      e.style[atributo] = valor;
     }
 
     var escala = 1, t0 = performance.now(), anterior = t0, quadroId = 0, ativo = true;
-    function mede() { escala = (raiz.clientHeight || 300) / H; }
+    function mede() { escala = (raiz.clientHeight || 300) / H; if (pintada) pinta(); }
     mede();
     window.addEventListener("resize", mede);
 
@@ -191,12 +255,12 @@
       var feliz = olhoEstilo === "feliz" && v.olhos < .5;
       var fechado = !feliz && v.olhos < .22;            // quase fechado: troca o olho achatado pela pálpebra desenhada
       var ey = (feliz || fechado) ? "scaleY(0)" : "scaleY(" + v.olhos.toFixed(3) + ")";
-      muda(el.fechados, "fc", fechado ? "inline" : "none", "display");
-      muda(el.olhoE, "oe", ey, "style"); muda(el.olhoD, "od", ey, "style");
-      muda(el.felizes, "fz", feliz ? "inline" : "none", "display");
+      muda(el.fechados, "fc", fechado ? "block" : "none", "display");
+      muda(el.olhoE, "oe", ey, "transform"); muda(el.olhoD, "od", ey, "transform");
+      muda(el.felizes, "fz", feliz ? "block" : "none", "display");
       var aberta = v.boca > .07;
-      muda(el.boca, "bc", aberta ? "inline" : "none", "display");
-      if (aberta) muda(el.bocaForma, "bf", "translate(394 514) scale(" + (.8 + v.boca * .25).toFixed(2) + " " + (.3 + v.boca * .75).toFixed(2) + ") translate(-394 -514)", "transform");
+      muda(el.boca, "bc", aberta ? "block" : "none", "display");
+      if (aberta) muda(el.bocaForma, "bf", "scale(" + (.8 + v.boca * .25).toFixed(2) + "," + (.3 + v.boca * .75).toFixed(2) + ")", "transform");
       muda(el.corar, "cr", Math.max(0, Math.min(1, v.corar)).toFixed(2), "opacity");
 
       atual.v = v;
@@ -373,7 +437,7 @@
       estado: estado,
       falar: falar,
       aoMudar: function (f) { ouvintes.push(f); },
-      pronto: Promise.resolve(),
+      pronto: pronto,
       destruir: function () {
         vez++; ativo = false;
         document.removeEventListener("visibilitychange", visivel);
