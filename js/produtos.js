@@ -56,7 +56,8 @@ const PRODUTOS = [
     tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/heaven-pink.webp",
     cor: "#e8a9bb",
-    destaque: true
+    destaque: true,
+    vendido: true
   },
   {
     id: "heaven-blue",
@@ -75,7 +76,8 @@ const PRODUTOS = [
     },
     tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/heaven-blue.webp",
-    cor: "#a9d8dc"
+    cor: "#a9d8dc",
+    vendido: true
   },
   {
     id: "heaven-v",
@@ -113,7 +115,8 @@ const PRODUTOS = [
     },
     tamanhos: [{ ml: 200, preco: 49 }],
     imagem: "img/celebrate-life.webp",
-    cor: "#e9a3b0"
+    cor: "#e9a3b0",
+    vendido: true
   },
   {
     id: "lauv-green",
