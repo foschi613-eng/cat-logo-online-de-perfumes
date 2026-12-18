@@ -1,5 +1,8 @@
 /* =====================================================================
-   DADOS DO CATÁLOGO — é só este arquivo que precisa ser editado.
+   DADOS DO CATÁLOGO.
+   Os produtos são gerenciados na planilha Google indicada em LOJA.planilha
+   (aba "Produtos"). A lista PRODUTOS abaixo é a reserva: aparece só quando a
+   planilha não responde, e empresta foto/cor aos produtos de mesmo código.
    ===================================================================== */
 
 const LOJA = {
@@ -10,6 +13,7 @@ const LOJA = {
     "Body splashes e cuidados perfumados Wepink. Toque em um produto para ver as notas olfativas e os detalhes.",
   whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
   assistente: "Béca",                     // nome da assistente virtual (a personagem do canto da tela)
+  planilha: "1DsQ00CadrqyRlPYGPifuzJhugApQqv00ptmkHhQGsUk", // planilha Google de onde vêm os produtos (vazio = usa a lista abaixo)
   pagamento: "",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"

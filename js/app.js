@@ -70,7 +70,20 @@
   }
 
   const arte = (p, i, pre) =>
-    p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy">` : frasco(p, i, pre);
+    p.imagem ? `<img src="${esc(p.imagem)}" alt="${esc(p.nome)}" loading="lazy" data-i="${i}">` : frasco(p, i, pre);
+  // Foto que não carrega (link errado na planilha, por exemplo): entra o frasco ilustrado
+  document.addEventListener(
+    "error",
+    (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== "IMG" || !img.dataset.i || !img.parentNode) return;
+      const i = +img.dataset.i, caixa = img.parentNode;
+      if (!PRODUTOS[i]) return;
+      caixa.classList.remove("foto");
+      img.outerHTML = frasco(PRODUTOS[i], i, "e" + (caixa.classList.contains("ficha-arte") ? "m" : ""));
+    },
+    true
+  );
 
   const precos = (p) => (p.tamanhos || []).map((t) => t.preco).filter((v) => typeof v === "number");
   const selo = (p) =>
@@ -101,8 +114,13 @@
   }
 
   const unicos = (campo) => [...new Set(PRODUTOS.map((p) => p[campo]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  chips($("#chips-genero"), ["Todos", ...unicos("genero")], "genero");
-  chips($("#chips-familia"), ["Todas", ...unicos("familia")], "familia");
+  function filtros() {
+    const generos = ["Todos", ...unicos("genero")], familias = ["Todas", ...unicos("familia")];
+    if (!generos.includes(estado.genero)) estado.genero = "Todos";
+    if (!familias.includes(estado.familia)) estado.familia = "Todas";
+    chips($("#chips-genero"), generos, "genero");
+    chips($("#chips-familia"), familias, "familia");
+  }
 
   $("#busca").addEventListener("input", (e) => {
     estado.busca = semAcento(e.target.value.trim());
@@ -238,6 +256,18 @@
   $("#fechar").addEventListener("click", fechar);
   window.addEventListener("hashchange", rota);
 
-  listar();
-  rota();
+  /* Monta (ou remonta, quando a planilha de produtos chega) filtros e grade. */
+  function atualizar() {
+    filtros();
+    listar();
+    if (!ficha.open) rota();
+  }
+  window.Catalogo = { atualizar };
+
+  if (window.Planilha && Planilha.esperar) {
+    $("#contagem").textContent = "Carregando produtos…";
+    Planilha.esperar.then(() => {
+      if (!$("#grade").children.length && !$("#grade-breve").children.length) atualizar();
+    });
+  } else atualizar();
 })();
