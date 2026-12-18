@@ -79,6 +79,13 @@
       if (!img || img.tagName !== "IMG" || !img.dataset.i || !img.parentNode) return;
       const i = +img.dataset.i, caixa = img.parentNode;
       if (!PRODUTOS[i]) return;
+      // uma falha de rede passageira não deve trocar a foto pelo desenho: tenta de novo uma vez
+      if (!img.dataset.tentou) {
+        img.dataset.tentou = "1";
+        const src = img.getAttribute("src");
+        setTimeout(() => { img.src = src + (src.includes("?") ? "&" : "?") + "r=" + Date.now(); }, 800);
+        return;
+      }
       caixa.classList.remove("foto");
       img.outerHTML = frasco(PRODUTOS[i], i, "e" + (caixa.classList.contains("ficha-arte") ? "m" : ""));
     },

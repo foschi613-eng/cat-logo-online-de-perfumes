@@ -147,10 +147,42 @@
       ["Ver disponíveis", "disponiveis"],
       ["Me ajude a escolher", "escolher"],
       ["Preços", "precos"],
-      ["O que é body splash?", "bodysplash"],
-      ["Pagamento e entrega", "pagamento"],
+      ["Novidades a caminho", "novidades"],
+      ["Curiosidades", "curiosidade"],
+      ["Mais dúvidas", "duvidas"],
       ["Falar com a vendedora", "vendedora"]
     ];
+    var DUVIDAS = [
+      ["O que é body splash?", "bodysplash"],
+      ["Perfume, colônia ou splash?", "concentracao"],
+      ["Topo, coração e fundo?", "piramide"],
+      ["Famílias olfativas", "familias"],
+      ["Nossas marcas", "marcas"],
+      ["Como fazer durar mais?", "dicas"],
+      ["Pagamento e entrega", "pagamento"],
+      ["Voltar ao início", "inicio"]
+    ];
+    var comNota = function (re) {
+      return ordenar(PRODUTOS.filter(function (p) { return re.test(textoDe(p)); })).slice(0, 4);
+    };
+    /* Curiosidades: [texto, regex de nota para mostrar produtos do catálogo que a têm (opcional)] */
+    var CURIOSIDADES = [
+      ["Todo perfume é uma pirâmide: as notas de topo são as primeiras que você sente e somem em minutos; as de coração aparecem depois; as de fundo são as que ficam na pele por horas.", null],
+      ["O oud, também chamado de agarwood, nasce de uma resina que a árvore Aquilaria produz para se proteger. É uma das matérias-primas mais caras da perfumaria e a marca dos perfumes árabes.", /oud|agarwood/],
+      ["A baunilha vem da vagem de uma orquídea! Ela deixa a fragrância cremosa, doce e aconchegante.", /baunilha/],
+      ["Neroli e flor de laranjeira vêm da mesma flor, a da laranjeira-amarga. O que muda é o jeito de extrair: um fica mais fresco, o outro mais doce.", /neroli|flor de laranjeira/],
+      ["O patchouli é uma folha da mesma família da hortelã e do manjericão. Na perfumaria ele traz um fundo terroso e amadeirado.", /patchouli/],
+      ["A fava tonka tem cheiro de baunilha com amêndoa e um toque de caramelo. É ela que deixa vários perfumes com aquele fundo viciante.", /tonka/],
+      ["Ambroxan é uma molécula que imita o âmbar cinzento, um ingrediente raríssimo do mar. Dá aquele rastro limpo e marcante.", /ambroxan/],
+      ["Não esfregue os pulsos depois de borrifar! O atrito esquenta a pele e faz as notas de topo evaporarem mais rápido.", null],
+      ["Depois de um tempo você deixa de sentir o próprio perfume. É o nariz se acostumando, mas quem está perto continua sentindo. Não precisa reaplicar toda hora!", null],
+      ["Banheiro não é o melhor lugar para guardar perfume: calor, vapor e luz alteram a fragrância. Prefira um lugar fresco e escuro.", null],
+      ["Pele hidratada segura melhor o cheiro. Por isso o body cream da mesma linha antes do splash faz a fragrância durar mais.", /cream|lotion|hidrat/],
+      ["Perfume compartilhável é aquele que não tem gênero: fica bonito em qualquer pessoa. Quem decide é o seu nariz!", /compartilhavel/],
+      ["Cada pele tem sua química: o mesmo perfume pode ficar mais doce em uma pessoa e mais fresco em outra. Por isso vale testar na sua.", null],
+      ["As notas gourmand lembram comida: caramelo, pralinê, açúcar, cacau. São as queridinhas de quem ama um cheiro doce.", /praline|caramelo|acucar|cacau/]
+    ];
+    var curIdx = Math.floor(Math.random() * CURIOSIDADES.length);
     var VOLTAR = [["Me ajude a escolher", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]];
     var fam = function (p) { return limpo(p.familia); };
     var fundo = function (p) { return limpo(((p.notas || {}).fundo || []).join(" ")); };
@@ -160,7 +192,8 @@
       fresco: ["Fresco e cítrico", function (p) { return /citric|aromatic/.test(fam(p)); }],
       amadeirado: ["Amadeirado", function (p) { return /amadeirad|ambar/.test(fam(p)); }],
       ele: ["Para ele", function (p) { return /masculino|unissex|compartilhavel/.test(limpo(p.genero)); }],
-      hidratante: ["Hidratante", function (p) { return /cream|hidratante/.test(limpo(p.tipo)); }]
+      hidratante: ["Hidratante", function (p) { return /cream|lotion|hidratante/.test(limpo(p.tipo)); }],
+      perfume: ["Perfume", function (p) { return /perfume/.test(limpo(p.tipo)); }]
     };
 
     var ACOES = {
@@ -202,14 +235,14 @@
         dizer(Object.assign({
           texto: "Body splash é uma fragrância leve para o corpo todo. Tem menos concentração que um perfume, por isso é mais suave, ótima para o dia a dia, e pode ser reaplicada ao longo do dia.",
           anim: "borrifar",
-          opcoes: [["Como fazer durar mais?", "dicas"], ["Ver disponíveis", "disponiveis"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Como fazer durar mais?", "dicas"], ["Perfume, colônia ou splash?", "concentracao"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       dicas: function (m) {
         dizer(Object.assign({
           tipo: "dica",
           texto: "Três cuidados para a fragrância durar mais:",
-          extra: '<ul class="deba-dicas"><li>Aplique logo após o banho, com a pele hidratada.</li><li>Borrife no pescoço, nos pulsos e atrás dos joelhos.</li><li>Use o hidratante da mesma linha antes do body splash.</li></ul>',
+          extra: '<ul class="deba-dicas"><li>Aplique logo após o banho, com a pele hidratada.</li><li>Borrife no pescoço, nos pulsos e atrás dos joelhos.</li><li>Use o hidratante da mesma linha antes do body splash.</li><li>Borrife também nas roupas e no cabelo: o tecido segura o cheiro por mais tempo.</li><li>Não esfregue os pulsos depois de borrifar.</li></ul>',
           opcoes: [["Ver hidratante", "gosto:hidratante"], ["Ver disponíveis", "disponiveis"], ["Voltar ao início", "inicio"]]
         }, m));
       },
@@ -220,6 +253,60 @@
         dizer(Object.assign({
           texto: linhas.length ? linhas.join("\n") : "Pagamento e entrega são combinados direto com a vendedora, do jeito que ficar melhor para você.",
           extra: botaoWhats("Combinar no WhatsApp", "Olá! Vi o catálogo e quero combinar pagamento e entrega."), opcoes: VOLTAR
+        }, m));
+      },
+      novidades: function (m) {
+        var n = ordenar(PRODUTOS.filter(function (p) { return p.emBreve; }));
+        var marcas = n.map(function (p) { return p.marca; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+        dizer(Object.assign(n.length ? {
+          anim: "animada",
+          texto: "Tem muita coisa chegando! São " + n.length + " novidades" + (marcas.length ? " de " + marcas.join(", ").replace(/, ([^,]*)$/, " e $1") : "") + ". Quer garantir a sua? Peça para a vendedora reservar.",
+          extra: cartoes(n.slice(0, 6)) + botaoWhats("Quero reservar", "Olá! Vi as novidades do catálogo e quero reservar um produto."),
+          opcoes: [["Ver disponíveis", "disponiveis"], ["Curiosidades", "curiosidade"], ["Voltar ao início", "inicio"]]
+        } : {
+          texto: "Por enquanto não tem novidade anunciada, mas sempre chega coisa nova. Fale com a vendedora!",
+          extra: botaoWhats("Chamar no WhatsApp", "Olá! Quando chegam novidades?"), opcoes: VOLTAR
+        }, m));
+      },
+      curiosidade: function (m) {
+        var c = CURIOSIDADES[curIdx % CURIOSIDADES.length]; curIdx++;
+        var prods = c[1] ? comNota(c[1]) : [];
+        dizer(Object.assign({
+          tipo: "dica", anim: "borrifar", pensar: false,
+          texto: c[0],
+          extra: prods.length ? '<p>No catálogo tem:</p>' + cartoes(prods) : "",
+          opcoes: [["Outra curiosidade", "curiosidade"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      duvidas: function (m) {
+        dizer(Object.assign({ pensar: false, texto: "Pode perguntar! Escolha um assunto ou escreva sua dúvida:", opcoes: DUVIDAS }, m));
+      },
+      concentracao: function (m) {
+        dizer(Object.assign({
+          texto: "A diferença está na quantidade de essência. Body splash é o mais leve, para borrifar no corpo todo e reaplicar. Desodorante colônia é mais concentrado e dura mais. Deo parfum, como os da Lab 8, tem ainda mais essência e alta fixação: poucas borrifadas bastam.",
+          opcoes: [["Ver perfumes", "gosto:perfume"], ["O que é body splash?", "bodysplash"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      piramide: function (m) {
+        dizer(Object.assign({
+          tipo: "dica",
+          texto: "Toda fragrância evolui na pele em três etapas:",
+          extra: '<ul class="deba-dicas"><li><b>Topo:</b> a primeira impressão, geralmente cítrica ou frutada. Dura poucos minutos.</li><li><b>Coração:</b> aparece depois e é a personalidade do perfume, muitas vezes floral.</li><li><b>Fundo:</b> madeiras, baunilha, âmbar e musk. É o que fica na pele por horas.</li></ul><p>Em cada produto do catálogo você vê as três!</p>',
+          opcoes: [["Famílias olfativas", "familias"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      familias: function (m) {
+        dizer(Object.assign({
+          texto: "As famílias olfativas agrupam perfumes parecidos:",
+          extra: '<ul class="deba-dicas"><li><b>Floral:</b> rosa, jasmim, flor de laranjeira. Romântico.</li><li><b>Frutado:</b> pera, frutas vermelhas, maçã. Alegre.</li><li><b>Oriental ou âmbar:</b> baunilha, âmbar, especiarias. Quente e envolvente.</li><li><b>Amadeirado:</b> cedro, sândalo, vetiver. Elegante.</li><li><b>Cítrico e aromático:</b> bergamota, limão, lavanda. Fresco.</li><li><b>Fougère e chipre:</b> clássicos, com lavanda, musgo e patchouli.</li></ul>',
+          opcoes: [["Me ajude a escolher", "escolher"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      marcas: function (m) {
+        dizer(Object.assign({
+          texto: "Aqui no " + LOJA.nome + " você encontra:",
+          extra: '<ul class="deba-dicas"><li><b>Wepink:</b> marca brasileira de body splashes, colônias e cremes perfumados, famosa pelos frascos rosa.</li><li><b>Lab 8:</b> perfumaria brasileira com deo parfums de alta fixação, nas linhas Essencial, Niche e Árabe.</li><li><b>Aura Beauty:</b> a marca de beleza da Jade Picon, com body splashes, lotions e perfumes inspirados em deusas.</li></ul><p>Somos revenda independente: os produtos são originais, das próprias marcas.</p>',
+          opcoes: [["Ver disponíveis", "disponiveis"], ["Novidades a caminho", "novidades"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       vendedora: function (m) {
@@ -241,7 +328,7 @@
         }, m));
       }
       dizer(Object.assign({
-        texto: "Minha receita para quem gosta de " + g[0].toLowerCase() + ":",
+        texto: chave === "perfume" ? "Os perfumes do catálogo:" : chave === "hidratante" ? "Para hidratar e perfumar:" : "Minha receita para quem gosta de " + g[0].toLowerCase() + ":",
         extra: cartoes(achados),
         opcoes: [["Outro tipo de cheiro", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]]
       }, m));
@@ -266,6 +353,13 @@
       [/amadeirad|madeira/, "gosto:amadeirado"],
       [/mascul|homem|marido|namorado|para ele/, "gosto:ele"],
       [/escolh|indica|sugest|presente/, "escolher"],
+      [/novidad|chegando|em breve|lancament|reserv/, "novidades"],
+      [/curios|sabia/, "curiosidade"],
+      [/marca|wepink|lab ?8|aura|original/, "marcas"],
+      [/coloni|parfum|concentra|diferenca/, "concentracao"],
+      [/piramide|notas de topo|topo e coracao/, "piramide"],
+      [/familia/, "familias"],
+      [/perfume/, "gosto:perfume"],
       [/comprar|quero|pedir|whats|vendedor|negoci|desconto/, "vendedora"]
     ];
     function responder(pergunta) {
@@ -316,7 +410,12 @@
       elVoce.hidden = true; elDica.hidden = true; elPontos.hidden = true; form.hidden = true;
       elExtra.innerHTML = ""; elOpcoes.innerHTML = "";
       deb.estado("ola");
-      escreve("Oi! Sou a " + NOME + " 💕 Posso ajudar você a escolher?", id);
+      var CONVITES = [
+        "Oi! Sou a " + NOME + " 💕 Posso ajudar você a escolher?",
+        "Oi! Sou a " + NOME + " 💕 Quer saber uma curiosidade sobre perfumes?",
+        "Oi! Sou a " + NOME + " 💕 Tem novidade chegando, quer ver?"
+      ];
+      escreve(CONVITES[Math.floor(Math.random() * CONVITES.length)], id);
     }
 
     elDeb.addEventListener("click", function () { estado === "aberta" ? fechar() : abrir(); });
