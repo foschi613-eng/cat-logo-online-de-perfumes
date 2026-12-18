@@ -10,7 +10,7 @@ const LOJA = {
   assinatura: "Perfumaria",               // linha pequena abaixo do nome
   colecao: "2026",                        // aparece no topo: "Catálogo 2026"
   apresentacao:
-    "Body splashes e cuidados perfumados. Toque em um produto para ver as notas olfativas e os detalhes.",
+    "Explore as notas de cada perfume e encontre o aroma que é a sua cara.",
   whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
   assistente: "Béca",                     // nome da assistente virtual (a personagem do canto da tela)
   planilha: "1DsQ00CadrqyRlPYGPifuzJhugApQqv00ptmkHhQGsUk", // planilha Google de onde vêm os produtos (vazio = usa a lista abaixo)
