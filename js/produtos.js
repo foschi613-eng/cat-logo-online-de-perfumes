@@ -117,10 +117,9 @@ const PRODUTOS = [
       coracao: ["Lírio-do-vale", "Rosa", "Jasmim"],
       fundo: ["Musk", "Madeiras de camurça", "Praline"]
     },
-    tamanhos: [{ ml: 200, preco: 49 }],
+    tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/celebrate-life.webp",
-    cor: "#e9a3b0",
-    vendido: true
+    cor: "#e9a3b0"
   },
   {
     id: "lauv-green",
@@ -210,10 +209,9 @@ const PRODUTOS = [
       coracao: ["Jasmim sambac", "Lavanda", "Peônia"],
       fundo: ["Âmbar", "Musk", "Praline"]
     },
-    tamanhos: [{ ml: 200 }],
+    tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/vf-golden.webp",
-    cor: "#d9a22e",
-    emBreve: true
+    cor: "#d9a22e"
   },
 
   /* ---- Em breve: mais vendidos (pesquisa de 17/12/2026) ---- */
@@ -272,10 +270,9 @@ const PRODUTOS = [
       coracao: ["Jasmim", "Tuberosa"],
       fundo: ["Âmbar", "Patchouli"]
     },
-    tamanhos: [{ ml: 200 }],
+    tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/vf.webp",
-    cor: "#e0457b",
-    emBreve: true
+    cor: "#e0457b"
   },
   {
     id: "lion-blanc",
@@ -332,10 +329,9 @@ const PRODUTOS = [
       coracao: ["Gardênia", "Mel", "Flor de laranjeira", "Pêssego", "Ylang-ylang"],
       fundo: ["Patchouli", "Baunilha", "Caramelo", "Musk", "Cedro"]
     },
-    tamanhos: [{ ml: 200 }],
+    tamanhos: [{ ml: 200, preco: 55 }],
     imagem: "img/obsessed.webp",
-    cor: "#7a1420",
-    emBreve: true
+    cor: "#7a1420"
   },
   {
     id: "vf-golden-perfume",
