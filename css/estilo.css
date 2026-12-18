@@ -13,6 +13,14 @@
   --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* Tema escuro do aparelho: a página continua clara.
+   O <meta name="color-scheme" content="light dark"> avisa o navegador (Samsung Internet) de que a página
+   cuida do tema por conta própria, para ele não escurecer tudo; aqui o "tema escuro" repete as cores claras. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: only light; }
+  html, body { background: var(--fundo); color: var(--texto); }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--fundo); }
 body {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Béca — teste de animações</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/deb.css">
 <style>
   :root { color-scheme: only light; --fundo: #faf7f2; --texto: #1f1b17; --suave: #7a6f64; --linha: #e7dfd3; --rosa: #e98fa9; --rosa-claro: #fdeef2; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: only light; } html, body { background: var(--fundo); color: var(--texto); } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--fundo); color: var(--texto); font-family: Jost, system-ui, sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 14px 16px 190px; text-align: center; }
