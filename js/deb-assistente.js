@@ -159,7 +159,7 @@
       floral: ["Floral", function (p) { return /floral/.test(fam(p)); }],
       fresco: ["Fresco e cítrico", function (p) { return /citric|aromatic/.test(fam(p)); }],
       amadeirado: ["Amadeirado", function (p) { return /amadeirad|ambar/.test(fam(p)); }],
-      ele: ["Para ele", function (p) { return /masculino|unissex/.test(limpo(p.genero)); }],
+      ele: ["Para ele", function (p) { return /masculino|unissex|compartilhavel/.test(limpo(p.genero)); }],
       hidratante: ["Hidratante", function (p) { return /cream|hidratante/.test(limpo(p.tipo)); }]
     };
 

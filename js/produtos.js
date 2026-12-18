@@ -10,7 +10,7 @@ const LOJA = {
   assinatura: "Perfumaria",               // linha pequena abaixo do nome
   colecao: "2026",                        // aparece no topo: "Catálogo 2026"
   apresentacao:
-    "Body splashes e cuidados perfumados Wepink. Toque em um produto para ver as notas olfativas e os detalhes.",
+    "Body splashes e cuidados perfumados. Toque em um produto para ver as notas olfativas e os detalhes.",
   whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
   assistente: "Béca",                     // nome da assistente virtual (a personagem do canto da tela)
   planilha: "1DsQ00CadrqyRlPYGPifuzJhugApQqv00ptmkHhQGsUk", // planilha Google de onde vêm os produtos (vazio = usa a lista abaixo)
@@ -24,7 +24,7 @@ const LOJA = {
    id          identificador único, sem espaços (vira o link direto: .../#id)
    nome, marca
    tipo        "Body Splash", "Body Cream", "Perfume"...
-   genero      "Feminino" | "Masculino" | "Unissex"
+   genero      "Feminino" | "Masculino" | "Compartilhável"
    familia     caminho olfativo
    concentracao "Desodorante Colônia", "Eau de Parfum"...
    frase       opcional — frase curta de destaque
@@ -68,7 +68,7 @@ const PRODUTOS = [
     nome: "Heaven Blue",
     marca: "Wepink",
     tipo: "Body Splash",
-    genero: "Unissex",
+    genero: "Compartilhável",
     familia: "Cítrico Aromático",
     concentracao: "Desodorante Colônia",
     frase: "Um convite divino.",
@@ -88,7 +88,7 @@ const PRODUTOS = [
     nome: "Heaven V",
     marca: "Wepink",
     tipo: "Body Splash",
-    genero: "Unissex",
+    genero: "Compartilhável",
     familia: "Cítrico Aromático",
     concentracao: "Desodorante Colônia",
     frase: "A arte de transcender os sentidos.",
@@ -126,7 +126,7 @@ const PRODUTOS = [
     nome: "Lauv Green",
     marca: "Wepink",
     tipo: "Body Splash",
-    genero: "Unissex",
+    genero: "Compartilhável",
     familia: "Cítrico Aromático Âmbar",
     concentracao: "Desodorante Colônia",
     frase: "O equilíbrio perfeito entre o frescor do cítrico e a profundidade amadeirada.",
@@ -375,7 +375,7 @@ const PRODUTOS = [
     nome: "Effervescent Summer",
     marca: "Lab 8 Niche",
     tipo: "Perfume",
-    genero: "Unissex",
+    genero: "Compartilhável",
     familia: "Cítrico Frutado",
     concentracao: "Deo Parfum",
     frase: "Energia que irradia, presença que marca.",
