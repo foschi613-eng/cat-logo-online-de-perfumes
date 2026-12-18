@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste de modo escuro</title>
+<link rel="stylesheet" href="css/deb.css">
+<style>
+  /* Página de diagnóstico: mostra a mesma coisa feita de várias formas, para ver o que o navegador escurece. */
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 8px; background: #faf7f2; color: #1f1b17; font: 12px/1.25 system-ui, sans-serif; }
+  h1 { font-size: 13px; margin: 0 0 4px; }
+  #info { margin: 0 0 6px; font-size: 10.5px; word-break: break-all; }
+  .linha { display: grid; gap: 5px; margin-bottom: 6px; }
+  .a { grid-template-columns: repeat(5, 1fr); }
+  .b { grid-template-columns: repeat(4, 1fr); }
+  .cx { position: relative; border: 1px solid #c9b79a; border-radius: 6px; overflow: hidden; text-align: center; }
+  .a .cx { height: 150px; }
+  .a .cx > img, .a .cx > canvas, .a .cx > .fundo-img { position: absolute; left: 50%; top: 4px; width: 70px; height: 129px; margin-left: -35px; }
+  .a .cx .deb { --deb-h: 129px; position: absolute; left: 50%; top: 4px; margin-left: -35px; }
+  .n { position: absolute; left: 0; right: 0; bottom: 0; font-weight: 700; font-size: 11px; background: #1f1b17; color: #faf7f2; }
+  .b .cx { height: 62px; }
+  .b .cx > canvas, .b .cx > svg, .b .cx > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .t { position: absolute; left: 0; right: 0; top: 6px; font-size: 13px; font-weight: 600; color: #1f1b17; }
+  .t i { font-style: normal; color: #d9577a; }
+  .p1 { background-color: #faf7f2; }
+  .p2 { background: linear-gradient(#faf7f2, #faf7f2); }
+  .p8 { background-color: #faf7f2; color-scheme: only light; forced-color-adjust: none; }
+  /* 9: cores escritas ao contrário e desinvertidas por filtro (se sair claro, dá para manter o site claro) */
+  .p9 { background-color: #050810; filter: invert(1); }
+  .p9 .t { color: #e0e4e8; } .p9 .t i { color: #26a885; }
+  .p10 { background-color: #050810; }
+  .p10 .t { color: #e0e4e8; } .p10 .t i { color: #26a885; }
+</style>
+</head>
+<body>
+<h1>Teste de modo escuro — tire um print desta tela inteira</h1>
+<p id="info"></p>
+
+<div class="linha a">
+  <div class="cx"><div id="a1"></div><span class="n">1 atual</span></div>
+  <div class="cx"><img id="a2" alt=""><span class="n">2 img svg</span></div>
+  <div class="cx"><img id="a3" alt=""><span class="n">3 img png</span></div>
+  <div class="cx"><canvas id="a4" width="210" height="387"></canvas><span class="n">4 canvas</span></div>
+  <div class="cx"><div class="fundo-img" id="a5"></div><span class="n">5 fundo</span></div>
+</div>
+
+<div class="linha b">
+  <div class="cx p1"><span class="t">Aa <i>rosa</i></span><span class="n">1 cor</span></div>
+  <div class="cx p2"><span class="t">Aa <i>rosa</i></span><span class="n">2 degradê</span></div>
+  <div class="cx" id="b3"><span class="t">Aa <i>rosa</i></span><span class="n">3 fundo png</span></div>
+  <div class="cx"><canvas id="b4" width="8" height="8"></canvas><span class="t">Aa <i>rosa</i></span><span class="n">4 canvas</span></div>
+  <div class="cx"><svg viewBox="0 0 8 8" preserveAspectRatio="none"><rect width="8" height="8" fill="#faf7f2"/></svg><span class="t">Aa <i>rosa</i></span><span class="n">5 svg</span></div>
+  <div class="cx"><img id="b6" alt=""><span class="t">Aa <i>rosa</i></span><span class="n">6 img</span></div>
+  <div class="cx"><canvas id="b7" width="240" height="124"></canvas><span class="n">7 tudo canvas</span></div>
+  <div class="cx p8"><span class="t">Aa <i>rosa</i></span><span class="n">8 só claro</span></div>
+  <div class="cx p9"><span class="t">Aa <i>rosa</i></span></div>
+  <div class="cx p10"><span class="t">Aa <i>verde</i></span><span class="n">10 já escuro</span></div>
+  <div class="cx"><iframe id="b11" title="" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
+  <div class="cx" style="background:#fff"><span class="t" style="color:#000">Aa preto</span><span class="n">12 branco</span></div>
+</div>
+<p style="margin:0;font-size:10.5px">9 = caixa sem etiqueta ao lado da 8 (cores invertidas + filtro) · 11 = caixa sem etiqueta ao lado da 10 (iframe)</p>
+
+<script src="js/deb-arte.js"></script>
+<script src="js/deb.js"></script>
+<script>
+(function () {
+  var CREME = "#faf7f2", TEXTO = "#1f1b17", ROSA = "#d9577a";
+  var mm = function (q) { return window.matchMedia && matchMedia(q).matches ? "sim" : "não"; };
+  var sonda = document.createElement("div");
+  sonda.style.cssText = "position:absolute;width:1px;height:1px;background-color:canvas;color:canvastext;color-scheme:light";
+  document.body.appendChild(sonda);
+  var cs = getComputedStyle(sonda);
+  document.getElementById("info").textContent =
+    "escuro: " + mm("(prefers-color-scheme: dark)") + " · claro: " + mm("(prefers-color-scheme: light)") +
+    " · tela " + screen.width + " / janela " + innerWidth + " · dpr " + devicePixelRatio +
+    " · canvas " + cs.backgroundColor + " " + cs.color + " · " + navigator.userAgent.replace(/^Mozilla\/5\.0 /, "");
+
+  try { window.Deb.criar(document.getElementById("a1"), { borrifaSozinha: false }); } catch (e) {}
+
+  var cor1 = function (w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"); x.fillStyle = CREME; x.fillRect(0, 0, w, h); return c; };
+  var png = cor1(64, 64).toDataURL("image/png");
+  document.getElementById("b3").style.backgroundImage = "url(" + png + ")";
+  document.getElementById("b3").style.backgroundSize = "cover";
+  document.getElementById("b6").src = png;
+  var x4 = document.getElementById("b4").getContext("2d"); x4.fillStyle = CREME; x4.fillRect(0, 0, 8, 8);
+  var x7 = document.getElementById("b7").getContext("2d");
+  x7.fillStyle = CREME; x7.fillRect(0, 0, 240, 124);
+  x7.font = "600 26px system-ui, sans-serif"; x7.textAlign = "center";
+  x7.fillStyle = TEXTO; x7.fillText("Aa", 92, 40); x7.fillStyle = ROSA; x7.fillText("rosa", 150, 40);
+  document.getElementById("b11").srcdoc = '<meta name="color-scheme" content="only light"><body style="margin:0;background:#faf7f2;color:#1f1b17;font:600 13px system-ui,sans-serif;text-align:center;padding-top:6px">Aa <span style="color:#d9577a">rosa</span><div style="position:absolute;left:0;right:0;bottom:0;font-size:11px;background:#1f1b17;color:#faf7f2">11 iframe</div></body>';
+
+  var arte = "ferramentas/deb/perfume-nurse-vector.svg";
+  document.getElementById("a2").src = arte;
+  var im = new Image();
+  im.onload = function () {
+    var c = document.getElementById("a4"), x = c.getContext("2d");
+    x.drawImage(im, 0, 0, c.width, c.height);
+    var u = c.toDataURL("image/png");
+    document.getElementById("a3").src = u;
+    var f = document.getElementById("a5"); f.style.background = "url(" + u + ") center / contain no-repeat";
+  };
+  im.src = arte;
+})();
+</script>
+</body>
+</html>

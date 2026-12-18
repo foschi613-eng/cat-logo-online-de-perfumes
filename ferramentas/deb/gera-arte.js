@@ -107,7 +107,9 @@ let defs = '';
 paths.forEach(p => { if (conta[p.i] > 1) defs += `<path id="deb-s${p.i}" fill="${p.f}" d="${p.d}"/>`; });
 // máscara (e não clip-path): o grupo é desenhado inteiro e só depois recortado; com clip-path o navegador
 // suaviza a borda forma por forma e o contorno escuro de baixo vaza como uma linha fina na emenda
-const clip = (id, d) => `<mask id="deb-c-${id}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1100" height="1800"><path fill="#fff" fill-rule="evenodd" d="${d}"/></mask>`;
+// mask-type:alpha: a máscara vale pela transparência, não pela cor. Assim o modo escuro forçado de alguns
+// navegadores (que troca o branco da máscara por preto) não deixa a personagem apagada.
+const clip = (id, d) => `<mask id="deb-c-${id}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1100" height="1800"><path fill="#fff" fill-rule="evenodd" d="${d}"/></mask>`;
 defs += clip('cabeca', pol(R.cabeca)) + clip('semCabeca', fora + pol(R.cabecaFuro)) + clip('semBracoE', fora + pol(R.bracoEFuro)) + clip('semBracoD', fora + pol(R.bracoD)) +
   clip('bracoE', pol(R.bracoE)) + clip('acimaCotovelo', pol(metade(-1, 8))) + clip('abaixoCotovelo', pol(metade(1, 0))) + clip('bracoD', pol(R.bracoD)) + clip('semBomba', fora + pol(R.bomba)) + clip('tampa', pol(R.tampa)) + clip('bulbo', pol(R.bulbo)) +
   clip('frasco', ELIPSE) + clip('semFrasco', fora + ELIPSE_FURO) + clip('dedos', pol(R.dedos)) + clip('mangaE', pol(R.mangaE)) + clip('mangaD', pol(R.mangaD)) + clip('olhoE', pol(R.olhoE)) + clip('olhoD', pol(R.olhoD));
