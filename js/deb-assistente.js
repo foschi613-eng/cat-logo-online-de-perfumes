@@ -1,5 +1,5 @@
 /* Déb — assistente virtual em balões de fala.
-   Depende de js/deb.js (desenho e animações) e de js/produtos.js (LOJA e PRODUTOS).
+   Depende de js/beca-rig.js (desenho e animações da Béca) e de js/produtos.js (LOJA e PRODUTOS).
    Uso:  const a = DebAssistente.iniciar({ catalogo: "" });   // catalogo: prefixo dos links dos produtos
 */
 (function () {
