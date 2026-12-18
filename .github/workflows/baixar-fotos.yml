@@ -1,0 +1,23 @@
+name: Baixar fotos de origem
+on:
+  push:
+    branches: [claude/project-thread-bt0wyu]
+    paths: [fotos-origem/urls.txt]
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd fotos-origem
+          while read -r nome url; do
+            curl -sSL -A "Mozilla/5.0" -o "$nome.bin" "$url" || echo "falhou $nome"
+          done < urls.txt
+          ls -la
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add fotos-origem
+          git commit -m "Fotos de origem baixadas" && git push
