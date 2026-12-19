@@ -56,6 +56,7 @@ Situação conforme a planilha em 19/12/2026: **Disponível** (pronta entrega), 
 - Notas: Pimenta rosa, Bergamota, Mandarina / Jasmim sambac, Lavanda, Peônia / Âmbar, Musk, Praline
 - Destaques: essência única e sofisticada, longa duração.
 - Descrição: celebra os momentos mais felizes. Pimenta rosa e mandarina vibrantes, a elegância clássica do jasmim sambac e um final doce de praline com o amadeirado do âmbar. Alegre e marcante.
+- Fora do site oficial: no Fragrantica (lançado em 2024, nota 4,0 de 5 com 517 votos) as notas são as mesmas, e os acordes principais são cítrico, floral branco, doce, âmbar e almíscar. Usuários do Fragrantica que gostam dele também gostam de La Vie Est Belle (Lancôme) e Ilía (Natura). Um blog (Adoro Cupom) o compara a Prada Paradoxe; a Wepink não confirma isso. Matérias (Purepeople, UAI) citam o VF Golden entre os Wepink que mais fixam, inclusive na roupa.
 
 #### VF (VF Tradicional) — Disponível — R$ 55
 - Família: Floral Âmbar · Feminino (o VF original da Virginia Fonseca)
@@ -121,6 +122,7 @@ Situação conforme a planilha em 19/12/2026: **Disponível** (pronta entrega), 
 - Notas: Bergamota, Mandarina, Ylang-ylang / Rosa, Jasmim, Flor de laranjeira / Baunilha, Musk, Âmbar
 - Destaques: essência sofisticada, longa duração.
 - Descrição: moldado na beleza das flores, com uma doce aura de sedução. Para mulheres modernas, sem medo de se impor.
+- Fora do site oficial: no Fragrantica (lançado em 2025, nota 4,2 de 5 com 341 votos) ele é classificado como Floral Frutado, para mulheres e homens. Notas lá: Frutas vermelhas, Mandarina, Bergamota / Ylang-ylang, Flor de laranjeira, Jasmim, Rosa / Baunilha, Âmbar, Musk (o ylang-ylang aparece no coração, e as frutas vermelhas, na saída). Os acordes principais são floral branco, cítrico, doce, floral amarelo e baunilha. Os votos de quando usar ficam mais em noite e inverno/outono. O site Scentido o compara a Million Gold For Her (Rabanne); a Wepink não confirma isso.
 
 #### Eternal Sucré — Em breve
 - Família: Oriental Ambarado (gourmand) · Feminino
@@ -192,6 +194,7 @@ Mesmas fragrâncias dos splashes, mais concentradas ("fixação e projeção pro
 ### Kits Wepink — Em breve
 
 - **Kit VF Golden** e **Kit Fatal Black For Her** (pedido de 10/12, R$ 135,90 cada). O site não mostra mais esses kits, então os itens de cada um ainda precisam ser conferidos quando chegarem. Fragrâncias: ver VF Golden e Fatal Black For Her acima.
+- Pesquisa em 19/12: o site oficial não tem mais esses kits, não há e-mail do pedido no Gmail e nenhuma fonte confiável mostra o que vem neles. Um site não oficial (wepinkbr.site) mostra "Kit VF Golden + Body Splash VF Golden" e "Kit Fatal Black For Her + Body Splash Fatal Black For Her", mas não serve como fonte. No Mercado Livre os kits são montados por revendedores (perfume + body splash + body cream). Conferir na chegada.
 
 ---
 
