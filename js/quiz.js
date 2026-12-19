@@ -153,7 +153,7 @@
 
   function botoesFim(top) {
     return '<div class="qz-fim"><a class="qz-ver" id="qzVer" href="./"' + (top.length ? ' aria-disabled="true" tabindex="-1"' : "") + '>' + (top.length ? "Escolha um perfume acima" : "Ver o catálogo →") + "</a>" +
-      '<button type="button" class="qz-de-novo" id="qzDeNovo">↺ Refazer o quiz</button></div>';
+      '<button type="button" class="qz-de-novo" id="qzDeNovo" aria-label="Refazer o quiz">↺ Refazer</button></div>';
   }
   function liga(top) {
     var ver = document.getElementById("qzVer");
@@ -196,8 +196,8 @@
     caixa.setAttribute("role", "dialog");
     caixa.setAttribute("aria-modal", "true");
     caixa.setAttribute("aria-label", "Quiz: descubra o seu perfume ideal");
-    caixa.innerHTML = '<div class="qz-janela"><button type="button" class="qz-x" aria-label="Fechar">✕</button>' +
-      '<div class="cena qz-cena"><div class="retrato" data-max="640"></div>' +
+    caixa.innerHTML = '<div class="qz-janela" data-palco><button type="button" class="qz-x" aria-label="Fechar">✕</button>' +
+      '<div class="cena qz-cena"><div class="retrato" data-max="640" data-frac="0.34"></div>' +
       '<div class="caixa"><span class="nome-tag">Béca <small>perfumista</small></span>' +
       '<p class="caixa-txt" aria-hidden="true"></p><p class="leitor" aria-live="polite"></p><div class="qz-corpo"></div></div></div></div>';
     document.body.appendChild(caixa);

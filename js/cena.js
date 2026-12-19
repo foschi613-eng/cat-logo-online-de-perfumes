@@ -13,7 +13,16 @@
   function altura(retrato) {
     var w = retrato.clientWidth || 340, max = +retrato.dataset.max || 620;
     if (innerWidth >= 900 && retrato.id === "retrato") max = Math.min(max, innerHeight - 350);   // no computador, a caixa de fala cabe na primeira tela
-    return Math.max(260, Math.min(max, Math.round(w * 0.95 * 1520 / 880)));
+    /* data-caber: no celular, a Béca encolhe para que esse elemento (ex.: o botão do catálogo) apareça na primeira tela */
+    var alvo = innerWidth < 900 && retrato.dataset.caber && document.querySelector(retrato.dataset.caber);
+    if (alvo) {
+      var resto = alvo.getBoundingClientRect().bottom + scrollY - retrato.offsetHeight;
+      max = Math.min(max, (innerHeight - 14 - resto) / CORTE);
+    }
+    /* data-frac: o retrato ocupa essa fração da altura do palco (janela do quiz, que tem tamanho fixo) */
+    var palco = retrato.dataset.frac && retrato.closest("[data-palco]");
+    if (palco && palco.clientHeight) max = Math.min(max, palco.clientHeight * +retrato.dataset.frac / CORTE);
+    return Math.max(300, Math.min(max, Math.round(w * 0.95 * 1520 / 880)));
   }
 
   /* Coloca a Béca no retrato (cria na primeira vez; depois só muda de lugar) */
@@ -31,7 +40,13 @@
     }
     return deb;
   }
-  window.addEventListener("resize", function () { if (retratoAtual && retratoAtual.offsetParent) beca(retratoAtual); });
+  /* no celular a barra de endereço some/aparece ao rolar (muda só a altura): aí a Béca não muda de tamanho */
+  var largura = innerWidth;
+  window.addEventListener("resize", function () {
+    if (innerWidth === largura && innerWidth < 900) return;
+    largura = innerWidth;
+    if (retratoAtual && retratoAtual.offsetParent) beca(retratoAtual);
+  });
 
   /* Texto letra por letra. pronto() é chamado quando termina. */
   var vez = 0, pular = null;
