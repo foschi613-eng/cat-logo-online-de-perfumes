@@ -126,7 +126,7 @@
   function resultado() {
     var top = recomendar(resp);
     reacao("resultado");
-    if (!top.length) { diz("Não achei nada com esse perfil agora 😢 Fala com a gente no WhatsApp que a gente te ajuda!"); corpo.innerHTML = botoesFim([]); liga([]); return; }
+    if (!top.length) { diz("Não achei nada com esse perfil agora 😢 Dá uma olhada no catálogo completo!"); corpo.innerHTML = botoesFim([]); liga([]); return; }
     diz("Achei! Acho que <b>" + esc(top[0].p.nome) + "</b> é a sua cara 💕");
     corpo.innerHTML = '<div class="qz-res">' + top.map(function (x, i) {
       var p = x.p, t = (p.tamanhos && p.tamanhos[0]) || {};
@@ -141,13 +141,11 @@
   }
 
   function botoesFim(top) {
-    return '<div class="qz-fim"><a class="qz-zap" id="qzZap" target="_blank" rel="noopener">💬 Quero esse! Falar no WhatsApp</a>' +
+    return '<div class="qz-fim"><a class="qz-ver" id="qzVer" href="./">Ver no catálogo →</a>' +
       '<button type="button" class="qz-de-novo" id="qzDeNovo">↺ Refazer o quiz</button></div>';
   }
   function liga(top) {
-    var nomes = top.map(function (x) { return x.p.nome; });
-    var msg = nomes.length ? "Olá! Fiz o quiz da Béca e deu " + nomes.join(", ") + ". Quero saber mais!" : "Olá! Fiz o quiz da Béca e quero ajuda para escolher um perfume.";
-    document.getElementById("qzZap").href = "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+    if (top.length) document.getElementById("qzVer").href = "./#" + encodeURIComponent(top[0].p.id);
     document.getElementById("qzDeNovo").addEventListener("click", comeca);
   }
 
