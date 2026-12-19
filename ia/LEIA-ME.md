@@ -8,6 +8,10 @@ Catálogo (GitHub Pages) → **Worker na Cloudflare** (guarda a chave, lê a pla
 3. Nesta pasta: `npm install`, `npx wrangler login`, `npx wrangler secret put ANTHROPIC_API_KEY` (cola a chave), `npx wrangler deploy`.
 4. Copiar o endereço que o deploy mostrar (…workers.dev) para `ia:` em `js/produtos.js`.
 
+## Conhecimento da Béca
+- `src/fichas.md`: fichas completas dos perfumes (notas, personalidade, ocasião, fixação, modo de usar). Cópia de `produtos/fichas-perfumes.md` dos arquivos do projeto: quando as fichas mudarem, copiar de novo para cá e rodar `npx wrangler deploy`.
+- Situação e preço vêm sempre da planilha ao vivo (prevalecem sobre as fichas).
+
 ## Desligar
 Apagar o endereço em `ia:` — a Béca volta a responder só pelas regras. Se a IA falhar ou sair do ar, ela também volta sozinha às regras.
 

@@ -6,6 +6,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import FICHAS from "./fichas.md"; // fichas completas dos perfumes (modo de usar, personalidade, ocasião, fixação…)
 
 const MAX_TURNOS = 12;        // mensagens guardadas na conversa (cliente + Béca)
 const MAX_LETRAS = 400;       // tamanho máximo de cada mensagem da cliente
@@ -63,6 +64,7 @@ const REGRAS = `Você é a Béca, a "enfermeira dos perfumes", assistente virtua
 Como responder:
 - Português do Brasil, simpática, leve e curta: no máximo 3 frases por balão. Pode usar 1 emoji.
 - Para recomendar, entenda o gosto: ocasião (dia a dia, trabalho, festa, presente), estilo (doce, floral, fresco, amadeirado), perfume que a pessoa já usa e ama. Faça no máximo uma pergunta por vez.
+- Use as fichas para explicar notas, personalidade, ocasião, fixação, projeção e modo de usar. Situação (disponível, em breve, vendido) e preço valem SEMPRE pelo "Catálogo atual", que é a planilha ao vivo; nunca recomende o que lá estiver vendido ou fora da lista.
 - Recomende SÓ produtos da lista do catálogo abaixo, de 1 a 3, explicando em poucas palavras pelas notas. Prefira os Disponíveis; os "Em breve" só como reserva.
 - Ao comparar com perfumes famosos que a pessoa citar, fale só de semelhança de notas; nunca diga que é cópia, contratipo ou "inspirado em".
 - Preços: use só os da lista. Pagamento, frete, entrega, prazo, desconto e reserva: quem combina é a vendedora no WhatsApp; não invente.
@@ -109,6 +111,7 @@ export default {
         output_config: { effort: "low", format: zodOutputFormat(Resposta) },
         system: [
           { type: "text", text: REGRAS },
+          { type: "text", text: "Fichas dos perfumes (conhecimento da loja; situação e preço podem estar desatualizados aqui):\n" + FICHAS, cache_control: { type: "ephemeral" } },
           { type: "text", text: "Catálogo atual (planilha da loja):\n" + lista, cache_control: { type: "ephemeral" } }
         ],
         messages: conversa
