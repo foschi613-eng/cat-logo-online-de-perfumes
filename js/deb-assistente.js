@@ -599,7 +599,7 @@
       balao.hidden = false; tipoBalao("convite"); raiz.classList.add("ativa");
       elVoce.hidden = true; elDica.hidden = true; elPontos.hidden = true; form.hidden = true;
       elExtra.innerHTML = ""; elOpcoes.innerHTML = "";
-      deb.estado("ola");
+      deb.estado("obrigada");   // cumprimento: a reverência
       var CONVITES = [
         "Oi! Sou a " + NOME + " 💕 Posso ajudar você a escolher?",
         "Oi! Sou a " + NOME + " 💕 Quer saber uma curiosidade sobre perfumes?",
@@ -637,6 +637,7 @@
     var jaViu = false;
     try { jaViu = sessionStorage.getItem("deb-visto") === "1"; } catch (e) {}
     if (!jaViu && opc.convite !== false) setTimeout(convidar, opc.esperaConvite || 2500);
+    else setTimeout(function () { if (estado === "fechada") deb.estado("obrigada"); }, 1500);   // ao abrir o site, cumprimenta com a reverência
 
     return { deb: deb, abrir: abrir, fechar: fechar, convidar: convidar, dizer: dizer, reagir: reagir, executar: executar, responder: responder, cartoes: cartoes, botaoWhats: botaoWhats };
   }
