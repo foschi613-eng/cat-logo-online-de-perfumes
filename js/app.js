@@ -152,8 +152,21 @@
   }
 
   const unicos = (campo) => [...new Set(PRODUTOS.map((p) => p[campo]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  /* Famílias olfativas agrupadas; o filtro só mostra as que têm produto disponível (em estoque). */
+  const GRUPOS = [
+    ["Floral", /floral|bouquet/],
+    ["Frutado", /frutad|frutal/],
+    ["Cítrico e aromático", /citric|aromatic/],
+    ["Amadeirado", /amadeirad/],
+    ["Oriental e âmbar", /oriental|ambar|baunilha/],
+    ["Gourmand", /gourmand/],
+    ["Fougère e chipre", /fougere|chypre|chipre/]
+  ];
+  const gruposDe = (p) => { const f = semAcento(p.familia || ""); return GRUPOS.filter(([, re]) => re.test(f)).map(([g]) => g); };
+  const emEstoque = (p) => !p.emBreve && !p.vendido && p.disponivel !== false;
   function filtros() {
-    const generos = ["Todos", ...unicos("genero")], familias = ["Todas", ...unicos("familia")];
+    const comEstoque = new Set(PRODUTOS.filter(emEstoque).flatMap(gruposDe));
+    const generos = ["Todos", ...unicos("genero")], familias = ["Todas", ...GRUPOS.map(([g]) => g).filter((g) => comEstoque.has(g))];
     if (!generos.includes(estado.genero)) estado.genero = "Todos";
     if (!familias.includes(estado.familia)) estado.familia = "Todas";
     chips($("#chips-genero"), generos, "genero");
@@ -167,7 +180,7 @@
 
   function passa(p) {
     if (estado.genero !== "Todos" && p.genero !== estado.genero) return false;
-    if (estado.familia !== "Todas" && p.familia !== estado.familia) return false;
+    if (estado.familia !== "Todas" && !gruposDe(p).includes(estado.familia)) return false;
     if (!estado.busca) return true;
     const n = p.notas || {};
     const alvo = semAcento([p.nome, p.marca, p.tipo, p.familia, p.concentracao, ...(n.topo || []), ...(n.coracao || []), ...(n.fundo || []), ...(p.ativos || [])].join(" "));
