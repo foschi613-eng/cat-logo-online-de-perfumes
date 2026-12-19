@@ -289,7 +289,7 @@
         }, m));
       }
       var p1 = top[0].p, abre = sorteia([
-        "Analisei as fichas e a minha receita é ", "Pelo que você me contou, eu indicaria ", "Diagnóstico pronto! O mais indicado é "
+        "Analisei as fichas e a minha escolha é ", "Pelo que você me contou, eu indicaria ", "Prontinho! Com o meu olhar de perfumista, o mais indicado é "
       ]);
       var txt = abre + p1.nome + (p1.emBreve ? " (está chegando)" : "") + ". " + porque(top[0]) +
         (top.length > 1 ? " Também separei " + (top.length === 2 ? "outra opção" : "mais duas opções") + " para você comparar." : "");
@@ -298,7 +298,7 @@
         texto: txt,
         extra: cartoes(top.map(function (x) { return x.p; }), top.map(function (x) { return x.motivo.slice(0, 2).join(" · "); })) +
           botaoWhats("Quero o " + p1.nome, "Olá! A " + NOME + " me indicou o " + p1.nome + " (" + (p1.marca || "") + "). Ainda tem?"),
-        opcoes: [["Refazer a consulta", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]]
+        opcoes: [["Escolher de novo", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]]
       }, m));
     }
     function porque(x) {
@@ -357,7 +357,7 @@
       inicio: function (m) {
         dizer(Object.assign({
           pensar: false, anim: "ola",
-          texto: "Oi! Eu sou a " + NOME + ", a enfermeira dos perfumes 💕 Que bom ter você aqui no " + LOJA.nome + "! Qual fragrância combina com você hoje? Posso te receitar o aroma perfeito!",
+          texto: "Oi! Eu sou a " + NOME + ", perfumista do " + LOJA.nome + " 💕 Que bom ter você aqui! Qual fragrância combina com você hoje? Me conta do que você gosta que eu encontro o aroma perfeito.",
           opcoes: INICIO
         }, m));
       },
@@ -385,7 +385,7 @@
         consulta = {};
         dizer(Object.assign({
           pensar: false, anim: "animada",
-          texto: "Vamos à consulta! São só três perguntinhas e eu te receito o aroma ideal. Primeiro: é para quem?",
+          texto: "Vamos lá! São só três perguntinhas e eu encontro o aroma ideal. Primeiro: é para quem?",
           opcoes: [["Para mim (feminino)", "c:quem:ela"], ["Para ele", "c:quem:ele"], ["Tanto faz", "c:quem:"], ["Voltar ao início", "inicio"]]
         }, m));
       },
@@ -500,7 +500,7 @@
         }, m));
       }
       dizer(Object.assign({
-        texto: chave === "perfume" ? "Os perfumes do catálogo:" : chave === "hidratante" ? "Para hidratar e perfumar:" : "Minha receita para quem gosta de " + g[0].toLowerCase() + ":",
+        texto: chave === "perfume" ? "Os perfumes do catálogo:" : chave === "hidratante" ? "Para hidratar e perfumar:" : "Minha seleção de perfumista para quem gosta de " + g[0].toLowerCase() + ":",
         extra: cartoes(achados),
         opcoes: [["Outro tipo de cheiro", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]]
       }, m));
