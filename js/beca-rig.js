@@ -102,7 +102,7 @@
       { t: 4.6 }] },
     agradecer: { dur: 3.8, k: [
       { t: 0 },
-      { t: 0.35, par: 'bracos_juntos', objeto: 'perfume', olhos: 'feliz', boca: 'sorriso', cabZ: 3 },
+      { t: 0.35, par: 'bracos_juntos', olhos: 'feliz', boca: 'sorriso', cabZ: 3 },
       { t: 0.9, olhos: 'fechado', curva: 0.6, cabY: 26, olharY: 0.8, olharW: 1, cabZ: 0 },
       { t: 1.6, curva: 1, cabY: 40, fx: 'brilhos' },
       { t: 2.3, curva: 1, cabY: 40, fx: 'brilhos' },
