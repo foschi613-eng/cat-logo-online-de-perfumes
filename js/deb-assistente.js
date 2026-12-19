@@ -356,7 +356,7 @@
     var ACOES = {
       inicio: function (m) {
         dizer(Object.assign({
-          pensar: false, anim: "ola",
+          pensar: false, anim: "obrigada",
           texto: "Oi! Eu sou a " + NOME + ", perfumista do " + LOJA.nome + " 💕 Que bom ter você aqui! Qual fragrância combina com você hoje? Me conta do que você gosta que eu encontro o aroma perfeito.",
           opcoes: INICIO
         }, m));
@@ -636,7 +636,8 @@
 
     var jaViu = false;
     try { jaViu = sessionStorage.getItem("deb-visto") === "1"; } catch (e) {}
-    if (!jaViu && opc.convite !== false) setTimeout(convidar, opc.esperaConvite || 2500);
+    // ao entrar no site, a Béca já se apresenta sozinha (uma vez por visita); depois a pessoa fecha se quiser
+    if (!jaViu && opc.convite !== false) setTimeout(function () { if (estado === "fechada") abrir(); }, opc.esperaConvite || 1500);
     else setTimeout(function () { if (estado === "fechada") deb.estado("obrigada"); }, 1500);   // ao abrir o site, cumprimenta com a reverência
 
     return { deb: deb, abrir: abrir, fechar: fechar, convidar: convidar, dizer: dizer, reagir: reagir, executar: executar, responder: responder, cartoes: cartoes, botaoWhats: botaoWhats };
