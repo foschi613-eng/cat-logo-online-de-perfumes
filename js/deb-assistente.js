@@ -205,7 +205,7 @@
     /* ---------- consultora: recomenda pelo que a pessoa contou (simula uma IA com as fichas) ---------- */
     var tudoDe = function (p) {
       var n = p.notas || {};
-      return limpo([p.nome, p.marca, p.tipo, p.familia, p.genero, p.frase, p.descricao, p.ocasiao, p.fixacao, p.projecao]
+      return limpo([p.nome, p.marca, p.tipo, p.familia, p.genero, p.frase, p.descricao, p.ocasiao, p.periodo, p.estacoes, p.fixacao, p.projecao]
         .concat(n.topo || [], n.coracao || [], n.fundo || [], p.acordes || [], p.pontos || [], p.ativos || []).join(" "));
     };
     var notasDe = function (p) { var n = p.notas || {}; return [].concat(n.topo || [], n.coracao || [], n.fundo || []); };
@@ -216,13 +216,16 @@
       amadeirado: { nome: "amadeirado", re: /amadeirad|madeira|cedro|sandalo|vetiver|patchouli|oud|agarwood|musgo|guaiac|cashmeran/ },
       frutado: { nome: "frutado", re: /frutad|pera|pessego|frutas|framboesa|amora|maca|manga|abacaxi|groselha|lichia/ }
     };
+    // tag = etiqueta da coluna Ocasião; per = período (coluna Período); est = estação (coluna Estações)
     var OCASIOES = {
-      dia: { nome: "o dia a dia e o trabalho", re: /dia a dia|trabalho|leve|suave|fresc|versatil|bem-estar|banho/, tipo: /splash/ },
-      noite: { nome: "a noite e encontros", re: /noite|encontro|sensual|sedu|intens|marcante|envolvente|baunilha|ambar|oud/, forte: true },
-      festa: { nome: "festas", re: /festa|ousad|marcante|intens|doce|caramelo|cereja|vibrante/, forte: true },
-      calor: { nome: "dias de calor e praia", re: /calor|quente|verao|praia|fresc|citric|menta|limao|bergamota|refrescante/, evita: /oud|baunilha|ambar cinzento|mirra/ },
-      frio: { nome: "dias frios", re: /frio|ameno|ambar|baunilha|especiad|canela|oud|tonka|quente e/ },
-      presente: { nome: "um presente especial", re: /kit|sofistic|elegante|perfume|colonia/ }
+      dia: { nome: "o dia a dia", tag: /dia a dia|depois do banho/, per: /^(dia|mais dia|dia e noite)$/, re: /dia a dia|leve|suave|fresc|versatil|bem-estar|banho/, tipo: /splash/ },
+      trabalho: { nome: "o trabalho", tag: /trabalho/, per: /^(dia|mais dia|dia e noite)$/, re: /trabalho|elegante|discret|fresc|versatil/, evita: /caramelo|mel\b|oud|mirra/ },
+      academia: { nome: "a academia", tag: /academia/, per: /^(dia|mais dia)$/, est: /verao/, re: /fresc|citric|menta|limao|bergamota|refrescante|leve/, tipo: /splash|roll/, evita: /baunilha|caramelo|oud|ambar|praline|mel\b/ },
+      noite: { nome: "a noite e encontros", tag: /encontro/, per: /noite/, re: /noite|encontro|sensual|sedu|intens|marcante|envolvente|baunilha|ambar|oud/, forte: true },
+      festa: { nome: "festas e eventos", tag: /festa|evento/, per: /noite/, re: /festa|ousad|marcante|intens|doce|caramelo|cereja|vibrante/, forte: true },
+      calor: { nome: "dias de calor e praia", tag: /praia/, est: /verao/, re: /calor|quente|verao|praia|fresc|citric|menta|limao|bergamota|refrescante/, evita: /oud|baunilha|ambar cinzento|mirra|caramelo/ },
+      frio: { nome: "dias frios", est: /inverno/, re: /frio|ameno|ambar|baunilha|especiad|canela|oud|tonka|quente e/ },
+      presente: { nome: "um presente especial", tag: /presente/, re: /kit|sofistic|elegante|perfume|colonia/ }
     };
     var GENEROS = { ela: /feminino|compartilhavel|unissex/, ele: /masculino|compartilhavel|unissex/ };
     var NIVEL = { media: 2, alta: 3, intensa: 4 };
@@ -253,9 +256,15 @@
         });
         var o = OCASIOES[pedido.ocasiao];
         if (o) {
-          var porOc = p.ocasiao && o.re.test(limpo(p.ocasiao));
-          if (o.re.test(t)) { pts += 2; if (!porOc) motivo.push("combina com " + o.nome); }
-          if (porOc) { pts += 2; motivo.push("quando usar: " + minus(p.ocasiao)); }
+          var oc = limpo(p.ocasiao), per = limpo(p.periodo), est = limpo(p.estacoes);
+          var porOc = !!(o.tag && oc && o.tag.test(oc));
+          var porPer = !!(o.per && per && o.per.test(per));
+          var porEst = !!(o.est && est && (o.est.test(est) || /^tod/.test(est)));
+          if (o.re.test(t)) { pts += 1; if (!porOc && !porPer && !porEst) motivo.push("combina com " + o.nome); }
+          if (porOc) { pts += 4; motivo.push("indicado para " + o.nome); }
+          if (porPer) { pts += 1.5; if (!porOc) motivo.push("vai bem " + (/noite/.test(per) && !/dia/.test(per) ? "à noite" : per === "dia e noite" ? "de dia e à noite" : "de dia")); }
+          if (porEst) { pts += 2; if (!porOc) motivo.push(/^tod/.test(est) ? "funciona em todas as estações" : "brilha no " + (/verao/.test(o.est.source) ? "verão" : "inverno")); }
+          if (o.est && est && !porEst) pts -= 2;
           if (o.tipo && o.tipo.test(limpo(p.tipo))) pts += 1;
           if (o.forte && forca(p) >= 3) { pts += 1.5; }
           if (o.evita && o.evita.test(t)) pts -= 2;
@@ -316,8 +325,9 @@
       var pedido = { estilos: [], notas: [] }, sinais = 0;
       if (/\b(ele|homem|masculin|marido|namorado|pai|filho|irmao|menino)\b/.test(t)) { pedido.quem = "ele"; sinais++; }
       else if (/\b(ela|mulher|feminin|esposa|namorada|mae|filha|irma|menina|para mim)\b/.test(t)) { pedido.quem = "ela"; sinais++; }
-      var OC = [["noite", /noite|encontro|jantar|date|romantic|balada/], ["festa", /festa|casamento|aniversario|evento/], ["calor", /calor|praia|verao|piscina|quente/],
-        ["frio", /frio|inverno/], ["dia", /dia a dia|trabalho|escritorio|faculdade|escola|academia|diario|todo dia|rotina/], ["presente", /presente|presentear|lembranc|natal|amigo secreto/]];
+      var OC = [["academia", /academia|treino|treinar|malhar|esporte|corrida|crossfit/], ["noite", /noite|encontro|jantar|date|romantic/], ["festa", /festa|balada|casamento|aniversario|evento|formatura/],
+        ["calor", /calor|praia|verao|piscina|quente/], ["frio", /frio|inverno/], ["trabalho", /trabalho|escritorio|reuniao|entrevista/],
+        ["dia", /dia a dia|faculdade|escola|diario|todo dia|rotina|de dia/], ["presente", /presente|presentear|lembranc|natal|amigo secreto/]];
       for (var i = 0; i < OC.length; i++) if (OC[i][1].test(t)) { pedido.ocasiao = OC[i][0]; sinais++; break; }
       var ES = [["doce", /doce|adocicad|gourmand|baunilha|caramelo/], ["floral", /floral|flor|florzinha/], ["fresco", /fresc|citric|leve|limpo|refrescante/],
         ["amadeirado", /amadeirad|madeira/], ["frutado", /frutad|fruta/]];
@@ -335,9 +345,12 @@
       linhas.push(p.nome + " é " + (p.tipo ? minus(p.tipo) : "uma fragrância") + (p.marca ? " da " + p.marca : "") + (p.familia ? ", da família " + minus(p.familia) : "") + (p.genero ? " (" + minus(p.genero) + ")" : "") + ".");
       if (p.descricao) linhas.push(p.descricao);
       if (n.topo && n.topo.length) linhas.push("Saída de " + juntar(n.topo.slice(0, 3).map(minus)) + (n.fundo && n.fundo.length ? ", com fundo de " + juntar(n.fundo.slice(0, 3).map(minus)) : "") + ".");
-      if (p.ocasiao) linhas.push("Vai bem em: " + minus(p.ocasiao) + ".");
+      var ocs = String(p.ocasiao || "").split(/\s*;\s*/).filter(Boolean).map(minus);
+      if (ocs.length) linhas.push("Eu indico para: " + juntar(ocs) + ".");
+      if (p.periodo) linhas.push({ "dia": "É um perfume de dia.", "mais dia": "Vai melhor de dia.", "dia e noite": "Vai bem de dia e à noite.", "mais noite": "Brilha mais à noite.", "noite": "É um perfume de noite." }[limpo(p.periodo)] || "");
+      if (p.estacoes) { var es = limpo(p.estacoes); linhas.push(/^tod/.test(es) ? "Funciona em todas as estações." : "Melhores estações: " + juntar(String(p.estacoes).split(/\s*;\s*/).filter(Boolean).map(minus)) + "."); }
       if (p.fixacao) linhas.push("Fixação " + minus(p.fixacao) + (p.projecao ? " e projeção " + minus(p.projecao) : "") + ".");
-      return linhas.join(" ");
+      return linhas.filter(Boolean).join(" ");
     }
     var consulta = {};
     var ACOES = {
@@ -380,7 +393,7 @@
         dizer(Object.assign({
           pensar: false,
           texto: "Anotado! E para qual ocasião?",
-          opcoes: [["Dia a dia e trabalho", "c:oc:dia"], ["Noite e encontros", "c:oc:noite"], ["Festas", "c:oc:festa"], ["Calor e praia", "c:oc:calor"], ["Dias frios", "c:oc:frio"], ["Presente", "c:oc:presente"]]
+          opcoes: [["Dia a dia", "c:oc:dia"], ["Trabalho", "c:oc:trabalho"], ["Academia", "c:oc:academia"], ["Noite e encontros", "c:oc:noite"], ["Festas e eventos", "c:oc:festa"], ["Calor e praia", "c:oc:calor"], ["Dias frios", "c:oc:frio"], ["Presente", "c:oc:presente"]]
         }, m));
       },
       consulta3: function (m) {
