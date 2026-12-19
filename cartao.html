@@ -94,15 +94,22 @@
   .qz-gira { width: 46px; height: 46px; margin: 40px auto; border-radius: 50%; border: 5px solid #e6dccd; border-top-color: var(--rosa); animation: gira .8s linear infinite; }
   @keyframes gira { to { transform: rotate(360deg); } }
   .qz-res { display: grid; gap: 10px; margin-top: 16px; }
-  .qz-prod { position: relative; display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 18px; background: #fff; text-decoration: none;
+  .qz-dica { margin: 16px 0 0; text-align: center; font-size: 14.5px; color: var(--suave); }
+  .qz-prod { position: relative; display: flex; gap: 12px; align-items: center; width: 100%; padding: 10px 44px 10px 10px; border-radius: 18px; background: #fff; text-decoration: none;
+             border: 2px solid transparent; color: var(--texto); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, transform .15s;
              box-shadow: 0 6px 16px rgba(70,52,28,.09); }
-  .qz-prod.top { border: 2px solid var(--rosa); padding-top: 18px; }
+  .qz-prod.top { padding-top: 18px; }
+  .qz-prod:active { transform: scale(.98); }
+  .qz-prod.sel { border-color: var(--rosa); background: #fffdf8; }
+  .qz-prod s { position: absolute; right: 14px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 2px solid #d9cbb3; }
+  .qz-prod.sel s { border-color: var(--rosa); background: var(--rosa); box-shadow: inset 0 0 0 4px #fff; }
   .qz-prod em { position: absolute; top: -11px; left: 14px; background: var(--rosa); color: #fff; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
   .qz-prod img { width: 78px; height: 78px; object-fit: contain; flex: none; border-radius: 10px; }
   .qz-prod b { display: block; font-size: 16px; } .qz-prod small { display: block; color: var(--suave); font-size: 12px; }
   .qz-prod p { margin: 3px 0 0; font-size: 13px; line-height: 1.3; }
   .qz-prod span { display: block; margin-top: 3px; color: var(--rosa); font-weight: 600; }
   .qz-fim { display: grid; gap: 10px; margin-top: 16px; }
+  .qz-ver[aria-disabled="true"] { background: #e6dccd; color: var(--suave); pointer-events: none; }
   .qz-ver { display: block; text-align: center; padding: 15px; border-radius: 99px; background: var(--texto); color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; }
   .qz-de-novo { padding: 13px; border-radius: 99px; border: 1.5px solid #e0d3c0; background: #fff; color: var(--vinho); font: 600 15px Jost, system-ui, sans-serif; cursor: pointer; }
   @media (min-width: 900px) {

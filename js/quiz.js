@@ -62,7 +62,7 @@
       var pts = 0, porque = [];
       var notas = notasDe(p), tudo = limpo([p.familia, p.frase, p.descricao].concat(notas, p.pontos || [], p.acordes || []).join(" "));
       var e = ESTILOS[r.estilo];
-      var hits = notas.filter(function (x) { return e.re.test(limpo(x)); });
+      var hits = notas.filter(function (x, k) { return e.re.test(limpo(x)) && notas.indexOf(x) === k; });
       if (e.re.test(limpo(p.familia))) { pts += 3; if (!hits.length) porque.push("família " + limpo(p.familia)); }
       if (hits.length) { pts += Math.min(4, hits.length); porque.push(e.nome + ": " + hits.slice(0, 3).join(", ").toLowerCase()); }
       else if (e.re.test(tudo)) pts += 1;
@@ -129,24 +129,36 @@
     reacao("resultado");
     if (!top.length) { diz("Não achei nada com esse perfil agora 😢 Dá uma olhada no catálogo completo!"); corpo.innerHTML = botoesFim([]); liga([]); return; }
     diz("Achei! Acho que <b>" + esc(top[0].p.nome) + "</b> é a sua cara 💕");
-    corpo.innerHTML = '<div class="qz-res">' + top.map(function (x, i) {
+    /* os 3 produtos são opções: o botão "Ver no catálogo" só libera depois que a pessoa escolhe um */
+    corpo.innerHTML = '<p class="qz-dica">Toque no que mais te chamou atenção:</p><div class="qz-res" role="radiogroup" aria-label="Escolha um perfume">' + top.map(function (x, i) {
       var p = x.p, t = (p.tamanhos && p.tamanhos[0]) || {};
-      return '<a class="qz-prod' + (i === 0 ? " top" : "") + '" href="./#' + encodeURIComponent(p.id) + '">' +
+      return '<button type="button" role="radio" aria-checked="false" class="qz-prod' + (i === 0 ? " top" : "") + '" data-i="' + i + '">' +
         (i === 0 ? '<em>Seu par perfeito</em>' : "") +
         '<img alt="" src="' + esc(p.imagem) + '"><div><b>' + esc(p.nome) + "</b>" +
         "<small>" + esc([p.marca, p.tipo].filter(Boolean).join(" · ")) + (p.emBreve ? " · em breve" : "") + "</small>" +
         (x.porque.length ? "<p>" + esc(x.porque.slice(0, 2).join(" · ")) + "</p>" : "") +
-        (t.preco && !p.emBreve && window.PRECOS_OK ? "<span>" + real(t.preco) + "</span>" : "") + "</div></a>";
+        (t.preco && !p.emBreve && window.PRECOS_OK ? "<span>" + real(t.preco) + "</span>" : "") + '</div><s aria-hidden="true"></s></button>';
     }).join("") + "</div>" + botoesFim(top);
     liga(top);
   }
 
   function botoesFim(top) {
-    return '<div class="qz-fim"><a class="qz-ver" id="qzVer" href="./">Ver no catálogo →</a>' +
+    return '<div class="qz-fim"><a class="qz-ver" id="qzVer" href="./"' + (top.length ? ' aria-disabled="true" tabindex="-1"' : "") + '>' + (top.length ? "Escolha um perfume acima" : "Ver o catálogo →") + "</a>" +
       '<button type="button" class="qz-de-novo" id="qzDeNovo">↺ Refazer o quiz</button></div>';
   }
   function liga(top) {
-    if (top.length) document.getElementById("qzVer").href = "./#" + encodeURIComponent(top[0].p.id);
+    var ver = document.getElementById("qzVer");
+    corpo.querySelectorAll(".qz-prod").forEach(function (b) {
+      b.addEventListener("click", function () {
+        corpo.querySelectorAll(".qz-prod").forEach(function (o) { o.classList.remove("sel"); o.setAttribute("aria-checked", "false"); });
+        b.classList.add("sel"); b.setAttribute("aria-checked", "true");
+        var p = top[+b.dataset.i].p;
+        ver.href = "./#" + encodeURIComponent(p.id);
+        ver.textContent = "Ver " + p.nome + " no catálogo →";
+        ver.removeAttribute("aria-disabled"); ver.removeAttribute("tabindex");
+        diz("Ótima escolha! <b>" + esc(p.nome) + "</b> te espera no catálogo 💕");
+      });
+    });
     document.getElementById("qzDeNovo").addEventListener("click", comeca);
   }
 
