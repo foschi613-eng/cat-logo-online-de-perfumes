@@ -135,6 +135,9 @@
   @keyframes brilha { to { background-position: -200% 0; } }
   .prod { position: relative; }
   .prod em { position: absolute; top: 12px; left: 12px; padding: 3px 8px; border-radius: 99px; background: var(--texto); color: #fff; font-style: normal; font-size: 11px; font-weight: 600; }
+  .como { list-style: none; margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 6px 16px rgba(70,52,28,.08); display: grid; gap: 10px; }
+  .como li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
+  .como i { font-style: normal; font-size: 18px; line-height: 1.2; }
   .breve { margin: 12px 2px 0; font-size: 17px; font-weight: 500; color: var(--vinho); text-align: center; }
   .breve:empty { display: none; }
 
@@ -194,13 +197,20 @@
 
   <div class="direita">
   <a class="cta" href="./">
-    <strong>Ver perfumes e preços →</strong>
-    <span id="ctaSub">catálogo completo, com as notas de cada um</span>
+    <strong>Veja nosso catálogo →</strong>
+    <span id="ctaSub">perfumes, body splashes e hidratantes com preços</span>
   </a>
 
   <div class="tit"><h2>Disponíveis agora</h2><a href="./">ver todos</a></div>
   <div class="vitrine" id="vitrine" aria-busy="true"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
   <p class="breve" id="breve"></p>
+
+  <!-- Como comprar: tira a dúvida de pagamento e entrega antes do clique no WhatsApp -->
+  <ul class="como">
+    <li><i>🛵</i><span>Entrega em <b>Lins e região</b> por <b>R$ 5</b></span></li>
+    <li><i>💸</i><span>Pagamento no <b>Pix</b> ou em <b>dinheiro</b></span></li>
+    <li><i>💬</i><span>Outra cidade ou forma de pagamento? <b>Combine com a Débora</b></span></li>
+  </ul>
 
   <div class="botoes">
   <a class="zap" id="zap" href="#">
@@ -225,7 +235,7 @@
      promocoes: frases da faixa do topo (passam uma a uma). Vazio = só as automáticas (menor preço e novidades). */
   var PAGINA = {
     video: "",   // ex.: "beca/apresentacao.mp4" quando o arquivo existir (vazio evita pedir um arquivo que ainda não existe)
-    promocoes: []
+    promocoes: ["Entrega em Lins e região por apenas R$ 5"]   // ponha aqui as promoções da semana, ex.: "Leve 2 body splashes e ganhe um brinde"
   };
   var LINK = location.origin + location.pathname;   // o endereço desta página (vale também com domínio próprio)
 
@@ -256,9 +266,9 @@
         (t.preco && daPlanilha ? "<span>" + real(t.preco) + "</span>" : "") + "</a>";
     }).join("");
     $("vitrine").removeAttribute("aria-busy");
-    if (disp.length) $("ctaSub").textContent = disp.length + " produtos disponíveis agora";
+    if (disp.length) $("ctaSub").textContent = disp.length + " produtos disponíveis agora, com preços";
     var breve = PRODUTOS.filter(function (p) { return p.emBreve; }).length;
-    $("breve").textContent = breve ? "+ " + breve + " novidades chegando em breve 🎁" : "";
+    $("breve").textContent = breve ? "+ " + breve + (breve > 1 ? " novidades chegando" : " novidade chegando") + " em breve 🎁" : "";
     /* frases automáticas da faixa: menor preço de body splash disponível e novidades */
     var splash = disp.filter(function (p) { return /splash/i.test(p.tipo || "") && p.tamanhos && p.tamanhos[0] && p.tamanhos[0].preco; })
                      .map(function (p) { return p.tamanhos[0].preco; });
