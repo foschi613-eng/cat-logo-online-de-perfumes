@@ -130,6 +130,12 @@
   .tit a { font-size: 14px; color: var(--rosa); font-weight: 500; text-decoration: none; }
   .vitrine { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
   .vitrine::-webkit-scrollbar { display: none; }
+  /* carrossel: setas aparecem no computador; no celular é só deslizar */
+  .carrossel { position: relative; }
+  .seta { display: none; position: absolute; top: 38%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+          background: #fff; color: var(--texto); font-size: 28px; line-height: 40px; box-shadow: 0 6px 16px rgba(70,52,28,.18); transition: opacity .2s; }
+  .seta.ant { left: -14px; } .seta.prox { right: -14px; }
+  .seta:disabled { opacity: 0; pointer-events: none; }
   .prod { flex: 0 0 132px; scroll-snap-align: start; background: #fff; border-radius: 18px; padding: 8px 8px 11px; text-decoration: none;
           box-shadow: 0 6px 16px rgba(70,52,28,.09); }
   .prod img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: #fff; }
@@ -173,8 +179,10 @@
     .lado { grid-row: 2 / 9; padding: 22px 0 0 34px; }
     .direita { padding: 30px 34px 0 0; min-width: 0; }
     .loja, .chamada { text-align: left; } .loja .nome { font-size: 40px; white-space: nowrap; } .chamada h1 { font-size: 40px; } .chamada p { margin-left: 0; }
-    .tela .estatica { height: 470px; }
-    .vitrine { margin: 0; padding: 2px 0 8px; }
+    .tela .estatica { height: clamp(240px, calc(100vh - 545px), 470px); }
+    .vitrine { margin: 0; padding: 2px 0 8px; scroll-behavior: smooth; cursor: grab; }
+    .vitrine.arrasta { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+    .seta { display: block; }
     .prod { flex-basis: 150px; }
     .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .botoes .zap, .botoes .comp { margin-top: 18px; }
     .rodape { text-align: left; }
@@ -209,14 +217,18 @@
   </a>
 
   <div class="tit"><h2>Disponíveis agora</h2><a href="./">ver todos</a></div>
-  <div class="vitrine" id="vitrine" aria-busy="true"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
+  <div class="carrossel">
+  <button type="button" class="seta ant" id="setaAnt" aria-label="Produtos anteriores">‹</button>
+  <div class="vitrine" id="vitrine" aria-busy="true" tabindex="0" aria-label="Produtos disponíveis"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
+  <button type="button" class="seta prox" id="setaProx" aria-label="Próximos produtos">›</button>
+  </div>
   <p class="breve" id="breve"></p>
 
   <!-- Como comprar: tira a dúvida de pagamento e entrega antes do clique no WhatsApp -->
   <ul class="como">
     <li><i>🛵</i><span>Entrega em <b>Lins e região</b> por <b>R$ 5</b></span></li>
     <li><i>💸</i><span>Pagamento no <b>Pix</b> ou em <b>dinheiro</b></span></li>
-    <li><i>💬</i><span>Outra cidade ou forma de pagamento? <b>Combine com a Débora</b></span></li>
+    <li><i>💬</i><span>Outra cidade ou forma de pagamento? <b>Combine com a gente no WhatsApp</b></span></li>
   </ul>
 
   <div class="botoes">
@@ -273,6 +285,7 @@
         (t.preco && daPlanilha ? "<span>" + real(t.preco) + "</span>" : "") + "</a>";
     }).join("");
     $("vitrine").removeAttribute("aria-busy");
+    if (window.marcaSetas) setTimeout(marcaSetas, 50);
     if (disp.length) $("ctaSub").textContent = disp.length + " produtos disponíveis agora, com preços";
     var breve = PRODUTOS.filter(function (p) { return p.emBreve; }).length;
     $("breve").textContent = breve ? "+ " + breve + (breve > 1 ? " novidades chegando" : " novidade chegando") + " em breve 🎁" : "";
@@ -297,6 +310,38 @@
     sp.style.opacity = 0;
     setTimeout(function () { sp.textContent = f; sp.style.opacity = 1; }, 350);
   }
+  /* Carrossel da vitrine: setas, teclado, arrastar com o mouse e passagem automática no computador */
+  (function () {
+    var v = $("vitrine"), ant = $("setaAnt"), prox = $("setaProx");
+    var passo = function () { var c = v.querySelector(".prod"); return c ? c.offsetWidth + 10 : 160; };
+    var fim = function () { return v.scrollLeft + v.clientWidth >= v.scrollWidth - 4; };
+    var marca = function () { ant.disabled = v.scrollLeft <= 4; prox.disabled = fim(); };
+    var vai = function (d) { v.scrollBy({ left: d * passo(), behavior: "smooth" }); };
+    ant.addEventListener("click", function () { vai(-1); });
+    prox.addEventListener("click", function () { vai(1); });
+    v.addEventListener("scroll", marca, { passive: true });
+    window.addEventListener("resize", marca);
+    v.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); vai(1); } if (e.key === "ArrowLeft") { e.preventDefault(); vai(-1); } });
+    /* arrastar com o mouse (no celular o dedo já desliza) */
+    var x0 = null, s0 = 0, moveu = false;
+    v.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = v.scrollLeft; moveu = false; });
+    window.addEventListener("pointermove", function (e) { if (x0 === null) return; var dx = e.clientX - x0; if (Math.abs(dx) > 5) { moveu = true; v.classList.add("arrasta"); } v.scrollLeft = s0 - dx; });
+    window.addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; v.classList.remove("arrasta"); });
+    v.addEventListener("click", function (e) { if (moveu) { e.preventDefault(); moveu = false; } }, true);
+    v.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    /* passagem automática: só no computador, para ao passar o mouse e para quem desativou movimento */
+    var parado = false;
+    [v, ant, prox].forEach(function (el) {
+      el.addEventListener("mouseenter", function () { parado = true; });
+      el.addEventListener("mouseleave", function () { parado = false; });
+    });
+    v.addEventListener("focusin", function () { parado = true; });
+    v.addEventListener("focusout", function () { parado = false; });
+    if (matchMedia("(min-width: 900px) and (hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setInterval(function () { if (parado || document.hidden || v.getAttribute("aria-busy")) return; if (fim()) v.scrollTo({ left: 0, behavior: "smooth" }); else vai(1); }, 3500);
+    window.marcaSetas = marca;
+  })();
+
   /* A planilha chama isto quando chega (na hora, se já houver leitura guardada no aparelho).
      Se ela não responder a tempo, mostra a lista de reserva sem preços. */
   window.Catalogo = { atualizar: function () { daPlanilha = window.PRECOS_OK = true; vitrine(); faixa(); } };
