@@ -639,6 +639,8 @@
 
     var jaViu = false;
     try { jaViu = sessionStorage.getItem("deb-visto") === "1"; } catch (e) {}
+    // quem chega pelo cartão de visita (ou pelo quiz) já foi recebido pela Béca lá: aqui ela só cumprimenta, sem abrir o balão
+    if (/\/cartao\.html/.test(document.referrer || "")) { jaViu = true; visto(); }
     // ao entrar no site, a Béca já se apresenta sozinha (uma vez por visita); depois a pessoa fecha se quiser
     if (!jaViu && opc.convite !== false) setTimeout(function () { if (estado === "fechada") abrir(); }, opc.esperaConvite || 1500);
     else setTimeout(function () { if (estado === "fechada") deb.estado("obrigada"); }, 1500);   // ao abrir o site, cumprimenta com a reverência
