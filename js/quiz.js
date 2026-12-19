@@ -3,21 +3,23 @@
    A Béca grande faz 4 perguntas, reage a cada escolha e indica 3 produtos
    da planilha (disponíveis primeiro; "em breve" só completa a lista).
 
-   Reações da Béca: animações que o Bruno faz no Gemini. Basta salvar os
-   arquivos com estes nomes (WebP animado, GIF ou vídeo .mp4 curto em loop).
-   Enquanto um arquivo não existir, aparece a imagem parada (beca/parada.webp).
+   Visual de jogo (js/cena.js): Béca de meio corpo no alto e a caixa de fala
+   embaixo, com o nome dela, o texto letra por letra e as opções dentro da caixa.
+   Reações: por padrão a própria Béca animada (acena, pensa, borrifa, comemora).
+   Para usar uma animação feita no Gemini numa reação, ponha o caminho do arquivo
+   (WebP animado, GIF ou vídeo .mp4 curto em loop) em REACOES; vazio = Béca animada.
    ===================================================================== */
 (function () {
   "use strict";
 
   var REACOES = {
-    ola:       "beca/reacoes/ola.webp",        // abre o quiz: acena e se apresenta
-    pensando:  "beca/reacoes/pensando.webp",   // entre as perguntas
-    feliz:     "beca/reacoes/feliz.webp",      // gostou da escolha
-    borrifar:  "beca/reacoes/borrifar.webp",   // calculando o resultado (borrifa o perfume)
-    resultado: "beca/reacoes/resultado.webp"   // mostra a indicação, animada
+    ola:       "",   // abre o quiz: acena e se apresenta           (Béca animada: "ola")
+    pensando:  "",   // última pergunta respondida                  (Béca animada: "pensando")
+    borrifar:  "",   // calculando o resultado                      (Béca animada: "borrifar")
+    resultado: "",   // mostra a indicação                          (Béca animada: "animada")
+    escolha:   ""    // a pessoa escolheu um dos 3 perfumes         (Béca animada: "obrigada")
   };
-  var PARADA = "beca/parada.webp";
+  var ANIMADA = { ola: "ola", pensando: "pensando", borrifar: "borrifar", resultado: "animada", escolha: "obrigada" };
 
   var PERGUNTAS = [
     { id: "quem", fala: "Pra começar: o perfume é pra quem?", reage: "Que amor! 💕",
@@ -84,51 +86,58 @@
   }
 
   /* ---------- tela ---------- */
-  var caixa, midia, fala, corpo, passo = 0, resp = {};
+  var caixa, retrato, fala, corpo, passo = 0, resp = {};
 
   function reacao(nome) {
-    var src = REACOES[nome] || PARADA, video = /\.mp4$/i.test(src);
-    if (midia.dataset.src === src) return;
-    var el = document.createElement(video ? "video" : "img");
-    el.className = "qz-beca";
-    el.alt = "Béca";
+    var src = REACOES[nome], velho = retrato.querySelector(".midia");
+    if (velho) velho.remove();
+    retrato.classList.remove("com-video");
+    if (!src) { Cena.estado(ANIMADA[nome] || "parada"); return; }
+    var video = /\.mp4$/i.test(src), el = document.createElement(video ? "video" : "img");
+    el.className = "midia"; el.alt = "Béca";
     if (video) { el.muted = true; el.autoplay = true; el.loop = true; el.playsInline = true; el.setAttribute("playsinline", ""); }
-    el.addEventListener("error", function () { if (el.src.indexOf(PARADA) < 0) { var i = document.createElement("img"); i.className = "qz-beca"; i.alt = "Béca"; i.src = PARADA; el.replaceWith(i); } });
-    el.src = src;
-    midia.innerHTML = ""; midia.appendChild(el); midia.dataset.src = src;
-    midia.classList.remove("pula"); void midia.offsetWidth; midia.classList.add("pula");
+    el.addEventListener(video ? "loadeddata" : "load", function () { retrato.classList.add("com-video"); });
+    el.addEventListener("error", function () { el.remove(); Cena.estado(ANIMADA[nome] || "parada"); });
+    el.src = src; retrato.appendChild(el);
   }
-  function diz(t) { fala.innerHTML = t; fala.classList.remove("ve"); void fala.offsetWidth; fala.classList.add("ve"); }
+  function diz(t, pronto, opc) { Cena.escreve(fala, t, pronto, opc); }
 
   function pergunta() {
     var q = PERGUNTAS[passo];
-    reacao(passo === 0 ? "ola" : "pensando");
-    diz((passo === 0 ? "Oi! Eu sou a <b>Béca</b> e vou achar o seu perfume ideal em 4 perguntinhas. " : "") + q.fala);
-    corpo.innerHTML = '<div class="qz-passos">' + PERGUNTAS.map(function (_, i) { return '<i class="' + (i <= passo ? "on" : "") + '"></i>'; }).join("") + "</div>" +
-      '<div class="qz-opcoes">' + q.opcoes.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("") + "</div>";
-    corpo.querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        resp[q.id] = b.dataset.v;
-        b.classList.add("esc");
-        corpo.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-        reacao("feliz"); diz(q.reage);
-        setTimeout(function () { passo++; passo < PERGUNTAS.length ? pergunta() : calcula(); }, 1100);
+    if (passo === 0) reacao("ola");
+    corpo.innerHTML = '<div class="qz-passos" aria-label="Pergunta ' + (passo + 1) + ' de ' + PERGUNTAS.length + '">' +
+      PERGUNTAS.map(function (_, i) { return '<i class="' + (i <= passo ? "on" : "") + '"></i>'; }).join("") + "</div>";
+    diz((passo === 0 ? "Oi! Vou achar o seu perfume ideal em <b>4 perguntinhas</b>. " : "") + q.fala, function () {
+      var box = document.createElement("div");
+      box.className = "escolhas";
+      box.innerHTML = q.opcoes.map(function (o) { return '<button type="button" class="escolha" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("");
+      corpo.appendChild(box);
+      box.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          resp[q.id] = b.dataset.v;
+          b.classList.add("esc");
+          box.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          var ultima = passo === PERGUNTAS.length - 1;
+          if (ultima) reacao("pensando");
+          diz(q.reage, function () { setTimeout(function () { passo++; passo < PERGUNTAS.length ? pergunta() : calcula(); }, ultima ? 700 : 450); }, { falar: !ultima });
+        });
       });
-    });
-    corpo.querySelector("button").focus({ preventScroll: true });
+      box.querySelector("button").focus({ preventScroll: true });
+    }, { falar: passo > 0 });
   }
 
   function calcula() {
-    reacao("borrifar"); diz("Misturando as notas… ✨");
+    reacao("borrifar");
     corpo.innerHTML = '<div class="qz-gira"></div>';
-    setTimeout(resultado, 1600);
+    diz("Misturando as notas… ✨", null, { falar: false });
+    setTimeout(resultado, 2200);
   }
 
   function resultado() {
     var top = recomendar(resp);
     reacao("resultado");
-    if (!top.length) { diz("Não achei nada com esse perfil agora 😢 Dá uma olhada no catálogo completo!"); corpo.innerHTML = botoesFim([]); liga([]); return; }
-    diz("Achei! Acho que <b>" + esc(top[0].p.nome) + "</b> é a sua cara 💕");
+    if (!top.length) { diz("Não achei nada com esse perfil agora 😢 Dá uma olhada no catálogo completo!", null, { falar: false }); corpo.innerHTML = botoesFim([]); liga([]); return; }
+    diz("Achei! Acho que <b>" + esc(top[0].p.nome) + "</b> é a sua cara 💕", null, { falar: false });
     /* os 3 produtos são opções: o botão "Ver no catálogo" só libera depois que a pessoa escolhe um */
     corpo.innerHTML = '<p class="qz-dica">Toque no que mais te chamou atenção:</p><div class="qz-res" role="radiogroup" aria-label="Escolha um perfume">' + top.map(function (x, i) {
       var p = x.p, t = (p.tamanhos && p.tamanhos[0]) || {};
@@ -156,7 +165,8 @@
         ver.href = "./#" + encodeURIComponent(p.id);
         ver.textContent = "Ver " + p.nome + " no catálogo →";
         ver.removeAttribute("aria-disabled"); ver.removeAttribute("tabindex");
-        diz("Ótima escolha! <b>" + esc(p.nome) + "</b> te espera no catálogo 💕");
+        reacao("escolha");
+        diz("Ótima escolha! <b>" + esc(p.nome) + "</b> te espera no catálogo 💕", null, { falar: false });
       });
     });
     document.getElementById("qzDeNovo").addEventListener("click", comeca);
@@ -170,9 +180,15 @@
     if (!caixa) monta();
     caixa.hidden = false;
     document.body.style.overflow = "hidden";
+    Cena.beca(retrato);          // a Béca da página vem para o quiz
     comeca();
   }
-  function fecha() { caixa.hidden = true; document.body.style.overflow = ""; if (voltaPara && voltaPara.focus) voltaPara.focus(); }
+  function fecha() {
+    caixa.hidden = true; document.body.style.overflow = "";
+    var casa = document.getElementById("retrato");
+    if (casa) { Cena.beca(casa); Cena.estado("parada"); }   // e volta para a página
+    if (voltaPara && voltaPara.focus) voltaPara.focus();
+  }
 
   function monta() {
     caixa = document.createElement("div");
@@ -181,11 +197,12 @@
     caixa.setAttribute("aria-modal", "true");
     caixa.setAttribute("aria-label", "Quiz: descubra o seu perfume ideal");
     caixa.innerHTML = '<div class="qz-janela"><button type="button" class="qz-x" aria-label="Fechar">✕</button>' +
-      '<div class="qz-palco"><div class="qz-midia"></div><div class="qz-fala"></div></div><div class="qz-corpo"></div></div>';
+      '<div class="cena qz-cena"><div class="retrato" data-max="640"></div>' +
+      '<div class="caixa"><span class="nome-tag">Béca <small>perfumista</small></span>' +
+      '<p class="caixa-txt" aria-hidden="true"></p><p class="leitor" aria-live="polite"></p><div class="qz-corpo"></div></div></div></div>';
     document.body.appendChild(caixa);
-    midia = caixa.querySelector(".qz-midia");
-    fala = caixa.querySelector(".qz-fala");
-    fala.setAttribute("aria-live", "polite");
+    retrato = caixa.querySelector(".retrato");
+    fala = caixa.querySelector(".caixa-txt");
     corpo = caixa.querySelector(".qz-corpo");
     caixa.querySelector(".qz-x").addEventListener("click", fecha);
     caixa.addEventListener("click", function (e) { if (e.target === caixa) fecha(); });
@@ -194,5 +211,5 @@
 
   window.Quiz = { abrir: abre, recomendar: recomendar };
   document.querySelectorAll("[data-quiz]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); abre(); }); });
-  if (location.hash === "#quiz") abre();
+  if (location.hash === "#quiz") window.addEventListener("load", function () { setTimeout(abre, 0); });
 })();

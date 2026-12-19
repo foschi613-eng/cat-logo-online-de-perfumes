@@ -19,6 +19,7 @@
 <meta name="theme-color" content="#faf7f2">
 <link rel="icon" href="beca/parada.webp">
 <link rel="preload" as="image" href="beca/parada.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/deb.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,21 +45,41 @@
   :focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
 
   /* Béca solta na página (sem quadro); o balão fica acima dela, sem cobrir o rosto */
-  .hero { margin-top: 14px; }
-  /* Béca de meio corpo, mais perto da câmera, com o balão AO LADO (nunca na frente dela) */
-  .tela { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
-  .busto { width: clamp(170px, 46vw, 230px); margin-right: -20px; aspect-ratio: 1 / 1.06; overflow: hidden;
-           -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-  .busto img, .busto video { display: block; width: 100%; height: auto; }
-  .tela.com-video .estatica { display: none; }
-  /* balões com bordinha fina e a pontinha apontando para a Béca */
-  .fala, .qz-fala { position: relative; padding: 12px 14px; border-radius: 18px; background: #fff; border: 1px solid #d8c7a8;
-                    box-shadow: 0 6px 16px rgba(70,52,28,.08); font-size: 15px; line-height: 1.38; }
-  .fala::after, .qz-fala::after { content: ""; position: absolute; right: -7px; top: 42%; width: 12px; height: 12px; background: #fff;
-                                  border-top: 1px solid #d8c7a8; border-right: 1px solid #d8c7a8; transform: rotate(45deg); }
-  .fala b { color: var(--rosa); }
-  .fala-op { display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 8px 10px; border-radius: 99px; border: 1.5px solid var(--rosa); cursor: pointer;
-            background: #fff; color: var(--rosa); font: 600 15px Jost, system-ui, sans-serif; }
+  /* ===== Cena de diálogo (estilo jogo): Béca de meio corpo + caixa de fala embaixo ===== */
+  .hero { margin-top: 6px; }
+  .cena { position: relative; }
+  .retrato { position: relative; overflow: hidden; display: flex; justify-content: center; }
+  .retrato::before { content: ""; position: absolute; left: 50%; top: 6%; width: 86%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+                     background: radial-gradient(circle, #fff 0%, rgba(255,255,255,.7) 40%, rgba(255,255,255,0) 70%); }
+  .retrato .deb, .retrato img.parada, .retrato .midia { position: relative; flex: none; }
+  .retrato .midia { width: 100%; height: auto; object-fit: contain; object-position: top; }
+  .retrato.com-video .deb { display: none; }
+  .brilhos { position: absolute; inset: 0; pointer-events: none; }
+  .brilhos i { position: absolute; font-style: normal; color: #c9a96e; opacity: .8; animation: cintila 2.6s ease-in-out infinite; }
+  @keyframes cintila { 0%, 100% { transform: scale(.7); opacity: .35; } 50% { transform: scale(1.1); opacity: .9; } }
+  .caixa { position: relative; z-index: 2; margin-top: -30px; padding: 24px 16px 16px; border-radius: 18px; background: rgba(255,255,255,.97);
+           border: 1px solid #d8c7a8; box-shadow: 0 12px 28px rgba(70,52,28,.14); cursor: default; }
+  .caixa::before { content: ""; position: absolute; inset: 4px; border: 1px solid #efe5d3; border-radius: 14px; pointer-events: none; }
+  .nome-tag { position: absolute; top: -15px; left: 16px; padding: 5px 16px 5px 14px; border-radius: 99px; background: var(--rosa); color: #fff;
+              font: 600 14px Jost, system-ui, sans-serif; letter-spacing: .03em; box-shadow: 0 4px 10px rgba(140,109,54,.35); }
+  .nome-tag small { font-weight: 400; opacity: .85; margin-left: 6px; }
+  .caixa-txt { margin: 0; min-height: 2.8em; font-size: 16.5px; line-height: 1.42; }
+  .caixa-txt b { color: var(--rosa); }
+  .caixa-seta { position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: var(--rosa); animation: pisca 1s steps(2) infinite; }
+  .caixa-seta[hidden] { display: none; }
+  @keyframes pisca { 50% { opacity: 0; } }
+  .leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .escolhas { display: grid; gap: 8px; margin-top: 12px; }
+  .escolhas[hidden] { display: none; }
+  .escolha { position: relative; display: block; width: 100%; min-height: 44px; padding: 11px 14px 11px 32px; border-radius: 12px; border: 1px solid #e0d3c0;
+             background: #fffdf8; color: var(--texto); font: 500 16px Jost, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer;
+             transition: background .15s, border-color .15s, transform .15s; animation: entra .3s ease-out both; }
+  .escolha::before { content: "▸"; position: absolute; left: 13px; top: 50%; transform: translateY(-52%); color: var(--rosa); }
+  .escolha:hover, .escolha:focus-visible { background: #f7efe0; border-color: var(--rosa); }
+  .escolha:active { transform: scale(.98); }
+  .escolha.esc { background: var(--rosa); border-color: var(--rosa); color: #fff; } .escolha.esc::before { color: #fff; }
+  .escolha:nth-child(2) { animation-delay: .06s; } .escolha:nth-child(3) { animation-delay: .12s; } .escolha:nth-child(4) { animation-delay: .18s; }
+  @keyframes entra { from { opacity: 0; transform: translateX(-8px); } }
 
   /* botão principal */
   .cta { position: relative; display: block; margin-top: 18px; padding: 20px 20px; border-radius: 22px; text-decoration: none; text-align: center; overflow: hidden;
@@ -80,24 +101,10 @@
   @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
   .qz-x { position: absolute; right: 12px; top: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--vinho);
           font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(70,52,28,.15); }
-  .qz-palco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-top: 44px; }
-  .qz-midia { width: clamp(170px, 48vw, 220px); aspect-ratio: 1 / 1.06; overflow: hidden;
-              -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
-  .qz-midia.pula { animation: pula .45s ease-out; }
-  @keyframes pula { 30% { transform: translateY(-8px); } }
-  .qz-beca { display: block; width: 100%; height: auto; }
-  .qz-fala { order: -1; font-size: 16px; }
-  .qz-fala.ve { animation: aparece .35s ease-out; }
-  @keyframes aparece { from { opacity: 0; transform: scale(.92); } }
-  .qz-fala b { color: var(--rosa); }
-  .qz-passos { display: flex; gap: 6px; justify-content: center; margin: 16px 0 12px; }
-  .qz-passos i { width: 34px; height: 6px; border-radius: 9px; background: #e6dccd; }
+  .qz-cena { margin-top: 34px; }
+  .qz-passos { position: absolute; top: -10px; right: 16px; display: flex; gap: 5px; padding: 6px 9px; border-radius: 99px; background: #fff; border: 1px solid #d8c7a8; }
+  .qz-passos i { width: 18px; height: 5px; border-radius: 9px; background: #eadfcd; }
   .qz-passos i.on { background: var(--rosa); }
-  .qz-opcoes { display: grid; gap: 10px; }
-  .qz-opcoes button { padding: 15px 16px; border-radius: 16px; border: 1.5px solid #e0d3c0; background: #fff; color: var(--texto); font: 500 17px Jost, system-ui, sans-serif;
-                      text-align: left; cursor: pointer; transition: transform .15s, background .2s; }
-  .qz-opcoes button:active { transform: scale(.98); }
-  .qz-opcoes button.esc { background: var(--rosa); border-color: var(--rosa); color: #fff; }
   .qz-gira { width: 46px; height: 46px; margin: 40px auto; border-radius: 50%; border: 5px solid #e6dccd; border-top-color: var(--rosa); animation: gira .8s linear infinite; }
   @keyframes gira { to { transform: rotate(360deg); } }
   .qz-res { display: grid; gap: 10px; margin-top: 16px; }
@@ -121,9 +128,8 @@
   .qz-de-novo { padding: 13px; border-radius: 99px; border: 1.5px solid #e0d3c0; background: #fff; color: var(--vinho); font: 600 15px Jost, system-ui, sans-serif; cursor: pointer; }
   @media (min-width: 900px) {
     .qz { align-items: center; }
-    .qz-janela { max-width: 860px; height: auto; max-height: 92vh; border-radius: 30px; display: grid; grid-template-columns: 360px 1fr; gap: 26px; padding: 26px; }
-    .qz-janela { grid-template-columns: 410px 1fr; } .qz-palco { padding-top: 30px; } .qz-midia { width: 230px; }
-    .qz-corpo { align-self: center; }
+    .qz-janela { height: auto; max-height: 94vh; border-radius: 30px; padding: 22px 26px 26px; }
+    .qz-janela { max-width: 600px; }
   }
 
   /* vantagens */
@@ -188,7 +194,6 @@
     .lado { grid-row: 2 / 9; padding: 22px 0 0 34px; }
     .direita { padding: 30px 34px 0 0; min-width: 0; }
     .loja, .chamada { text-align: left; } .loja .nome { font-size: 40px; white-space: nowrap; } .chamada h1 { font-size: 40px; } .chamada p { margin-left: 0; }
-    .busto { width: 240px; margin-right: 0; }
     .vitrine { margin: 0; padding: 2px 0 8px; scroll-padding-inline: 0; scroll-behavior: smooth; cursor: grab; }
     .vitrine.arrasta { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
     .seta { display: block; }
@@ -196,7 +201,7 @@
     .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .botoes .zap, .botoes .comp { margin-top: 18px; }
     .rodape { text-align: left; }
   }
-  @media (prefers-reduced-motion: reduce) { .cta, .cta::before, .prod.esq i, .qz-janela, .qz-midia.pula, .qz-fala.ve { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .brilhos i, .caixa-seta, .escolha, .cta, .cta::before, .prod.esq i, .qz-janela, .qz-midia.pula, .qz-fala.ve { animation: none; } }
 </style>
 </head>
 <body>
@@ -211,11 +216,18 @@
     <p>Body splashes, perfumes e hidratantes originais Wepink, Lab 8 e Aura. Escolha pelas notas e peça pelo WhatsApp.</p>
   </div>
 
-  <section class="hero">
-    <div class="tela" id="tela">
-      <div class="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Te ajudo a escolher? 💕<button type="button" class="fala-op" data-quiz>🔮 Meu perfume ideal</button></div>
-      <div class="busto" id="busto">
-        <img class="estatica" src="beca/parada.webp" width="352" height="608" fetchpriority="high" alt="Béca, a perfumista do Cantinho">
+  <section class="hero cena" aria-label="A Béca se apresenta">
+    <div class="retrato" id="retrato" data-max="620">
+      <div class="brilhos" aria-hidden="true"><i style="left:8%;top:22%">✦</i><i style="right:9%;top:14%;animation-delay:.8s">✧</i><i style="left:14%;top:62%;animation-delay:1.4s;font-size:12px">✦</i><i style="right:12%;top:55%;animation-delay:.4s;font-size:13px">✧</i></div>
+    </div>
+    <div class="caixa" id="caixa">
+      <span class="nome-tag">Béca <small>perfumista</small></span>
+      <p class="caixa-txt" id="caixaTxt" aria-hidden="true">Oi! Eu sou a <b>Béca</b>, a perfumista do Cantinho ✨</p>
+      <p class="leitor" aria-live="polite"></p>
+      <span class="caixa-seta" id="caixaSeta" hidden>▼</span>
+      <div class="escolhas" id="escolhas" hidden>
+        <button type="button" class="escolha" data-quiz>🔮 Quero descobrir meu perfume ideal</button>
+        <a class="escolha" href="./">🛍️ Quero ver o catálogo</a>
       </div>
     </div>
   </section>
@@ -367,6 +379,7 @@
   window.Catalogo = { atualizar: function () { daPlanilha = window.PRECOS_OK = true; vitrine(); faixa(); } };
   setTimeout(function () { if (!daPlanilha) { vitrine(); faixa(); } }, 2500);
   var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  faixa();
   if (!calmo) setInterval(faixa, 4000);
 
   /* vídeo/GIF da Béca: se o arquivo existir, ocupa o lugar da Béca animada */
@@ -376,7 +389,7 @@
     m.className = "midia"; m.alt = "Béca apresentando o Cantinho";
     if (!gif) { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; }
     m.addEventListener(gif ? "load" : "loadeddata", function () {
-      $("tela").classList.add("com-video"); $("busto").appendChild(m);
+      $("retrato").classList.add("com-video"); $("retrato").appendChild(m);
       if (!gif) m.play().catch(function () {});
     });
     m.src = PAGINA.video;
@@ -384,6 +397,28 @@
 })();
 </script>
 <script src="js/planilha.js"></script>
-<script src="js/quiz.js"></script>
+<script src="js/beca-rig.js" defer></script>
+<script src="js/cena.js" defer></script>
+<script src="js/quiz.js" defer></script>
+<script>
+  /* Abertura: a Béca acena e se apresenta na caixa de fala; depois aparecem as escolhas */
+  window.addEventListener("load", function () {
+    var txt = document.getElementById("caixaTxt"), seta = document.getElementById("caixaSeta"), esc = document.getElementById("escolhas");
+    var deb = Cena.beca(document.getElementById("retrato"));
+    if (deb) deb.estado("acenar");
+    var segunda = function () {
+      seta.hidden = true;
+      Cena.escreve(txt, "Quer que eu te ajude a achar o perfume que é a <b>sua cara</b>? 💕", function () { esc.hidden = false; });
+    };
+    Cena.escreve(txt, "Oi! Eu sou a <b>Béca</b>, a perfumista do Cantinho ✨", function () {
+      seta.hidden = false;
+      var t = setTimeout(segunda, 1600);
+      document.getElementById("caixa").addEventListener("click", function avanca(e) {
+        if (e.target.closest("button, a")) return;
+        clearTimeout(t); this.removeEventListener("click", avanca); segunda();
+      });
+    }, { falar: false });
+  });
+</script>
 </body>
 </html>
