@@ -152,7 +152,7 @@
   }
 
   const unicos = (campo) => [...new Set(PRODUTOS.map((p) => p[campo]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-  /* Famílias olfativas agrupadas; o filtro só mostra as que têm produto disponível (em estoque). */
+  /* Famílias olfativas agrupadas; o filtro só mostra as que têm produto disponível ou chegando. */
   const GRUPOS = [
     ["Floral", /floral|bouquet/],
     ["Frutado", /frutad|frutal/],
@@ -163,10 +163,10 @@
     ["Fougère e chipre", /fougere|chypre|chipre/]
   ];
   const gruposDe = (p) => { const f = semAcento(p.familia || ""); return GRUPOS.filter(([, re]) => re.test(f)).map(([g]) => g); };
-  const emEstoque = (p) => !p.emBreve && !p.vendido && p.disponivel !== false;
+  const emEstoque = (p) => !p.vendido && p.disponivel !== false;   // disponível ou chegando (em breve)
   function filtros() {
     const comEstoque = new Set(PRODUTOS.filter(emEstoque).flatMap(gruposDe));
-    const generos = ["Todos", ...unicos("genero")], familias = ["Todas", ...GRUPOS.map(([g]) => g).filter((g) => comEstoque.has(g))];
+    const generos = ["Todos", ...[...new Set(PRODUTOS.filter(emEstoque).map((p) => p.genero).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"))], familias = ["Todas", ...GRUPOS.map(([g]) => g).filter((g) => comEstoque.has(g))];
     if (!generos.includes(estado.genero)) estado.genero = "Todos";
     if (!familias.includes(estado.familia)) estado.familia = "Todas";
     chips($("#chips-genero"), generos, "genero");
