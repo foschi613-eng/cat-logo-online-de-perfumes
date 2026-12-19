@@ -270,3 +270,8 @@ ul { list-style: none; }
   .uso-item dt { padding-top: 0; }
   .estacoes { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* logomarca no topo */
+.marca { align-items: center; }
+.marca-logo { display: block; height: 44px; width: auto; }
+@media (max-width: 520px) { .marca-logo { height: 34px; } }
