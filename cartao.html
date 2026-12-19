@@ -44,23 +44,31 @@
   :focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
 
   /* Béca solta na página (sem quadro); o balão fica acima dela, sem cobrir o rosto */
-  .hero { margin-top: 12px; }
-  .tela { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-  .tela .estatica { display: block; height: clamp(210px, 30svh, 330px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(70,52,28,.15)); }
-  .tela .midia { display: block; width: 100%; max-height: 420px; object-fit: contain; }
+  .hero { margin-top: 14px; }
+  /* Béca de meio corpo, mais perto da câmera, com o balão AO LADO (nunca na frente dela) */
+  .tela { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+  .busto { width: clamp(170px, 46vw, 230px); margin-right: -20px; aspect-ratio: 1 / 1.06; overflow: hidden;
+           -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .busto img, .busto video { display: block; width: 100%; height: auto; }
   .tela.com-video .estatica { display: none; }
-  .fala { order: -1; position: relative; max-width: 300px; margin-bottom: 14px; padding: 12px 16px; border-radius: 20px; background: #fff; text-align: center;
-          box-shadow: 0 8px 20px rgba(70,52,28,.13); font-size: 15px; line-height: 1.35; }
-  .fala::after { content: ""; position: absolute; left: 50%; bottom: -10px; margin-left: -10px; border: 10px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  /* balões com bordinha fina e a pontinha apontando para a Béca */
+  .fala, .qz-fala { position: relative; padding: 12px 14px; border-radius: 18px; background: #fff; border: 1px solid #d8c7a8;
+                    box-shadow: 0 6px 16px rgba(70,52,28,.08); font-size: 15px; line-height: 1.38; }
+  .fala::after, .qz-fala::after { content: ""; position: absolute; right: -7px; top: 42%; width: 12px; height: 12px; background: #fff;
+                                  border-top: 1px solid #d8c7a8; border-right: 1px solid #d8c7a8; transform: rotate(45deg); }
   .fala b { color: var(--rosa); }
-  .fala-op { display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 14px; border-radius: 99px; border: 1.5px solid var(--rosa); cursor: pointer;
+  .fala-op { display: block; width: 100%; min-height: 44px; margin-top: 10px; padding: 8px 10px; border-radius: 99px; border: 1.5px solid var(--rosa); cursor: pointer;
             background: #fff; color: var(--rosa); font: 600 15px Jost, system-ui, sans-serif; }
 
   /* botão principal */
-  .cta { position: relative; display: block; margin-top: 6px; padding: 18px 20px; border-radius: 22px; text-decoration: none; text-align: center;
-         background: var(--texto); color: #fff; box-shadow: 0 12px 26px rgba(31,27,23,.25); animation: pulsa 2s ease-in-out infinite; }
-  .cta strong { display: block; font-size: 24px; font-weight: 600; }
-  .cta span { display: block; font-size: 15px; opacity: .92; margin-top: 2px; }
+  .cta { position: relative; display: block; margin-top: 18px; padding: 20px 20px; border-radius: 22px; text-decoration: none; text-align: center; overflow: hidden;
+         background: linear-gradient(135deg, #b08f55 0%, #8c6d36 55%, #6e5426 100%); color: #fff; box-shadow: 0 14px 30px rgba(140,109,54,.45);
+         animation: pulsa 2s ease-in-out infinite; }
+  .cta::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+                 background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); animation: reluz 3.2s ease-in-out infinite; }
+  @keyframes reluz { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .cta strong { display: block; font-size: 27px; font-weight: 600; letter-spacing: .01em; }
+  .cta span { display: block; font-size: 15px; opacity: .95; margin-top: 3px; }
   @keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
 
@@ -72,14 +80,13 @@
   @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
   .qz-x { position: absolute; right: 12px; top: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--vinho);
           font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(70,52,28,.15); }
-  .qz-palco { display: flex; flex-direction: column; align-items: center; padding-top: 30px; }
-  .qz-midia { display: flex; justify-content: center; align-items: flex-end; height: min(34svh, 300px); }
+  .qz-palco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-top: 44px; }
+  .qz-midia { width: clamp(170px, 48vw, 220px); aspect-ratio: 1 / 1.06; overflow: hidden;
+              -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
   .qz-midia.pula { animation: pula .45s ease-out; }
-  @keyframes pula { 30% { transform: translateY(-10px); } }
-  .qz-beca { height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(70,52,28,.15)); }
-  .qz-fala { order: -1; position: relative; max-width: 340px; margin-bottom: 14px; padding: 12px 16px; border-radius: 20px; background: #fff; text-align: center;
-             box-shadow: 0 8px 20px rgba(70,52,28,.15); font-size: 16px; line-height: 1.35; }
-  .qz-fala::after { content: ""; position: absolute; left: 50%; bottom: -10px; margin-left: -10px; border: 10px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  @keyframes pula { 30% { transform: translateY(-8px); } }
+  .qz-beca { display: block; width: 100%; height: auto; }
+  .qz-fala { order: -1; font-size: 16px; }
   .qz-fala.ve { animation: aparece .35s ease-out; }
   @keyframes aparece { from { opacity: 0; transform: scale(.92); } }
   .qz-fala b { color: var(--rosa); }
@@ -115,7 +122,7 @@
   @media (min-width: 900px) {
     .qz { align-items: center; }
     .qz-janela { max-width: 860px; height: auto; max-height: 92vh; border-radius: 30px; display: grid; grid-template-columns: 360px 1fr; gap: 26px; padding: 26px; }
-    .qz-palco { padding-top: 10px; } .qz-midia { height: 460px; }
+    .qz-janela { grid-template-columns: 410px 1fr; } .qz-palco { padding-top: 30px; } .qz-midia { width: 230px; }
     .qz-corpo { align-self: center; }
   }
 
@@ -176,12 +183,12 @@
   @media (min-width: 900px) {
     body { align-items: center; min-height: 100vh; background: radial-gradient(90% 80% at 30% 20%, #fff 0%, #faf7f2 50%, #efe6d9 100%); }
     .pg { max-width: 1080px; min-height: 0; margin: 32px; padding: 0 0 34px; border-radius: 34px; background: rgba(255,255,255,.55);
-          box-shadow: 0 30px 70px rgba(70,52,28,.15); display: grid; grid-template-columns: 420px 1fr; column-gap: 40px; }
+          box-shadow: 0 30px 70px rgba(70,52,28,.15); display: grid; grid-template-columns: 470px 1fr; column-gap: 40px; }
     .promo { grid-column: 1 / -1; margin: 0 0 8px; padding: 12px 34px; border-radius: 34px 34px 0 0; justify-content: center; }
     .lado { grid-row: 2 / 9; padding: 22px 0 0 34px; }
     .direita { padding: 30px 34px 0 0; min-width: 0; }
     .loja, .chamada { text-align: left; } .loja .nome { font-size: 40px; white-space: nowrap; } .chamada h1 { font-size: 40px; } .chamada p { margin-left: 0; }
-    .tela .estatica { height: clamp(240px, calc(100vh - 545px), 470px); }
+    .busto { width: 240px; margin-right: 0; }
     .vitrine { margin: 0; padding: 2px 0 8px; scroll-padding-inline: 0; scroll-behavior: smooth; cursor: grab; }
     .vitrine.arrasta { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
     .seta { display: block; }
@@ -189,7 +196,7 @@
     .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .botoes .zap, .botoes .comp { margin-top: 18px; }
     .rodape { text-align: left; }
   }
-  @media (prefers-reduced-motion: reduce) { .cta, .prod.esq i, .qz-janela, .qz-midia.pula, .qz-fala.ve { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .cta, .cta::before, .prod.esq i, .qz-janela, .qz-midia.pula, .qz-fala.ve { animation: none; } }
 </style>
 </head>
 <body>
@@ -206,8 +213,10 @@
 
   <section class="hero">
     <div class="tela" id="tela">
-      <img class="estatica" src="beca/parada.webp" width="352" height="608" fetchpriority="high" alt="Béca, a perfumista do Cantinho">
-      <div class="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Quer que eu te ajude a escolher? 💕<button type="button" class="fala-op" data-quiz>🔮 Descobrir meu perfume ideal</button></div>
+      <div class="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Te ajudo a escolher? 💕<button type="button" class="fala-op" data-quiz>🔮 Meu perfume ideal</button></div>
+      <div class="busto" id="busto">
+        <img class="estatica" src="beca/parada.webp" width="352" height="608" fetchpriority="high" alt="Béca, a perfumista do Cantinho">
+      </div>
     </div>
   </section>
   </div>
@@ -367,7 +376,7 @@
     m.className = "midia"; m.alt = "Béca apresentando o Cantinho";
     if (!gif) { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; }
     m.addEventListener(gif ? "load" : "loadeddata", function () {
-      $("tela").classList.add("com-video"); $("tela").appendChild(m);
+      $("tela").classList.add("com-video"); $("busto").appendChild(m);
       if (!gif) m.play().catch(function () {});
     });
     m.src = PAGINA.video;
