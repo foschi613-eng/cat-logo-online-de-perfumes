@@ -1,0 +1,12 @@
+# Intermediário da Béca (Cloudflare Worker). A chave da API NÃO fica aqui:
+# grave-a com  npx wrangler secret put ANTHROPIC_API_KEY
+name = "beca-ia"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MODELO = "claude-haiku-5-5"
+PLANILHA = "1DsQ00CadrqyRlPYGPifuzJhugApQqv00ptmkHhQGsUk"
+ORIGENS = "https://foschi613-eng.github.io"
+LIMITE_IP_HORA = "30"     # máximo de mensagens por hora por visitante
