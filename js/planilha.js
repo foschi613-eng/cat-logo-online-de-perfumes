@@ -59,7 +59,7 @@
     if (t === "cor") return "cor";
     var regras = [
       ["topo", "topo"], ["coracao", "coracao"], ["fundo", "fundo"],
-      ["codigo", "id"], ["situacao", "situacao"], ["status", "situacao"], ["preco", "preco"], ["valor", "preco"],
+      ["codigo", "id"], ["situacao", "situacao"], ["status", "situacao"], ["preco pix", "pix"], ["preco a vista", "pix"], ["pix", "pix"], ["a vista", "pix"], ["preco", "preco"], ["valor", "preco"],
       ["quantidade", "quantidade"], ["estoque", "quantidade"], ["nome", "nome"], ["marca", "marca"], ["tipo", "tipo"],
       ["volume", "ml"], ["genero", "genero"], ["familia", "familia"], ["concentracao", "concentracao"],
       ["frase", "frase"], ["descricao", "descricao"], ["ativos", "ativos"], ["foto", "imagem"], ["imagem", "imagem"],
@@ -110,8 +110,10 @@
         var t = {};
         var ml = tem("ml") ? numero(L.ml) : velho.ml;
         var preco = tem("preco") ? numero(L.preco) : velho.preco;
+        var pix = tem("pix") ? numero(L.pix) : velho.pix;
         if (ml != null) t.ml = ml;
         if (typeof preco === "number" && preco > 0) t.preco = preco;
+        if (typeof pix === "number" && pix > 0 && !(t.preco <= pix)) t.pix = pix;
         p.tamanhos = t.ml != null || t.preco != null ? [t] : [];
       }
       var f = foto(L.imagem);

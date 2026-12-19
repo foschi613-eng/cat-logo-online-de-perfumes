@@ -235,3 +235,9 @@ ul { list-style: none; }
   .topo { gap: 10px; padding-left: 16px; padding-right: 14px; }
   .topo .marca-nome { font-size: clamp(0.86rem, 4.3vw, 1.3rem); letter-spacing: 0.14em; }   /* nome comprido cabe em uma linha */
 }
+
+/* preço no Pix / à vista */
+.cartao-preco .preco-pix { display: block; margin-top: 2px; letter-spacing: 0.02em; color: #2f7a55; font-size: 0.74rem; }
+.tamanhos strong { text-align: right; }
+.tamanhos .preco-pix { display: block; font-size: 0.78rem; color: #2f7a55; }
+.condicoes { margin-top: 8px; font-size: 0.85rem; color: var(--suave); }

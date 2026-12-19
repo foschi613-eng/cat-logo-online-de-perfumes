@@ -58,7 +58,10 @@
     var disponiveis = function () { return PRODUTOS.filter(function (p) { return !situacao(p); }); };
     var preco = function (p) {
       var v = (p.tamanhos || []).map(function (t) { return t.preco; }).filter(function (x) { return typeof x === "number"; });
-      return v.length ? brl.format(Math.min.apply(null, v)) : "consulte o valor";
+      if (!v.length) return "consulte o valor";
+      var min = Math.min.apply(null, v), pix = null;
+      (p.tamanhos || []).forEach(function (t) { if (t.preco === min && typeof t.pix === "number") pix = t.pix; });
+      return brl.format(min) + (pix != null && LOJA.precoPix !== false ? " (" + brl.format(pix) + " no Pix)" : "");
     };
     var textoDe = function (p) {
       var n = p.notas || {};
@@ -220,7 +223,7 @@
           texto: "Os valores de hoje:",
           extra: '<ul class="deba-lista">' + d.map(function (p) {
             return '<li><span>' + esc(p.nome) + (p.tipo && p.tipo !== "Body Splash" ? " (" + esc(p.tipo) + ")" : "") + '</span><strong>' + esc(preco(p)) + '</strong></li>';
-          }).join("") + '</ul><p>Quer negociar? Fale direto com a vendedora.</p>' + botaoWhats("Negociar no WhatsApp", "Olá! Vi os preços no catálogo e quero negociar."),
+          }).join("") + '</ul><p>' + (LOJA.precoPix !== false ? "No Pix ou à vista sai mais em conta." : "Esses são os preços sugeridos; no Pix ou à vista tem condição especial.") + ' Quer negociar? Fale direto com a vendedora.</p>' + botaoWhats("Negociar no WhatsApp", "Olá! Vi os preços no catálogo e quero negociar."),
           opcoes: VOLTAR
         }, m));
       },

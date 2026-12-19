@@ -92,6 +92,11 @@
     true
   );
 
+  const pixDe = (p) => {
+    const t = (p.tamanhos || []).filter((x) => typeof x.preco === "number").sort((a, b) => a.preco - b.preco)[0];
+    return t && typeof t.pix === "number" ? t.pix : null;
+  };
+  const mostraPix = typeof LOJA === "undefined" || LOJA.precoPix !== false;
   const precos = (p) => (p.tamanhos || []).map((t) => t.preco).filter((v) => typeof v === "number");
   const selo = (p) =>
     p.emBreve
@@ -158,7 +163,9 @@
         const preco = p.vendido
           ? "Vendido"
           : pr.length
-          ? `${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
+          ? `${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}${
+              mostraPix && pixDe(p) != null ? ` <small class="preco-pix">ou ${brl.format(pixDe(p))} no Pix</small>` : ""
+            }`
           : "<small>Consulte o valor</small>";
         return `
 <a class="cartao${fora ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
@@ -206,7 +213,9 @@
         ? `<div class="camada"><dt>${titulo}<small>${legenda}</small></dt><dd>${lista.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>`
         : "";
     const tamanhos = (p.tamanhos || [])
-      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}</strong></li>`)
+      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}${
+        mostraPix && typeof t.pix === "number" ? `<small class="preco-pix">${brl.format(t.pix)} no Pix ou à vista</small>` : ""
+      }</strong></li>`)
       .join("");
     const rotulo = [p.tipo, p.nome].filter(Boolean).join(" ");
     const pedido = linkWhats(
@@ -237,6 +246,7 @@
   ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
+  ${!mostraPix && (p.tamanhos || []).some((t) => typeof t.pix === "number") && !p.vendido && !p.emBreve ? `<p class="condicoes">Preço sugerido. Condições especiais no Pix ou à vista: combine com a vendedora.</p>` : ""}
   ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : p.vendido ? `<p class="aviso">Vendido. Consulte nova remessa.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
   ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${p.emBreve || esgotado ? "Avise-me quando chegar" : "Pedir pelo WhatsApp"}</a>` : ""}
 </div>`;
