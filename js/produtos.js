@@ -303,11 +303,11 @@ const PRODUTOS = [
     familia: "Floral Frutado Amadeirado",
     concentracao: "Desodorante Colônia",
     frase: "O prazer de ser livre.",
-    descricao: "Floral frutado e envolvente: a suculência da framboesa, o romantismo da rosa e um fundo macio de sândalo, tonka e musk.",
+    descricao: "Sensual e marcante: abre com manjericão, mandarina e frutas vermelhas, tem um coração misterioso de incenso com íris e jasmim e termina quente e cremoso, com baunilha, patchouli e musgo.",
     notas: {
-      topo: ["Framboesa", "Pera", "Folhas verdes"],
-      coracao: ["Rosa Copenhagen", "Íris", "Flor de pêssego"],
-      fundo: ["Cedro", "Sândalo", "Tonka", "Musk"]
+      topo: ["Manjericão", "Mandarina", "Frutas vermelhas"],
+      coracao: ["Incenso", "Íris", "Jasmim"],
+      fundo: ["Patchouli", "Baunilha", "Musgo"]
     },
     tamanhos: [{ ml: 200 }],
     imagem: "img/liberte-affair.webp",
