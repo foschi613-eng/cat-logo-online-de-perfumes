@@ -17,7 +17,8 @@ const LOJA = {
   pagamento: "",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"
-  cidade: ""                              // Ex.: "Araçatuba · SP"
+  cidade: "",                             // Ex.: "Araçatuba · SP"
+  ia: ""                                  // endereço do intermediário da IA da Béca (vazio = Béca responde só pelas regras). Ver ia/LEIA-ME.md
 };
 
 /* Cada produto:

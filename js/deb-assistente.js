@@ -38,7 +38,7 @@
           '<div class="deba-opcoes"></div>' +
         '</div>' +
         '<form class="deba-form" hidden>' +
-          '<input type="text" maxlength="200" placeholder="Ex.: perfume doce para a noite" aria-label="Escreva sua dúvida" autocomplete="off">' +
+          '<input type="text" maxlength="300" placeholder="' + (LOJA.ia ? "Do que você gosta? Pergunte…" : "Ex.: perfume doce para a noite") + '" aria-label="Escreva sua dúvida" autocomplete="off">' +
           '<button type="submit" aria-label="Enviar">➜</button>' +
         '</form>' +
         '<span class="deba-rabo" aria-hidden="true"><i></i><i></i></span>' +
@@ -121,6 +121,12 @@
         elPontos.hidden = false;
         deb.estado("pensando");
         await espera(m.demora || 750, id);
+      }
+      if (m.esperar) {                              // resposta da IA: espera chegar
+        var res = await m.esperar;
+        if (id !== vez) return;
+        if (!res) return m.falhou && m.falhou();
+        for (var k in res) m[k] = res[k];
       }
       elPontos.hidden = true;
       tipoBalao(m.tipo || "fala");
@@ -544,7 +550,37 @@
       [/perfume/, "gosto:perfume"],
       [/comprar|quero|pedir|whats|vendedor|negoci|desconto/, "vendedora"]
     ];
+    /* ---------- IA (opcional): LOJA.ia = endereço do intermediário ---------- */
+    var historico = [];
+    function responderIA(pergunta) {
+      historico.push({ role: "user", content: pergunta });
+      historico = historico.slice(-12);
+      var pedido = fetch(LOJA.ia, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mensagens: historico })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+        if (!d || !d.texto) return null;
+        historico.push({ role: "assistant", content: d.texto });
+        var achados = [];
+        (d.produtos || []).forEach(function (n) {
+          PRODUTOS.forEach(function (p) { if (limpo(p.nome) === limpo(n) && achados.indexOf(p) < 0) achados.push(p); });
+        });
+        return {
+          texto: d.texto,
+          extra: (achados.length ? cartoes(ordenar(achados)) : "") +
+            (d.whatsapp ? botaoWhats("Falar com a vendedora", d.whatsapp) : ""),
+          anim: achados.length ? "animada" : undefined
+        };
+      });
+      return dizer({
+        voce: pergunta, pensando: "Hum… deixa eu pensar", esperar: pedido, opcoes: VOLTAR,
+        falhou: function () { historico.pop(); responderRegras(pergunta); }
+      });
+    }
     function responder(pergunta) {
+      return LOJA.ia ? responderIA(pergunta) : responderRegras(pergunta);
+    }
+    function responderRegras(pergunta) {
       var t = limpo(pergunta), v = { voce: pergunta };
       var porNome = PRODUTOS.filter(function (p) { return t.indexOf(limpo(p.nome)) >= 0; });
       if (porNome.length) {
