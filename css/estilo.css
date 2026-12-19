@@ -133,6 +133,8 @@ ul { list-style: none; }
 }
 .selo.esgotado { color: var(--suave); background: rgba(255, 255, 255, 0.9); border: 1px solid var(--linha); }
 .selo.breve { color: #fff; background: var(--texto); }
+.selo.promo { color: #fff; background: #b8323f; }
+.cartao-preco s, .ficha s { font-size: 0.8em; color: var(--suave); margin-right: 4px; }
 .indisponivel .cartao-arte svg, .indisponivel .cartao-arte img { opacity: 0.5; }
 .cartao-arte.foto, .ficha-arte.foto { background: #fff; }
 .cartao-arte.foto { aspect-ratio: 1 / 1; border-bottom: 1px solid var(--linha); }

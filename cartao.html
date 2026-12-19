@@ -128,7 +128,7 @@
   .tit { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 2px 10px; }
   .tit h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 25px; font-weight: 600; color: var(--vinho); }
   .tit a { font-size: 14px; color: var(--rosa); font-weight: 500; text-decoration: none; }
-  .vitrine { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
+  .vitrine { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
   .vitrine::-webkit-scrollbar { display: none; }
   /* carrossel: setas aparecem no computador; no celular é só deslizar */
   .carrossel { position: relative; }
@@ -147,6 +147,8 @@
   .prod.esq b { height: 2.4em; margin-top: 8px; border-radius: 8px; background: #f4eee5; }
   @keyframes brilha { to { background-position: -200% 0; } }
   .prod { position: relative; }
+  .prod em.em-promo { background: #b8323f; }
+  .prod span s { color: var(--suave); font-weight: 400; font-size: 13px; margin-right: 3px; }
   .prod em { position: absolute; top: 12px; left: 12px; padding: 3px 8px; border-radius: 99px; background: var(--texto); color: #fff; font-style: normal; font-size: 11px; font-weight: 600; }
   .como { list-style: none; margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 6px 16px rgba(70,52,28,.08); display: grid; gap: 10px; }
   .como li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
@@ -180,7 +182,7 @@
     .direita { padding: 30px 34px 0 0; min-width: 0; }
     .loja, .chamada { text-align: left; } .loja .nome { font-size: 40px; white-space: nowrap; } .chamada h1 { font-size: 40px; } .chamada p { margin-left: 0; }
     .tela .estatica { height: clamp(240px, calc(100vh - 545px), 470px); }
-    .vitrine { margin: 0; padding: 2px 0 8px; scroll-behavior: smooth; cursor: grab; }
+    .vitrine { margin: 0; padding: 2px 0 8px; scroll-padding-inline: 0; scroll-behavior: smooth; cursor: grab; }
     .vitrine.arrasta { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
     .seta { display: block; }
     .prod { flex-basis: 150px; }
@@ -216,10 +218,10 @@
     <span id="ctaSub">perfumes, body splashes e hidratantes com preços</span>
   </a>
 
-  <div class="tit"><h2>Disponíveis agora</h2><a href="./">ver todos</a></div>
+  <div class="tit"><h2>Destaques</h2></div>
   <div class="carrossel">
   <button type="button" class="seta ant" id="setaAnt" aria-label="Produtos anteriores">‹</button>
-  <div class="vitrine" id="vitrine" aria-busy="true" tabindex="0" aria-label="Produtos disponíveis"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
+  <div class="vitrine" id="vitrine" aria-busy="true" tabindex="0" aria-label="Destaques: promoções e últimas unidades"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
   <button type="button" class="seta prox" id="setaProx" aria-label="Próximos produtos">›</button>
   </div>
   <p class="breve" id="breve"></p>
@@ -274,15 +276,21 @@
   var daPlanilha = false;   // preço só aparece quando vem da planilha (a lista de reserva tem preços antigos)
   function vitrine() {
     var disp = PRODUTOS.filter(function (p) { return p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false; });
-    disp.sort(function (a, b) { return (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0); });
-    $("vitrine").innerHTML = disp.slice(0, 10).map(function (p) {
+    /* Destaques: promoções (coluna "Promoção (R$)"), depois últimas unidades (Quantidade 1 ou 2), depois os marcados como Destaque.
+       Se nada estiver marcado, mostra os disponíveis para a seção não ficar vazia. */
+    var ultimas = function (p) { return daPlanilha && p.quantidade > 0 && p.quantidade <= 2; };
+    var peso = function (p) { return p.promo ? 3 : ultimas(p) ? 2 : p.destaque ? 1 : 0; };
+    var dest = disp.filter(function (p) { return peso(p) > 0; });
+    if (!dest.length) dest = disp.slice();
+    dest.sort(function (a, b) { return peso(b) - peso(a); });
+    $("vitrine").innerHTML = dest.slice(0, 10).map(function (p) {
       var t = (p.tamanhos && p.tamanhos[0]) || {};
       var img = /^https?:/.test(p.imagem) || /^img\//.test(p.imagem) ? p.imagem : "";
       return '<a class="prod" href="./#' + encodeURIComponent(p.id) + '">' +
-        (daPlanilha && p.quantidade > 0 && p.quantidade <= 2 ? "<em>Últimas unidades</em>" : "") +
+        (p.promo && daPlanilha ? '<em class="em-promo">Promoção</em>' : ultimas(p) ? "<em>Últimas unidades</em>" : "") +
         '<img loading="lazy" decoding="async" width="132" height="132" alt="" src="' + esc(img) + '">' +
         "<b>" + esc(p.nome) + "</b><small>" + esc([p.marca, p.tipo].filter(Boolean).join(" · ")) + "</small>" +
-        (t.preco && daPlanilha ? "<span>" + real(t.preco) + "</span>" : "") + "</a>";
+        (t.preco && daPlanilha ? "<span>" + (p.precoDe ? "<s>" + real(p.precoDe) + "</s> " : "") + real(t.preco) + "</span>" : "") + "</a>";
     }).join("");
     $("vitrine").removeAttribute("aria-busy");
     if (window.marcaSetas) setTimeout(marcaSetas, 50);
@@ -298,6 +306,9 @@
       auto.push("Body splashes a partir de " + menor);
       $("aPartir").textContent = "a partir de " + menor;
     }
+    if (daPlanilha) disp.filter(function (p) { return p.promo && p.precoDe; }).slice(0, 3).forEach(function (p) {
+      auto.unshift("Promoção: " + p.nome + " de " + real(p.precoDe) + " por " + real(p.tamanhos[0].preco));
+    });
     if (breve) auto.push(breve + " novidades chegando: Wepink, Lab 8 e Aura");
   }
   var auto = [], vez = 0;
