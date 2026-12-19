@@ -2,7 +2,7 @@ name: Baixar fotos de origem
 on:
   push:
     branches: [claude/project-thread-bt0wyu]
-    paths: [fotos-origem/urls.txt]
+    paths: [fotos-origem/urls.txt, fotos-origem/lab8.sh]
 permissions:
   contents: write
 jobs:
@@ -11,11 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          [ -n "$(ls fotos-origem/*.bin 2>/dev/null)" ] && exit 0
           cd fotos-origem
           while read -r nome url; do
             curl -sSL -A "Mozilla/5.0" -o "$nome.bin" "$url" || echo "falhou $nome"
           done < urls.txt
           ls -la
+      - run: bash fotos-origem/lab8.sh
       - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
