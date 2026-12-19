@@ -21,7 +21,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/deb.css">
 <style>
   :root { color-scheme: light only; --rosa: #e2557f; --vinho: #8a3b55; --texto: #4a2a31; --suave: #b77a8c; }
   * { box-sizing: border-box; }
@@ -36,15 +35,21 @@
   .loja h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 42px; line-height: 1; margin: 0; color: var(--vinho); }
   .loja p { margin: 6px 0 0; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--suave); }
 
-  /* Béca + balão */
-  .hero { position: relative; display: flex; align-items: flex-end; justify-content: center; margin-top: 10px; min-height: 300px; }
-  .palco { display: block; cursor: pointer; margin-left: 96px; }
-  .fala { position: absolute; left: 0; top: 18px; width: 180px; padding: 14px 15px; border-radius: 20px 20px 4px 20px; background: #fff;
-          box-shadow: 0 8px 20px rgba(138,59,85,.13); font-size: 15px; line-height: 1.35; opacity: 0; transform: translateY(6px);
-          transition: opacity .5s, transform .5s; }
-  .fala.ve { opacity: 1; transform: none; }
+  /* Béca: quadro do vídeo de apresentação (por enquanto a imagem parada) */
+  .hero { margin-top: 14px; }
+  .tela { position: relative; aspect-ratio: 1 / 1; border-radius: 26px; overflow: hidden;
+          background: radial-gradient(70% 55% at 50% 38%, #fff 0%, #fbe3ea 60%, #f4c6d4 100%); box-shadow: 0 14px 30px rgba(138,59,85,.16); }
+  .tela::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(circle at 18% 78%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+      radial-gradient(circle at 84% 30%, rgba(255,255,255,.9) 0 4px, transparent 5px),
+      radial-gradient(circle at 74% 82%, rgba(226,85,127,.35) 0 5px, transparent 6px),
+      radial-gradient(circle at 12% 34%, rgba(226,85,127,.3) 0 4px, transparent 5px); }
+  .tela .estatica { position: absolute; bottom: 0; right: 4%; height: 94%; }
+  .tela .midia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tela.com-video .estatica, .tela.com-video .fala { display: none; }
+  .fala { position: absolute; left: 14px; top: 16px; width: 172px; padding: 13px 14px; border-radius: 20px 20px 20px 4px; background: #fff;
+          box-shadow: 0 8px 20px rgba(138,59,85,.13); font-size: 15px; line-height: 1.35; }
   .fala b { color: var(--rosa); }
-  .fala::after { content: ""; position: absolute; right: -10px; bottom: 0; border: 10px solid transparent; border-left-color: #fff; border-bottom: 0; }
 
   /* botão principal */
   .cta { position: relative; display: block; margin-top: 6px; padding: 18px 20px; border-radius: 22px; text-decoration: none; text-align: center;
@@ -83,18 +88,45 @@
   .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 99px;
            font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   .aviso.ve { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .cta { animation: none; } .fala { transition: none; } }
+  /* faixa de promoções */
+  .promo { display: flex; align-items: center; gap: 10px; margin: -26px -20px 18px; padding: 10px 20px; background: var(--vinho); color: #fff; font-size: 14.5px; min-height: 42px; }
+  .promo i { font-style: normal; font-size: 18px; }
+  .promo span { transition: opacity .4s; }
+  .promo:empty { display: none; }
+
+  /* computador: duas colunas */
+  @media (min-width: 900px) {
+    body { align-items: center; min-height: 100vh; background: radial-gradient(90% 80% at 30% 20%, #fff 0%, #fdf1f4 50%, #f6d6e0 100%); }
+    .pg { max-width: 1080px; min-height: 0; margin: 32px; padding: 0 0 34px; border-radius: 34px; background: rgba(255,255,255,.55);
+          box-shadow: 0 30px 70px rgba(138,59,85,.15); display: grid; grid-template-columns: 420px 1fr; column-gap: 40px; }
+    .promo { grid-column: 1 / -1; margin: 0 0 8px; padding: 12px 34px; border-radius: 34px 34px 0 0; justify-content: center; }
+    .lado { grid-row: 2 / 9; padding: 22px 0 0 34px; }
+    .direita { padding: 30px 34px 0 0; min-width: 0; }
+    .loja { text-align: left; } .loja h1 { font-size: 46px; white-space: nowrap; }
+    .tela { aspect-ratio: 4 / 5; }
+    .vitrine { margin: 0; padding: 2px 0 8px; }
+    .prod { flex-basis: 150px; }
+    .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .botoes .zap, .botoes .comp { margin-top: 18px; }
+    .rodape { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cta { animation: none; } }
 </style>
 </head>
 <body>
 <main class="pg">
+  <div class="promo" id="promo"></div>
+  <div class="lado">
   <header class="loja"><h1>Cantinho da Béca</h1><p>Perfumaria</p></header>
 
   <section class="hero">
-    <div class="fala" id="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Vem escolher o seu cheirinho comigo? 💕</div>
-    <a class="palco" id="palco" href="./" aria-label="Ver o catálogo"></a>
+    <div class="tela" id="tela">
+      <img class="estatica" src="beca/parada.webp" alt="Béca, a perfumista do Cantinho">
+      <div class="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Vem escolher o seu cheirinho comigo? 💕</div>
+    </div>
   </section>
+  </div>
 
+  <div class="direita">
   <a class="cta" href="./">
     <strong>Ver o catálogo →</strong>
     <span>perfumes, body splashes e hidratantes</span>
@@ -110,13 +142,16 @@
   <div class="vitrine" id="vitrine"></div>
   <p class="breve" id="breve"></p>
 
+  <div class="botoes">
   <a class="zap" id="zap" href="#">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
     Falar no WhatsApp
   </a>
   <button class="comp" id="comp" type="button">💌 Indicar para uma amiga</button>
+  </div>
 
   <p class="rodape">Revenda independente de produtos Wepink, Lab 8 e Aura Beauty</p>
+  </div>
 </main>
 <div class="aviso" id="aviso">Link copiado!</div>
 
@@ -125,6 +160,13 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  /* ===== AJUSTES DESTA PÁGINA =====
+     video: vídeo (.mp4) ou GIF da Béca se apresentando. Enquanto o arquivo não existir, aparece a Béca animada do site.
+     promocoes: frases da faixa do topo (passam uma a uma). Vazio = só as automáticas (menor preço e novidades). */
+  var PAGINA = {
+    video: "beca/apresentacao.mp4",
+    promocoes: []
+  };
   var LINK = location.origin + location.pathname;   // o endereço desta página (vale também com domínio próprio)
 
   $("zap").href = "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") +
@@ -153,21 +195,40 @@
     }).join("");
     var breve = PRODUTOS.filter(function (p) { return p.emBreve; }).length;
     $("breve").textContent = breve ? "+ " + breve + " novidades chegando em breve 🎁" : "";
+    /* frases automáticas da faixa: menor preço de body splash disponível e novidades */
+    var splash = disp.filter(function (p) { return /splash/i.test(p.tipo || "") && p.tamanhos && p.tamanhos[0] && p.tamanhos[0].preco; })
+                     .map(function (p) { return p.tamanhos[0].preco; });
+    auto = [];
+    if (splash.length) auto.push("Body splashes a partir de " + real(Math.min.apply(null, splash)));
+    if (breve) auto.push(breve + " novidades chegando: Wepink, Lab 8 e Aura");
+  }
+  var auto = [], vez = 0;
+  function faixa() {
+    var frases = PAGINA.promocoes.concat(auto);
+    if (!frases.length) { $("promo").innerHTML = ""; return; }
+    var f = frases[vez++ % frases.length];
+    if (!$("promo").firstChild) $("promo").innerHTML = "<i>🎁</i><span></span>";
+    var sp = $("promo").querySelector("span");
+    sp.style.opacity = 0;
+    setTimeout(function () { sp.textContent = f; sp.style.opacity = 1; }, 350);
   }
   window.Catalogo = { atualizar: vitrine };   // a planilha chama isto quando chega
-  vitrine();
+  vitrine(); faixa(); setInterval(faixa, 4000);
+
+  /* vídeo/GIF da Béca: se o arquivo existir, ocupa o lugar da Béca animada */
+  if (PAGINA.video) {
+    var gif = /\.gif$/i.test(PAGINA.video);
+    var m = document.createElement(gif ? "img" : "video");
+    m.className = "midia"; m.alt = "Béca apresentando o Cantinho";
+    if (!gif) { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; }
+    m.addEventListener(gif ? "load" : "loadeddata", function () {
+      $("tela").classList.add("com-video"); $("tela").appendChild(m);
+      if (!gif) m.play().catch(function () {});
+    });
+    m.src = PAGINA.video;
+  }
 })();
 </script>
 <script src="js/planilha.js"></script>
-<script src="js/beca-rig.js" defer></script>
-<script>
-  window.addEventListener("load", function () {
-    setTimeout(function () { document.getElementById("fala").classList.add("ve"); }, 900);
-    if (!window.Deb) return;
-    var deb = Deb.criar(document.getElementById("palco"), { altura: 290 });
-    deb.estado("obrigada");
-    setTimeout(function () { deb.estado("acenar"); }, 4300);
-  });
-</script>
 </body>
 </html>
