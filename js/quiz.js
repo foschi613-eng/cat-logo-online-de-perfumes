@@ -115,6 +115,7 @@
         setTimeout(function () { passo++; passo < PERGUNTAS.length ? pergunta() : calcula(); }, 1100);
       });
     });
+    corpo.querySelector("button").focus({ preventScroll: true });
   }
 
   function calcula() {
@@ -135,7 +136,7 @@
         '<img alt="" src="' + esc(p.imagem) + '"><div><b>' + esc(p.nome) + "</b>" +
         "<small>" + esc([p.marca, p.tipo].filter(Boolean).join(" · ")) + (p.emBreve ? " · em breve" : "") + "</small>" +
         (x.porque.length ? "<p>" + esc(x.porque.slice(0, 2).join(" · ")) + "</p>" : "") +
-        (t.preco && !p.emBreve ? "<span>" + real(t.preco) + "</span>" : "") + "</div></a>";
+        (t.preco && !p.emBreve && window.PRECOS_OK ? "<span>" + real(t.preco) + "</span>" : "") + "</div></a>";
     }).join("") + "</div>" + botoesFim(top);
     liga(top);
   }
@@ -151,24 +152,28 @@
 
   function comeca() { passo = 0; resp = {}; pergunta(); }
 
+  var voltaPara = null;
   function abre() {
+    voltaPara = document.activeElement;
     if (!caixa) monta();
     caixa.hidden = false;
     document.body.style.overflow = "hidden";
     comeca();
   }
-  function fecha() { caixa.hidden = true; document.body.style.overflow = ""; }
+  function fecha() { caixa.hidden = true; document.body.style.overflow = ""; if (voltaPara && voltaPara.focus) voltaPara.focus(); }
 
   function monta() {
     caixa = document.createElement("div");
     caixa.className = "qz";
     caixa.setAttribute("role", "dialog");
+    caixa.setAttribute("aria-modal", "true");
     caixa.setAttribute("aria-label", "Quiz: descubra o seu perfume ideal");
     caixa.innerHTML = '<div class="qz-janela"><button type="button" class="qz-x" aria-label="Fechar">✕</button>' +
       '<div class="qz-palco"><div class="qz-midia"></div><div class="qz-fala"></div></div><div class="qz-corpo"></div></div>';
     document.body.appendChild(caixa);
     midia = caixa.querySelector(".qz-midia");
     fala = caixa.querySelector(".qz-fala");
+    fala.setAttribute("aria-live", "polite");
     corpo = caixa.querySelector(".qz-corpo");
     caixa.querySelector(".qz-x").addEventListener("click", fecha);
     caixa.addEventListener("click", function (e) { if (e.target === caixa) fecha(); });

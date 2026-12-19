@@ -129,6 +129,7 @@
       if (tem("cor") && /^#[0-9a-f]{3,8}$/i.test(texto(L.cor))) p.cor = texto(L.cor);
       if (tem("destaque")) { if (sim(L.destaque)) p.destaque = true; else delete p.destaque; }
 
+      if (tem("quantidade") && texto(L.quantidade) !== "") p.quantidade = numero(L.quantidade);
       if (sit.indexOf("vend") === 0) p.vendido = true;
       else if (sit.indexOf("esgot") === 0) p.disponivel = false;
       else if (sit.indexOf("breve") >= 0) p.emBreve = true;
