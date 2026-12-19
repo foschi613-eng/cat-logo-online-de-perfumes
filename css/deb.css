@@ -205,7 +205,9 @@
 
 .deba-conteudo {
   position: relative;
-  max-height: max(150px, calc(100dvh - var(--h) - 150px));
+  /* o balão cresce até encostar embaixo do topo do site (logo e botão do WhatsApp continuam à vista) */
+  max-height: max(110px, calc(100vh - var(--h) - 206px));
+  max-height: max(110px, calc(100dvh - var(--h) - 206px));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2px 3px 2px 2px;
@@ -289,7 +291,8 @@
   transition: background .15s, border-color .15s, transform .15s;
 }
 .deba-opcoes button::before { content: "▸"; position: absolute; left: 10px; top: 50%; transform: translateY(-52%); color: #8c6d36; }
-.deba-opcoes button:hover, .deba-opcoes button:focus-visible { background: #f7efe0; border-color: #8c6d36; outline: none; }
+.deba-opcoes button:focus-visible { background: #f7efe0; border-color: #8c6d36; outline: none; }
+@media (hover: hover) { .deba-opcoes button:hover { background: #f7efe0; border-color: #8c6d36; } }
 .deba-opcoes button:active { transform: scale(.98); }
 .deba-opcoes button.volta { color: #6f665b; background: #fff; }
 .deba-opcoes button.volta::before { content: "‹"; }
@@ -389,6 +392,10 @@
   .deba { --h: 206px; right: 14px; }
   .deba-deb { transform: none; }
   .deba-balao { width: 370px; }
+}
+/* tela baixa (celular deitado): a Béca fica menor para o balão caber */
+@media (max-height: 480px) {
+  .deba { --h: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .deba-balao, .deba-extra.entra, .deba-opcoes.entra { animation: none; }

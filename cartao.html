@@ -22,10 +22,10 @@
 <link rel="stylesheet" href="css/deb.css?v=9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   /* cores vêm de css/tema.css (as mesmas do catálogo); "rosa" aqui é o dourado da marca */
-  :root { color-scheme: light only; --rosa: var(--ouro); --vinho: var(--tinta); --texto: var(--tinta); --suave: var(--tinta-suave); }
+  :root { color-scheme: light only; --rosa: var(--ouro, #8c6d36); --vinho: var(--tinta, #1f1b17); --texto: var(--tinta, #1f1b17); --suave: var(--tinta-suave, #6f665b); }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #faf7f2; color: var(--texto); font-family: Jost, system-ui, sans-serif; }
   body { display: flex; justify-content: center; }
@@ -80,7 +80,8 @@
              background: #fffdf8; color: var(--texto); font: 500 15.5px Jost, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer;
              transition: background .15s, border-color .15s, transform .15s; animation: entra .3s ease-out both; }
   .escolha::before { content: "▸"; position: absolute; left: 11px; top: 50%; transform: translateY(-52%); color: var(--rosa); }
-  .escolha:hover, .escolha:focus-visible { background: #f7efe0; border-color: var(--rosa); }
+  .escolha:focus-visible { background: #f7efe0; border-color: var(--rosa); }
+  @media (hover: hover) { .escolha:hover { background: #f7efe0; border-color: var(--rosa); } }
   .escolha:active { transform: scale(.98); }
   .escolha.esc { background: var(--rosa); border-color: var(--rosa); color: #fff; } .escolha.esc::before { color: #fff; }
   .escolha:nth-child(2) { animation-delay: .06s; } .escolha:nth-child(3) { animation-delay: .12s; } .escolha:nth-child(4) { animation-delay: .18s; }
