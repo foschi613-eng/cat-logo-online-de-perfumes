@@ -12,7 +12,7 @@
 
   function altura(retrato) {
     var w = retrato.clientWidth || 340, max = +retrato.dataset.max || 620;
-    if (innerWidth >= 900 && retrato.id === "retrato") max = Math.min(max, innerHeight - 330);   // no computador, a caixa de fala cabe na primeira tela
+    if (innerWidth >= 900 && retrato.id === "retrato") max = Math.min(max, innerHeight - 350);   // no computador, a caixa de fala cabe na primeira tela
     return Math.max(260, Math.min(max, Math.round(w * 0.95 * 1520 / 880)));
   }
 
