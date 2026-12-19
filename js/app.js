@@ -92,6 +92,37 @@
     true
   );
 
+  const NIVEL = { baixa: 1, leve: 1, media: 2, moderada: 2, alta: 3, intensa: 4, forte: 4 };
+  const medidor = (rotulo, v) => {
+    if (!v) return "";
+    const n = NIVEL[String(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()] || 0;
+    const pontos = n ? `<span class="medidor" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i class="${k <= n ? "on" : ""}"></i>`).join("")}</span>` : "";
+    return `<div class="perfil-item"><dt>${rotulo}</dt><dd>${pontos}${esc(v)}</dd></div>`;
+  };
+  const perfil = (p) => {
+    const itens = [
+      medidor("Fixação", p.fixacao),
+      medidor("Projeção", p.projecao),
+      p.ocasiao ? `<div class="perfil-item"><dt>Quando usar</dt><dd>${esc(p.ocasiao)}</dd></div>` : "",
+      p.acordes && p.acordes.length ? `<div class="perfil-item"><dt>Acordes</dt><dd>${p.acordes.map(esc).join(" · ")}</dd></div>` : ""
+    ].join("");
+    const fortes = p.pontos && p.pontos.length ? `<p class="pontos">${p.pontos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : "";
+    return itens || fortes ? `<h3>Perfil</h3>${fortes}${itens ? `<dl class="perfil">${itens}</dl>` : ""}` : "";
+  };
+  const modoDeUsar = (p) => {
+    const tipo = (p.tipo || "").toLowerCase(), marca = (p.marca || "").toLowerCase();
+    let t = "";
+    if (/roll/.test(tipo)) t = "Aplique direto na axila limpa e seca, rolando para cima e para baixo. Espere secar antes de vestir a roupa.";
+    else if (/cream|lotion|hidrat/.test(tipo))
+      t = "Aplique na pele limpa e seca, massageando até absorver. Depois, use o body splash ou o perfume da mesma linha: a fragrância dura mais." ;
+    else if (/^lab ?8/.test(marca)) t = "Borrife na pele, longe do rosto, nas áreas mais quentes: pescoço, nuca e dobras dos braços. Reaplique se quiser mais intensidade.";
+    else if (/aura/.test(marca)) t = "Borrife no corpo sempre que quiser; reaplicar ao longo do dia renova o perfume. Com a body lotion por baixo, a fragrância fixa mais.";
+    else if (/splash|perfume|col[oô]nia|kit/.test(tipo))
+      t = "Borrife direto na pele, de preferência nos pontos de pulsação: base do pescoço, punhos, dobras dos cotovelos e atrás das orelhas. Para durar mais, use junto o body cream da mesma fragrância.";
+    if (!t) return "";
+    const cuidado = /roll/.test(tipo) ? "" : " Uso externo. Evite contato com os olhos e guarde em lugar fresco, longe do sol.";
+    return `<h3>Como usar</h3><p class="como-usar">${t}${cuidado}</p>`;
+  };
   const precos = (p) => (p.tamanhos || []).map((t) => t.preco).filter((v) => typeof v === "number");
   const selo = (p) =>
     p.emBreve
@@ -224,9 +255,11 @@
   <p class="cartao-meta">${[p.concentracao, p.familia, p.genero].filter(Boolean).map(esc).join(" · ")}</p>
   ${p.frase ? `<p class="ficha-frase">${esc(p.frase)}</p>` : ""}
   <p class="ficha-descricao">${esc(p.descricao)}</p>
+  ${perfil(p)}
   ${
     temNotas
       ? `<h3>Pirâmide olfativa</h3>
+  <p class="piramide-intro">Topo é o que você sente primeiro, nos minutos iniciais. Coração é a alma do perfume, que aparece depois. Fundo é o que fica na pele por mais tempo.</p>
   <dl class="piramide">
     ${camada("Topo", "notas de saída", n.topo)}
     ${camada("Coração", "notas de corpo", n.coracao)}
@@ -234,6 +267,7 @@
   </dl>`
       : ""
   }
+  ${modoDeUsar(p)}
   ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>

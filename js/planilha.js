@@ -63,7 +63,8 @@
       ["quantidade", "quantidade"], ["estoque", "quantidade"], ["nome", "nome"], ["marca", "marca"], ["tipo", "tipo"],
       ["volume", "ml"], ["genero", "genero"], ["familia", "familia"], ["concentracao", "concentracao"],
       ["frase", "frase"], ["descricao", "descricao"], ["ativos", "ativos"], ["foto", "imagem"], ["imagem", "imagem"],
-      ["destaque", "destaque"]
+      ["destaque", "destaque"],
+      ["fixacao", "fixacao"], ["projecao", "projecao"], ["ocasiao", "ocasiao"], ["pontos fortes", "pontos"], ["acordes", "acordes"]
     ];
     for (var i = 0; i < regras.length; i++) {
       // "Notas de topo / coração / fundo": a palavra pode vir no meio; as demais, no começo do título
@@ -99,12 +100,17 @@
 
       p.id = pid;
       p.nome = nome;
-      ["marca", "tipo", "genero", "familia", "frase", "descricao", "concentracao"].forEach(function (c) { if (tem(c)) p[c] = texto(L[c]); });
+      ["marca", "tipo", "genero", "familia", "frase", "descricao", "concentracao", "fixacao", "projecao", "ocasiao"].forEach(function (c) { if (tem(c)) p[c] = texto(L[c]); });
       if (/^unissex$/i.test(p.genero || "")) p.genero = "Compartilhável";   // unissex = compartilhável
       if (tem("topo") || tem("coracao") || tem("fundo")) {
         var n = { topo: lista(L.topo), coracao: lista(L.coracao), fundo: lista(L.fundo) };
         if (n.topo.length || n.coracao.length || n.fundo.length) p.notas = n; else delete p.notas;
       }
+      ["pontos", "acordes"].forEach(function (c) {
+        if (!tem(c)) return;
+        var v = texto(L[c]).split(c === "pontos" ? /\s*;\s*/ : /\s*[;,]\s*/).filter(Boolean);
+        if (v.length) p[c] = v; else delete p[c];
+      });
       if (tem("ativos")) { var at = lista(L.ativos); if (at.length) p.ativos = at; else delete p.ativos; }
       if (tem("ml") || tem("preco")) {
         var velho = (antigo && antigo.tamanhos && antigo.tamanhos[0]) || {};

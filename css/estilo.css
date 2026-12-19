@@ -235,3 +235,15 @@ ul { list-style: none; }
   .topo { gap: 10px; padding-left: 16px; padding-right: 14px; }
   .topo .marca-nome { font-size: clamp(0.86rem, 4.3vw, 1.3rem); letter-spacing: 0.14em; }   /* nome comprido cabe em uma linha */
 }
+
+/* perfil do perfume na ficha */
+.piramide-intro, .como-usar { font-size: 0.9rem; color: var(--suave); line-height: 1.55; margin: 4px 0 10px; }
+.pontos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.pontos span { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #fbe9ef; color: #8a3557; }
+.perfil { display: grid; gap: 8px; margin: 0 0 6px; }
+.perfil-item { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
+.perfil-item dt { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apagado); }
+.perfil-item dd { margin: 0; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.medidor { display: inline-flex; gap: 3px; }
+.medidor i { width: 14px; height: 6px; border-radius: 3px; background: #eadfd3; }
+.medidor i.on { background: var(--ouro); }
