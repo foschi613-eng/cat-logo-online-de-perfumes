@@ -100,6 +100,7 @@
       p.id = pid;
       p.nome = nome;
       ["marca", "tipo", "genero", "familia", "frase", "descricao", "concentracao"].forEach(function (c) { if (tem(c)) p[c] = texto(L[c]); });
+      if (/^unissex$/i.test(p.genero || "")) p.genero = "Compartilhável";   // unissex = compartilhável
       if (tem("topo") || tem("coracao") || tem("fundo")) {
         var n = { topo: lista(L.topo), coracao: lista(L.coracao), fundo: lista(L.fundo) };
         if (n.topo.length || n.coracao.length || n.fundo.length) p.notas = n; else delete p.notas;
