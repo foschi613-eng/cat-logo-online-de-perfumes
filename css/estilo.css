@@ -1,3 +1,7 @@
+/* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
+   tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
+@import url("tema.css?v=9");
+
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
   /* cores e fontes vêm de css/tema.css (o mesmo da página de boas-vindas) */
@@ -70,11 +74,11 @@ ul { list-style: none; }
 }
 .sobretitulo { font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--ouro); }
 .hero h1 {
-  margin: 12px auto 0; max-width: 16ch;
+  margin: 12px auto 0; max-width: 20ch; text-wrap: balance;
   font-family: var(--serifa); font-weight: 600;
   font-size: clamp(2.1rem, 7.6vw, 4.2rem); line-height: 1.06; letter-spacing: -0.005em;
 }
-.hero h1 em { font-style: normal; color: var(--ouro); }
+.hero h1 em { font-style: normal; color: var(--ouro); white-space: nowrap; }
 .hero-texto { margin: 12px auto 0; max-width: 40ch; color: var(--suave); font-size: 1.02rem; line-height: 1.45; }
 /* botões da abertura: dourado (principal) e contorno (secundário), iguais aos da página de boas-vindas */
 .hero-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
@@ -106,7 +110,7 @@ ul { list-style: none; }
   color: var(--suave); background: transparent; border: 1px solid var(--linha); border-radius: 999px;
   cursor: pointer; transition: all 0.2s;
 }
-.chip:hover { color: var(--texto); border-color: rgba(70, 52, 28, 0.4); }
+@media (hover: hover) { .chip:hover { color: var(--texto); border-color: rgba(70, 52, 28, 0.4); } }
 .chip[aria-pressed="true"] { color: #fff; background: var(--texto); border-color: var(--texto); font-weight: 400; }
 .chip:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
 .contagem { margin: 18px 2px 16px; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--suave); }
@@ -157,8 +161,8 @@ ul { list-style: none; }
 .cartao-preco small { font-size: 0.68rem; font-weight: 400; color: var(--suave); letter-spacing: 0.06em; }
 
 /* ---------- Em breve (menos destaque) ---------- */
-.breve { margin-top: clamp(44px, 8vw, 80px); padding-top: 26px; border-top: 1px solid var(--linha); }
-.breve[hidden], .grade[hidden] { display: none; }
+section.breve { margin-top: clamp(44px, 8vw, 80px); padding-top: 26px; border-top: 1px solid var(--linha); }
+section.breve[hidden], .grade[hidden] { display: none; }
 .breve-titulo { font-family: var(--serifa); font-weight: 400; font-size: 1.7rem; color: var(--suave); }
 .breve-texto { margin: 4px 0 18px; font-size: 0.86rem; color: var(--apagado); }
 .grade-breve { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -182,7 +186,7 @@ ul { list-style: none; }
 .ficha[open] { animation: subir 0.35s ease; }
 @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
 .fechar {
-  position: sticky; top: 10px; float: right; z-index: 2; margin: 10px 10px -54px 0;
+  position: sticky; top: 10px; float: right; z-index: 2; margin: 10px 18px -54px 0;
   width: 44px; height: 44px; font-size: 1.7rem; line-height: 1; font-family: var(--sans); font-weight: 400;
   color: var(--texto); background: rgba(255, 255, 255, 0.85); border: 1px solid var(--linha); border-radius: 50%; cursor: pointer;
 }
@@ -268,7 +272,8 @@ ul { list-style: none; }
 .periodo-lado { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 8px; font-size: 0.82rem; color: var(--apagado); min-width: 0; }
 .periodo-lado.on { background: var(--ouro-fundo); color: var(--ouro-escuro); box-shadow: inset 0 0 0 1px var(--borda); }
 .estacoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-.estacoes span { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 10px; font-size: 0.78rem; background: var(--superficie-2); color: #b9afa2; }
+.estacoes span { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; border-radius: 10px; font-size: 0.76rem; white-space: nowrap; background: var(--superficie-2); color: #b9afa2; }
+.estacoes svg { width: 13px; height: 13px; }
 .estacoes span.on { background: var(--ouro-fundo); color: var(--ouro-escuro); box-shadow: inset 0 0 0 1px var(--borda); }
 .ocasioes { display: flex; flex-wrap: wrap; gap: 6px; }
 .ocasioes span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--borda); color: var(--ouro-escuro); background: #fff; }

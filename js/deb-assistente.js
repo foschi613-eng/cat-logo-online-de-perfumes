@@ -98,6 +98,9 @@
           if (id !== vez) { clearInterval(t); digitando = null; return; }
           i += 2;
           elTexto.textContent = letras.slice(0, i).join("");
+          /* texto comprido: a linha que está sendo escrita fica sempre à vista */
+          var passou = elTexto.offsetTop + elTexto.offsetHeight - conteudo.clientHeight;
+          if (passou > conteudo.scrollTop) conteudo.scrollTop = passou;
           if (i >= letras.length) fim();
         }, 26);
         digitando = fim;
