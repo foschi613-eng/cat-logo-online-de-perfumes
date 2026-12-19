@@ -384,3 +384,4 @@
   .deba-balao, .deba-extra.entra, .deba-opcoes.entra { animation: none; }
   .deba-deb { transition: none; }
 }
+.deba-prod small.deba-porque { display: block; margin-top: 2px; color: #a0476b; font-size: .76rem; line-height: 1.3; }
