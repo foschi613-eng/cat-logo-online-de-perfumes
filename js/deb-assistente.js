@@ -222,7 +222,7 @@
       festa: { nome: "festas", re: /festa|ousad|marcante|intens|doce|caramelo|cereja|vibrante/, forte: true },
       calor: { nome: "dias de calor e praia", re: /calor|quente|verao|praia|fresc|citric|menta|limao|bergamota|refrescante/, evita: /oud|baunilha|ambar cinzento|mirra/ },
       frio: { nome: "dias frios", re: /frio|ameno|ambar|baunilha|especiad|canela|oud|tonka|quente e/ },
-      presente: { nome: "presente", re: /kit|sofistic|elegante|perfume|colonia/ }
+      presente: { nome: "um presente especial", re: /kit|sofistic|elegante|perfume|colonia/ }
     };
     var GENEROS = { ela: /feminino|compartilhavel|unissex/, ele: /masculino|compartilhavel|unissex/ };
     var NIVEL = { media: 2, alta: 3, intensa: 4 };
@@ -255,7 +255,7 @@
         if (o) {
           var porOc = p.ocasiao && o.re.test(limpo(p.ocasiao));
           if (o.re.test(t)) { pts += 2; if (!porOc) motivo.push("combina com " + o.nome); }
-          if (porOc) { pts += 2; motivo.push("vai bem em " + minus(p.ocasiao)); }
+          if (porOc) { pts += 2; motivo.push("quando usar: " + minus(p.ocasiao)); }
           if (o.tipo && o.tipo.test(limpo(p.tipo))) pts += 1;
           if (o.forte && forca(p) >= 3) { pts += 1.5; }
           if (o.evita && o.evita.test(t)) pts -= 2;
