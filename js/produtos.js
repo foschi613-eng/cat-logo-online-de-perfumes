@@ -58,7 +58,7 @@ const PRODUTOS = [
       coracao: ["Lírio-do-vale", "Jasmim", "Rosa", "Flor de laranjeira", "Frésia", "Ylang-ylang", "Magnólia", "Tuberosa", "Peônia", "Violeta"],
       fundo: ["Musk", "Cedro", "Sândalo", "Baunilha"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 69 }],
     imagem: "img/heaven-pink.webp",
     cor: "#e8a9bb",
     destaque: true,
@@ -79,7 +79,7 @@ const PRODUTOS = [
       coracao: ["Néroli", "Cedro", "Canela", "Incenso", "Lírio-do-vale"],
       fundo: ["Chá preto", "Âmbar", "Sândalo", "Musk"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 79 }],
     imagem: "img/heaven-blue.webp",
     cor: "#a9d8dc",
     vendido: true
@@ -99,7 +99,7 @@ const PRODUTOS = [
       coracao: ["Sementes de ambreta", "Vetiver", "Lírio-do-vale", "Íris", "Flor de laranjeira", "Cassis"],
       fundo: ["Âmbar", "Sândalo", "Mix de musks", "Patchouli", "Ambroxan", "Cedro", "Vetiver"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 59 }],
     imagem: "img/heaven-v.webp",
     cor: "#0f5a55"
   },
@@ -118,7 +118,7 @@ const PRODUTOS = [
       coracao: ["Lírio-do-vale", "Rosa", "Jasmim"],
       fundo: ["Musk", "Madeiras de camurça", "Praline"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 69 }],
     imagem: "img/celebrate-life.webp",
     cor: "#e9a3b0"
   },
@@ -137,7 +137,7 @@ const PRODUTOS = [
       coracao: ["Lírio-do-vale", "Flor de laranjeira", "Cedro"],
       fundo: ["Musgo de carvalho", "Cedro"]
     },
-    tamanhos: [{ ml: 200, preco: 49 }],
+    tamanhos: [{ ml: 200, preco: 59 }],
     imagem: "img/lauv-green.webp",
     cor: "#17635c"
   },
@@ -156,7 +156,7 @@ const PRODUTOS = [
       coracao: ["Lírio-do-vale", "Violeta", "Rosa damascena"],
       fundo: ["Musk", "Patchouli", "Sândalo", "Âmbar"]
     },
-    tamanhos: [{ ml: 200, preco: 49 }],
+    tamanhos: [{ ml: 200, preco: 69 }],
     imagem: "img/perfect-pear.webp",
     cor: "#f1dfa0"
   },
@@ -171,7 +171,7 @@ const PRODUTOS = [
     frase: "Uma hidratação delicadamente majestosa.",
     descricao: "Loção corporal que hidrata e perfuma, com a fragrância Heaven Pink.",
     ativos: ["Vitamina E", "Ácido hialurônico", "Óleo de amêndoas", "Óleo de framboesa", "Óleo de algodão", "Extrato de rosa branca", "Extrato de lavanda", "Extrato de rosa mosqueta"],
-    tamanhos: [{ ml: 200, preco: 85 }],
+    tamanhos: [{ ml: 200, preco: 69 }],
     imagem: "img/heaven-pink-cream.webp",
     cor: "#f0a8c4"
   },
@@ -210,7 +210,7 @@ const PRODUTOS = [
       coracao: ["Jasmim sambac", "Lavanda", "Peônia"],
       fundo: ["Âmbar", "Musk", "Praline"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 49 }],
     imagem: "img/vf-golden.webp",
     cor: "#d9a22e"
   },
@@ -271,7 +271,7 @@ const PRODUTOS = [
       coracao: ["Jasmim", "Tuberosa"],
       fundo: ["Âmbar", "Patchouli"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 39 }],
     imagem: "img/vf.webp",
     cor: "#e0457b"
   },
@@ -304,11 +304,11 @@ const PRODUTOS = [
     familia: "Floral Frutado Amadeirado",
     concentracao: "Desodorante Colônia",
     frase: "O prazer de ser livre.",
-    descricao: "Floral frutado e envolvente: a suculência da framboesa, o romantismo da rosa e um fundo macio de sândalo, tonka e musk.",
+    descricao: "Sensual e marcante: abre com manjericão, mandarina e frutas vermelhas, tem um coração misterioso de incenso com íris e jasmim e termina quente e cremoso, com baunilha, patchouli e musgo.",
     notas: {
-      topo: ["Framboesa", "Pera", "Folhas verdes"],
-      coracao: ["Rosa Copenhagen", "Íris", "Flor de pêssego"],
-      fundo: ["Cedro", "Sândalo", "Tonka", "Musk"]
+      topo: ["Manjericão", "Mandarina", "Frutas vermelhas"],
+      coracao: ["Incenso", "Íris", "Jasmim"],
+      fundo: ["Patchouli", "Baunilha", "Musgo"]
     },
     tamanhos: [{ ml: 200 }],
     imagem: "img/liberte-affair.webp",
@@ -330,7 +330,7 @@ const PRODUTOS = [
       coracao: ["Gardênia", "Mel", "Flor de laranjeira", "Pêssego", "Ylang-ylang"],
       fundo: ["Patchouli", "Baunilha", "Caramelo", "Musk", "Cedro"]
     },
-    tamanhos: [{ ml: 200, preco: 55 }],
+    tamanhos: [{ ml: 200, preco: 59 }],
     imagem: "img/obsessed.webp",
     cor: "#7a1420"
   },

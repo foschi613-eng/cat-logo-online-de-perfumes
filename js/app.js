@@ -7,7 +7,7 @@
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const semAcento = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-  const estado = { genero: "Todos", familia: "Todas", busca: "" };
+  const estado = { genero: "Todos", familia: "Todas", ocasiao: "Toda ocasião", busca: "" };
 
   /* ---------- Loja ---------- */
   document.querySelectorAll("[data-loja]").forEach((el) => (el.textContent = LOJA[el.dataset.loja] || ""));
@@ -92,6 +92,83 @@
     true
   );
 
+  const NIVEL = { baixa: 1, leve: 1, media: 2, moderada: 2, alta: 3, intensa: 4, forte: 4 };
+  const medidor = (rotulo, v) => {
+    if (!v) return "";
+    const n = NIVEL[String(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()] || 0;
+    const pontos = n ? `<span class="medidor" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i class="${k <= n ? "on" : ""}"></i>`).join("")}</span>` : "";
+    return `<div class="perfil-item"><dt>${rotulo}</dt><dd>${pontos}${esc(v)}</dd></div>`;
+  };
+  const perfil = (p) => {
+    const itens = [
+      medidor("Fixação", p.fixacao),
+      medidor("Projeção", p.projecao),
+      p.acordes && p.acordes.length ? `<div class="perfil-item"><dt>Acordes</dt><dd>${p.acordes.map(esc).join(" · ")}</dd></div>` : ""
+    ].join("");
+    const fortes = p.pontos && p.pontos.length ? `<p class="pontos">${p.pontos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : "";
+    return itens || fortes ? `<h3>Perfil</h3>${fortes}${itens ? `<dl class="perfil">${itens}</dl>` : ""}` : "";
+  };
+  /* ---------- Quando usar: período (dia/noite), estações e ocasiões ---------- */
+  const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICONE = {
+    dia: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    noite: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    primavera: '<circle cx="12" cy="10" r="2"/><path d="M12 8c-1-3 3-5 3-2M14 10c3-1 5 3 2 3M12 12c1 3-3 5-3 2M10 10c-3 1-5-3-2-3M12 12v9M12 17c2-1 4-1 5 0"/>',
+    verao: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    outono: '<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l9-9"/>',
+    inverno: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+    "dia a dia": '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/>',
+    trabalho: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+    academia: '<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+    praia: '<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M12 15V4M12 4c-4 0-7 2.5-7 5h14c0-2.5-3-5-7-5z"/>',
+    festas: '<path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7M8 21h8"/><path d="M19 3l1 1M21 7h-1M5 3L4 4"/>',
+    encontros: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    eventos: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',
+    "depois do banho": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+    "na bolsa": '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>',
+    presente: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"/>'
+  };
+  const icone = (nome) => (ICONE[semAcento(nome).trim()] ? SVG(ICONE[semAcento(nome).trim()]) : "");
+  const listaDe = (v) => (Array.isArray(v) ? v : String(v || "").split(/\s*;\s*/)).map((x) => String(x).trim()).filter(Boolean);
+  const PARTE_DIA = { dia: 100, "mais dia": 70, "dia e noite": 50, "mais noite": 30, noite: 0 };
+  const ESTACOES = ["Primavera", "Verão", "Outono", "Inverno"];
+  const quandoUsar = (p) => {
+    const blocos = [];
+    const dia = PARTE_DIA[semAcento(p.periodo || "").trim()];
+    if (dia != null) {
+      const lado = (nome, parte) =>
+        `<span class="periodo-lado${parte >= 50 ? " on" : ""}" style="flex:${Math.max(parte, 22)}">${icone(nome)}${nome}</span>`;
+      blocos.push(`<div class="uso-item"><dt>Período</dt><dd><div class="periodo" role="img" aria-label="${esc(p.periodo)}">${lado("Dia", dia)}${lado("Noite", 100 - dia)}</div>${/^(mais|dia e)/i.test(p.periodo) ? `<small>${esc(p.periodo)}</small>` : ""}</dd></div>`);
+    }
+    const est = listaDe(p.estacoes).map(semAcento);
+    if (est.length) {
+      const todas = est.some((e) => /^tod/.test(e));
+      blocos.push(`<div class="uso-item"><dt>Estações</dt><dd><div class="estacoes">${ESTACOES.map((e) => {
+        const on = todas || est.includes(semAcento(e));
+        return `<span class="${on ? "on" : ""}"${on ? "" : ' aria-hidden="true"'}>${icone(e)}${e}</span>`;
+      }).join("")}</div></dd></div>`);
+    }
+    const oc = listaDe(p.ocasiao);
+    if (oc.length) {
+      const etiquetas = oc.length > 1 || icone(oc[0]) ? oc.map((o) => `<span>${icone(o)}${esc(o)}</span>`).join("") : `<em>${esc(oc[0])}</em>`;
+      blocos.push(`<div class="uso-item"><dt>Ocasiões</dt><dd><div class="ocasioes">${etiquetas}</div></dd></div>`);
+    }
+    return blocos.length ? `<h3>Quando usar</h3><dl class="uso">${blocos.join("")}</dl>` : "";
+  };
+  const modoDeUsar = (p) => {
+    const tipo = (p.tipo || "").toLowerCase(), marca = (p.marca || "").toLowerCase();
+    let t = "";
+    if (/roll/.test(tipo)) t = "Aplique direto na axila limpa e seca, rolando para cima e para baixo. Espere secar antes de vestir a roupa.";
+    else if (/cream|lotion|hidrat/.test(tipo))
+      t = "Aplique na pele limpa e seca, massageando até absorver. Depois, use o body splash ou o perfume da mesma linha: a fragrância dura mais." ;
+    else if (/^lab ?8/.test(marca)) t = "Borrife na pele, longe do rosto, nas áreas mais quentes: pescoço, nuca e dobras dos braços. Reaplique se quiser mais intensidade.";
+    else if (/aura/.test(marca)) t = "Borrife no corpo sempre que quiser; reaplicar ao longo do dia renova o perfume. Com a body lotion por baixo, a fragrância fixa mais.";
+    else if (/splash|perfume|col[oô]nia|kit/.test(tipo))
+      t = "Borrife direto na pele, de preferência nos pontos de pulsação: base do pescoço, punhos, dobras dos cotovelos e atrás das orelhas. Para durar mais, use junto o body cream da mesma fragrância.";
+    if (!t) return "";
+    const cuidado = /roll/.test(tipo) ? "" : " Uso externo. Evite contato com os olhos e guarde em lugar fresco, longe do sol.";
+    return `<h3>Como usar</h3><p class="como-usar">${t}${cuidado}</p>`;
+  };
   const precos = (p) => (p.tamanhos || []).map((t) => t.preco).filter((v) => typeof v === "number");
   const selo = (p) =>
     p.emBreve
@@ -121,12 +198,33 @@
   }
 
   const unicos = (campo) => [...new Set(PRODUTOS.map((p) => p[campo]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  /* Famílias olfativas agrupadas; o filtro só mostra as que têm produto disponível ou chegando. */
+  const GRUPOS = [
+    ["Floral", /floral|bouquet/],
+    ["Frutado", /frutad|frutal/],
+    ["Cítrico e aromático", /citric|aromatic/],
+    ["Amadeirado", /amadeirad/],
+    ["Oriental e âmbar", /oriental|ambar|baunilha/],
+    ["Gourmand", /gourmand/],
+    ["Fougère e chipre", /fougere|chypre|chipre/]
+  ];
+  const gruposDe = (p) => { const f = semAcento(p.familia || ""); return GRUPOS.filter(([, re]) => re.test(f)).map(([g]) => g); };
+  const ocasioesDe = (p) => String(p.ocasiao || "").split(/\s*;\s*/).map((x) => x.trim()).filter(Boolean)
+    .map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+  const emEstoque = (p) => !p.vendido && p.disponivel !== false;   // disponível ou chegando (em breve)
   function filtros() {
-    const generos = ["Todos", ...unicos("genero")], familias = ["Todas", ...unicos("familia")];
+    const comEstoque = new Set(PRODUTOS.filter(emEstoque).flatMap(gruposDe));
+    const generos = ["Todos", ...[...new Set(PRODUTOS.filter(emEstoque).map((p) => p.genero).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"))], familias = ["Todas", ...GRUPOS.map(([g]) => g).filter((g) => comEstoque.has(g))];
     if (!generos.includes(estado.genero)) estado.genero = "Todos";
     if (!familias.includes(estado.familia)) estado.familia = "Todas";
     chips($("#chips-genero"), generos, "genero");
     chips($("#chips-familia"), familias, "familia");
+    const ORDEM_OC = ["Dia a dia", "Trabalho", "Academia", "Praia", "Festas", "Encontros", "Eventos", "Presente"];
+    const temOc = new Set(PRODUTOS.filter(emEstoque).flatMap(ocasioesDe));
+    const ocasioes = ["Toda ocasião", ...ORDEM_OC.filter((o) => temOc.has(o))];
+    if (!ocasioes.includes(estado.ocasiao)) estado.ocasiao = "Toda ocasião";
+    const el = $("#chips-ocasiao");
+    if (el) { el.hidden = ocasioes.length < 3; chips(el, ocasioes, "ocasiao"); }
   }
 
   $("#busca").addEventListener("input", (e) => {
@@ -136,7 +234,8 @@
 
   function passa(p) {
     if (estado.genero !== "Todos" && p.genero !== estado.genero) return false;
-    if (estado.familia !== "Todas" && p.familia !== estado.familia) return false;
+    if (estado.familia !== "Todas" && !gruposDe(p).includes(estado.familia)) return false;
+    if (estado.ocasiao !== "Toda ocasião" && !ocasioesDe(p).some((o) => semAcento(o) === semAcento(estado.ocasiao))) return false;
     if (!estado.busca) return true;
     const n = p.notas || {};
     const alvo = semAcento([p.nome, p.marca, p.tipo, p.familia, p.concentracao, ...(n.topo || []), ...(n.coracao || []), ...(n.fundo || []), ...(p.ativos || [])].join(" "));
@@ -224,9 +323,12 @@
   <p class="cartao-meta">${[p.concentracao, p.familia, p.genero].filter(Boolean).map(esc).join(" · ")}</p>
   ${p.frase ? `<p class="ficha-frase">${esc(p.frase)}</p>` : ""}
   <p class="ficha-descricao">${esc(p.descricao)}</p>
+  ${perfil(p)}
+  ${quandoUsar(p)}
   ${
     temNotas
       ? `<h3>Pirâmide olfativa</h3>
+  <p class="piramide-intro">Topo é o que você sente primeiro, nos minutos iniciais. Coração é a alma do perfume, que aparece depois. Fundo é o que fica na pele por mais tempo.</p>
   <dl class="piramide">
     ${camada("Topo", "notas de saída", n.topo)}
     ${camada("Coração", "notas de corpo", n.coracao)}
@@ -234,6 +336,7 @@
   </dl>`
       : ""
   }
+  ${modoDeUsar(p)}
   ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>

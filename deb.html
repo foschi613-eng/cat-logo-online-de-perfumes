@@ -73,7 +73,7 @@
     <button data-b="pensa">Pensamento<small>enquanto procura</small></button>
     <button data-b="dica">Dica<small>balão amarelo</small></button>
     <button data-b="reacao">Reação<small>estrela "Boa escolha!"</small></button>
-    <button data-b="produtos">Produtos<small>receita com cartões</small></button>
+    <button data-b="produtos">Produtos<small>indicação com cartões</small></button>
     <button data-b="whats">WhatsApp<small>link da vendedora</small></button>
     <button data-b="pergunta">Pergunta escrita<small>"tem heaven blue?"</small></button>
   </div>
@@ -106,7 +106,7 @@
     fala: function () { assist.executar("inicio"); },
     pensa: function () {
       assist.dizer({ pensando: "Hum… será que combina mais um cítrico ou um doce?", demora: 2600,
-        texto: "Para hoje eu receito um floral bem leve! 🌸", opcoes: [["Ver florais", "gosto:floral"], ["Voltar ao início", "inicio"]] });
+        texto: "Para hoje eu indico um floral bem leve! 🌸", opcoes: [["Ver florais", "gosto:floral"], ["Voltar ao início", "inicio"]] });
     },
     dica: function () { assist.executar("dicas"); },
     reacao: function () { assist.reagir("Boa escolha!"); assist.deb.estado("animada"); },

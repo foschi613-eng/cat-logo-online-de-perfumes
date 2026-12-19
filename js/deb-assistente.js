@@ -38,7 +38,7 @@
           '<div class="deba-opcoes"></div>' +
         '</div>' +
         '<form class="deba-form" hidden>' +
-          '<input type="text" maxlength="300" placeholder="' + (LOJA.ia ? "Do que você gosta? Pergunte…" : "Escreva sua dúvida…") + '" aria-label="Escreva sua dúvida" autocomplete="off">' +
+          '<input type="text" maxlength="300" placeholder="' + (LOJA.ia ? "Do que você gosta? Pergunte…" : "Ex.: perfume doce para a noite") + '" aria-label="Escreva sua dúvida" autocomplete="off">' +
           '<button type="submit" aria-label="Enviar">➜</button>' +
         '</form>' +
         '<span class="deba-rabo" aria-hidden="true"><i></i><i></i></span>' +
@@ -65,13 +65,18 @@
       return limpo([p.nome, p.marca, p.tipo, p.familia, p.genero].concat(n.topo || [], n.coracao || [], n.fundo || [], p.ativos || []).join(" "));
     };
     var ordenar = function (lista) { return lista.slice().sort(function (a, b) { return Number(!!situacao(a)) - Number(!!situacao(b)); }); };
-    var cartoes = function (lista) {
-      return '<div class="deba-prods">' + lista.map(function (p) {
+    var cartoes = function (lista, porques) {
+      return '<div class="deba-prods">' + lista.map(function (p, i) {
+        var pq = porques && porques[i];
         return '<a class="deba-prod" href="' + esc(catalogo) + '#' + esc(p.id) + '">' +
           (p.imagem ? '<img src="' + esc(p.imagem) + '" alt="" loading="lazy">' : '<span class="deba-prod-sem"></span>') +
-          '<span><strong>' + esc(p.nome) + '</strong><small>' + esc(p.tipo || "") + ' · ' + esc(situacao(p) || preco(p)) + '</small></span><em>ver</em></a>';
+          '<span><strong>' + esc(p.nome) + '</strong><small>' + esc(p.tipo || "") + ' · ' + esc(situacao(p) || preco(p)) + '</small>' +
+          (pq ? '<small class="deba-porque">' + esc(pq) + '</small>' : '') + '</span><em>ver</em></a>';
       }).join("") + '</div>';
     };
+    var sorteia = function (lista) { return lista[Math.floor(Math.random() * lista.length)]; };
+    var juntar = function (l) { return l.length < 2 ? (l[0] || "") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; };
+    var minus = function (x) { return String(x || "").toLowerCase(); };
     var botaoWhats = function (rotulo, mensagem) {
       var link = whats(mensagem);
       return link ? '<a class="deba-whats" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(rotulo) + '</a>' : "";
@@ -202,11 +207,163 @@
       perfume: ["Perfume", function (p) { return /perfume/.test(limpo(p.tipo)); }]
     };
 
+
+    /* ---------- consultora: recomenda pelo que a pessoa contou (simula uma IA com as fichas) ---------- */
+    var tudoDe = function (p) {
+      var n = p.notas || {};
+      return limpo([p.nome, p.marca, p.tipo, p.familia, p.genero, p.frase, p.descricao, p.ocasiao, p.periodo, p.estacoes, p.fixacao, p.projecao]
+        .concat(n.topo || [], n.coracao || [], n.fundo || [], p.acordes || [], p.pontos || [], p.ativos || []).join(" "));
+    };
+    var notasDe = function (p) { var n = p.notas || {}; return [].concat(n.topo || [], n.coracao || [], n.fundo || []); };
+    var ESTILOS = {
+      doce: { nome: "doce", re: /baunilha|caramelo|praline|acucar|mel\b|gourmand|tonka|cacau|amendoa|cereja|doce/ },
+      floral: { nome: "floral", re: /floral|rosa|jasmim|flor de|peonia|lirio|iris|magnolia|tuberosa|gardenia|ylang|violeta|fresia/ },
+      fresco: { nome: "fresco", re: /citric|bergamota|limao|mandarina|toranja|tangerina|menta|fresc|aromatic|maca verde|lavanda/ },
+      amadeirado: { nome: "amadeirado", re: /amadeirad|madeira|cedro|sandalo|vetiver|patchouli|oud|agarwood|musgo|guaiac|cashmeran/ },
+      frutado: { nome: "frutado", re: /frutad|pera|pessego|frutas|framboesa|amora|maca|manga|abacaxi|groselha|lichia/ }
+    };
+    // tag = etiqueta da coluna Ocasião; per = período (coluna Período); est = estação (coluna Estações)
+    var OCASIOES = {
+      dia: { nome: "o dia a dia", tag: /dia a dia|depois do banho/, per: /^(dia|mais dia|dia e noite)$/, re: /dia a dia|leve|suave|fresc|versatil|bem-estar|banho/, tipo: /splash/ },
+      trabalho: { nome: "o trabalho", tag: /trabalho/, per: /^(dia|mais dia|dia e noite)$/, re: /trabalho|elegante|discret|fresc|versatil/, evita: /caramelo|mel\b|oud|mirra/ },
+      academia: { nome: "a academia", tag: /academia/, per: /^(dia|mais dia)$/, est: /verao/, re: /fresc|citric|menta|limao|bergamota|refrescante|leve/, tipo: /splash|roll/, evita: /baunilha|caramelo|oud|ambar|praline|mel\b/ },
+      noite: { nome: "a noite e encontros", tag: /encontro/, per: /noite/, re: /noite|encontro|sensual|sedu|intens|marcante|envolvente|baunilha|ambar|oud/, forte: true },
+      festa: { nome: "festas e eventos", tag: /festa|evento/, per: /noite/, re: /festa|ousad|marcante|intens|doce|caramelo|cereja|vibrante/, forte: true },
+      calor: { nome: "dias de calor e praia", tag: /praia/, est: /verao/, re: /calor|quente|verao|praia|fresc|citric|menta|limao|bergamota|refrescante/, evita: /oud|baunilha|ambar cinzento|mirra|caramelo/ },
+      frio: { nome: "dias frios", est: /inverno/, re: /frio|ameno|ambar|baunilha|especiad|canela|oud|tonka|quente e/ },
+      presente: { nome: "um presente especial", tag: /presente/, re: /kit|sofistic|elegante|perfume|colonia/ }
+    };
+    var GENEROS = { ela: /feminino|compartilhavel|unissex/, ele: /masculino|compartilhavel|unissex/ };
+    var NIVEL = { media: 2, alta: 3, intensa: 4 };
+    var forca = function (p) { return Math.max(NIVEL[limpo(p.fixacao)] || 0, /perfume|colonia|parfum/.test(limpo(p.tipo)) ? 3 : /splash/.test(limpo(p.tipo)) ? 1 : 0); };
+
+    function recomendar(pedido) {        // pedido: { quem, ocasiao, estilos[], notas[], forte, suave, tipo }
+      var ok = PRODUTOS.filter(function (p) {
+        if (p.vendido || p.disponivel === false) return false;
+        var tp = limpo(p.tipo);
+        if (pedido.tipo === "hidratante") return /cream|lotion|hidrat/.test(tp);
+        if (/roll|cream|lotion|hidrat|kit/.test(tp) && pedido.ocasiao !== "presente") return false;
+        if (pedido.tipo === "perfume" && !/perfume|colonia|parfum/.test(tp)) return false;
+        if (pedido.quem && !GENEROS[pedido.quem].test(limpo(p.genero))) return false;
+        return true;
+      });
+      var lista = ok.map(function (p) {
+        var t = tudoDe(p), pts = 0, motivo = [];
+        var notas = notasDe(p);
+        (pedido.notas || []).forEach(function (n) {
+          var achou = notas.filter(function (x) { var k = limpo(x); return k === n || k.indexOf(n + " ") === 0 || (n.length >= 6 && k.indexOf(n) >= 0); });
+          if (achou.length) { pts += 4; motivo.push("tem " + minus(achou[0])); }
+        });
+        (pedido.estilos || []).forEach(function (k) {
+          var e = ESTILOS[k]; if (!e) return;
+          var hits = notas.filter(function (x) { return e.re.test(limpo(x)); });
+          if (e.re.test(limpo(p.familia))) pts += 2;
+          if (hits.length) { pts += Math.min(3, hits.length); motivo.push(e.nome + ": " + juntar(hits.slice(0, 3).map(minus))); }
+        });
+        var o = OCASIOES[pedido.ocasiao];
+        if (o) {
+          var oc = limpo(p.ocasiao), per = limpo(p.periodo), est = limpo(p.estacoes);
+          var porOc = !!(o.tag && oc && o.tag.test(oc));
+          var porPer = !!(o.per && per && o.per.test(per));
+          var porEst = !!(o.est && est && (o.est.test(est) || /^tod/.test(est)));
+          if (o.re.test(t)) { pts += 1; if (!porOc && !porPer && !porEst) motivo.push("combina com " + o.nome); }
+          if (porOc) { pts += 4; motivo.push("indicado para " + o.nome); }
+          if (porPer) { pts += 1.5; if (!porOc) motivo.push("vai bem " + (/noite/.test(per) && !/dia/.test(per) ? "à noite" : per === "dia e noite" ? "de dia e à noite" : "de dia")); }
+          if (porEst) { pts += 2; if (!porOc) motivo.push(/^tod/.test(est) ? "funciona em todas as estações" : "brilha no " + (/verao/.test(o.est.source) ? "verão" : "inverno")); }
+          if (o.est && est && !porEst) pts -= 2;
+          if (o.tipo && o.tipo.test(limpo(p.tipo))) pts += 1;
+          if (o.forte && forca(p) >= 3) { pts += 1.5; }
+          if (o.evita && o.evita.test(t)) pts -= 2;
+        }
+        if (pedido.forte) { pts += forca(p) - 1; if (p.fixacao) motivo.push("fixação " + minus(p.fixacao)); }
+        if (pedido.suave) { if (/splash/.test(limpo(p.tipo))) pts += 2; if (/suave|leve/.test(t)) pts += 1; }
+        if (pedido.quem === "ele" && /masculino/.test(limpo(p.genero))) pts += 1;
+        if (!p.emBreve) pts += 1.5;
+        if (!motivo.length && p.familia) motivo.push(minus(p.familia));
+        if (o && forca(p) >= 3 && o.forte && p.fixacao && motivo.join(" ").indexOf("fixação") < 0) motivo.push("fixação " + minus(p.fixacao));
+        return { p: p, pts: pts, motivo: motivo };
+      }).sort(function (a, b) { return b.pts - a.pts; });
+      return lista;
+    }
+
+    function mostrarReceita(pedido, m) {
+      var r = recomendar(pedido), top = r.slice(0, 3);
+      if (!top.length) {
+        return dizer(Object.assign({
+          texto: "Com esse perfil eu não tenho nada no catálogo agora. Fale com a vendedora que ela procura para você!",
+          extra: botaoWhats("Pedir no WhatsApp", "Olá! Procuro um perfume assim: " + descreve(pedido) + "."), opcoes: VOLTAR
+        }, m));
+      }
+      var p1 = top[0].p, abre = sorteia([
+        "Analisei as fichas e a minha escolha é ", "Pelo que você me contou, eu indicaria ", "Prontinho! Com o meu olhar de perfumista, o mais indicado é "
+      ]);
+      var txt = abre + p1.nome + (p1.emBreve ? " (está chegando)" : "") + ". " + porque(top[0]) +
+        (top.length > 1 ? " Também separei " + (top.length === 2 ? "outra opção" : "mais duas opções") + " para você comparar." : "");
+      dizer(Object.assign({
+        anim: "animada", reacao: "Achei!", pensando: sorteia(["Consultando as fichas…", "Comparando as notas…", "Analisando os perfumes…"]), demora: 1300,
+        texto: txt,
+        extra: cartoes(top.map(function (x) { return x.p; }), top.map(function (x) { return x.motivo.slice(0, 2).join(" · "); })) +
+          botaoWhats("Quero o " + p1.nome, "Olá! A " + NOME + " me indicou o " + p1.nome + " (" + (p1.marca || "") + "). Ainda tem?"),
+        opcoes: [["Escolher de novo", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]]
+      }, m));
+    }
+    function porque(x) {
+      var p = x.p, partes = [];
+      if (x.motivo.length) partes.push("Por quê? " + juntar(x.motivo.slice(0, 3)).replace(/^./, function (c) { return c.toUpperCase(); }) + ".");
+      if (p.frase) partes.push("\u201c" + p.frase + "\u201d");
+      return partes.join(" ");
+    }
+    function descreve(pedido) {
+      var d = [];
+      if (pedido.quem) d.push(pedido.quem === "ele" ? "masculino" : "feminino");
+      if (pedido.estilos && pedido.estilos.length) d.push(pedido.estilos.join(", "));
+      if (pedido.ocasiao && OCASIOES[pedido.ocasiao]) d.push("para " + OCASIOES[pedido.ocasiao].nome);
+      if (pedido.notas && pedido.notas.length) d.push("com " + pedido.notas.join(", "));
+      return d.join(", ") || "do meu gosto";
+    }
+    /* entende o pedido escrito */
+    var TODAS_NOTAS = function () {
+      var set = {};
+      PRODUTOS.forEach(function (p) { notasDe(p).forEach(function (n) { var k = limpo(n); if (k.length >= 3) set[k] = 1; }); });
+      return Object.keys(set);
+    };
+    function entender(t) {
+      var pedido = { estilos: [], notas: [] }, sinais = 0;
+      if (/\b(ele|homem|masculin|marido|namorado|pai|filho|irmao|menino)\b/.test(t)) { pedido.quem = "ele"; sinais++; }
+      else if (/\b(ela|mulher|feminin|esposa|namorada|mae|filha|irma|menina|para mim)\b/.test(t)) { pedido.quem = "ela"; sinais++; }
+      var OC = [["academia", /academia|treino|treinar|malhar|esporte|corrida|crossfit/], ["noite", /noite|encontro|jantar|date|romantic/], ["festa", /festa|balada|casamento|aniversario|evento|formatura/],
+        ["calor", /calor|praia|verao|piscina|quente/], ["frio", /frio|inverno/], ["trabalho", /trabalho|escritorio|reuniao|entrevista/],
+        ["dia", /dia a dia|faculdade|escola|diario|todo dia|rotina|de dia/], ["presente", /presente|presentear|lembranc|natal|amigo secreto/]];
+      for (var i = 0; i < OC.length; i++) if (OC[i][1].test(t)) { pedido.ocasiao = OC[i][0]; sinais++; break; }
+      var ES = [["doce", /doce|adocicad|gourmand|baunilha|caramelo/], ["floral", /floral|flor|florzinha/], ["fresco", /fresc|citric|leve|limpo|refrescante/],
+        ["amadeirado", /amadeirad|madeira/], ["frutado", /frutad|fruta/]];
+      ES.forEach(function (e) { if (e[1].test(t)) { pedido.estilos.push(e[0]); sinais++; } });
+      TODAS_NOTAS().forEach(function (n) { if (n.length >= 4 && t.indexOf(n) >= 0) { pedido.notas.push(n); sinais++; } });
+      if (/forte|marcante|fixa|dur(e|a) (muito|bastante)|rastro|projet|intens/.test(t)) { pedido.forte = true; sinais++; }
+      if (/suave|levinho|discret|fraco|nao enjoa/.test(t)) { pedido.suave = true; sinais++; }
+      if (/hidrat|creme|cream|lotion/.test(t)) { pedido.tipo = "hidratante"; sinais++; }
+      else if (/\bperfume\b/.test(t) && sinais) pedido.tipo = "perfume";
+      pedido.sinais = sinais;
+      return pedido;
+    }
+    function fichaFalada(p) {
+      var n = p.notas || {}, linhas = [];
+      linhas.push(p.nome + " é " + (p.tipo ? minus(p.tipo) : "uma fragrância") + (p.marca ? " da " + p.marca : "") + (p.familia ? ", da família " + minus(p.familia) : "") + (p.genero ? " (" + minus(p.genero) + ")" : "") + ".");
+      if (p.descricao) linhas.push(p.descricao);
+      if (n.topo && n.topo.length) linhas.push("Saída de " + juntar(n.topo.slice(0, 3).map(minus)) + (n.fundo && n.fundo.length ? ", com fundo de " + juntar(n.fundo.slice(0, 3).map(minus)) : "") + ".");
+      var ocs = String(p.ocasiao || "").split(/\s*;\s*/).filter(Boolean).map(minus);
+      if (ocs.length) linhas.push("Eu indico para: " + juntar(ocs) + ".");
+      if (p.periodo) linhas.push({ "dia": "É um perfume de dia.", "mais dia": "Vai melhor de dia.", "dia e noite": "Vai bem de dia e à noite.", "mais noite": "Brilha mais à noite.", "noite": "É um perfume de noite." }[limpo(p.periodo)] || "");
+      if (p.estacoes) { var es = limpo(p.estacoes); linhas.push(/^tod/.test(es) ? "Funciona em todas as estações." : "Melhores estações: " + juntar(String(p.estacoes).split(/\s*;\s*/).filter(Boolean).map(minus)) + "."); }
+      if (p.fixacao) linhas.push("Fixação " + minus(p.fixacao) + (p.projecao ? " e projeção " + minus(p.projecao) : "") + ".");
+      return linhas.filter(Boolean).join(" ");
+    }
+    var consulta = {};
     var ACOES = {
       inicio: function (m) {
         dizer(Object.assign({
           pensar: false, anim: "ola",
-          texto: "Oi! Eu sou a " + NOME + ", a enfermeira dos perfumes 💕 Que bom ter você aqui no " + LOJA.nome + "! Qual fragrância combina com você hoje? Posso te receitar o aroma perfeito!",
+          texto: "Oi! Eu sou a " + NOME + ", perfumista do " + LOJA.nome + " 💕 Que bom ter você aqui! Qual fragrância combina com você hoje? Me conta do que você gosta que eu encontro o aroma perfeito.",
           opcoes: INICIO
         }, m));
       },
@@ -231,10 +388,25 @@
         }, m));
       },
       escolher: function (m) {
+        consulta = {};
+        dizer(Object.assign({
+          pensar: false, anim: "animada",
+          texto: "Vamos lá! São só três perguntinhas e eu encontro o aroma ideal. Primeiro: é para quem?",
+          opcoes: [["Para mim (feminino)", "c:quem:ela"], ["Para ele", "c:quem:ele"], ["Tanto faz", "c:quem:"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      consulta2: function (m) {
         dizer(Object.assign({
           pensar: false,
-          texto: "Vamos à consulta! Que tipo de cheiro você prefere?",
-          opcoes: Object.keys(GOSTOS).map(function (k) { return [GOSTOS[k][0], "gosto:" + k]; }).concat([["Voltar ao início", "inicio"]])
+          texto: "Anotado! E para qual ocasião?",
+          opcoes: [["Dia a dia", "c:oc:dia"], ["Trabalho", "c:oc:trabalho"], ["Academia", "c:oc:academia"], ["Noite e encontros", "c:oc:noite"], ["Festas e eventos", "c:oc:festa"], ["Calor e praia", "c:oc:calor"], ["Dias frios", "c:oc:frio"], ["Presente", "c:oc:presente"]]
+        }, m));
+      },
+      consulta3: function (m) {
+        dizer(Object.assign({
+          pensar: false,
+          texto: "Última pergunta: que tipo de cheiro te conquista?",
+          opcoes: [["Doce", "c:est:doce"], ["Floral", "c:est:floral"], ["Fresco e cítrico", "c:est:fresco"], ["Amadeirado", "c:est:amadeirado"], ["Frutado", "c:est:frutado"], ["Me surpreenda", "c:est:"]]
         }, m));
       },
       bodysplash: function (m) {
@@ -285,7 +457,7 @@
         }, m));
       },
       duvidas: function (m) {
-        dizer(Object.assign({ pensar: false, texto: "Pode perguntar! Escolha um assunto ou escreva sua dúvida:", opcoes: DUVIDAS }, m));
+        dizer(Object.assign({ pensar: false, texto: "Pode perguntar! Escolha um assunto ou me conte o que procura, do seu jeito. Exemplo: \u201cum perfume fresco para o trabalho\u201d.", opcoes: DUVIDAS }, m));
       },
       concentracao: function (m) {
         dizer(Object.assign({
@@ -334,13 +506,23 @@
         }, m));
       }
       dizer(Object.assign({
-        texto: chave === "perfume" ? "Os perfumes do catálogo:" : chave === "hidratante" ? "Para hidratar e perfumar:" : "Minha receita para quem gosta de " + g[0].toLowerCase() + ":",
+        texto: chave === "perfume" ? "Os perfumes do catálogo:" : chave === "hidratante" ? "Para hidratar e perfumar:" : "Minha seleção de perfumista para quem gosta de " + g[0].toLowerCase() + ":",
         extra: cartoes(achados),
         opcoes: [["Outro tipo de cheiro", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]]
       }, m));
     }
 
     function executar(acao, m) {
+      if (acao.indexOf("c:") === 0) {
+        var pp = acao.split(":");
+        if (pp[1] === "quem") { consulta = { quem: pp[2] || "" }; return ACOES.consulta2(m); }
+        if (pp[1] === "oc") { consulta.ocasiao = pp[2]; return ACOES.consulta3(m); }
+        if (pp[1] === "est") {
+          consulta.estilos = pp[2] ? [pp[2]] : [];
+          if (consulta.ocasiao === "noite" || consulta.ocasiao === "festa") consulta.forte = true;
+          return mostrarReceita(consulta, m);
+        }
+      }
       if (acao.indexOf("gosto:") === 0) return gosto(acao.slice(6), m);
       (ACOES[acao] || ACOES.inicio)(m);
     }
@@ -402,15 +584,23 @@
       var t = limpo(pergunta), v = { voce: pergunta };
       var porNome = PRODUTOS.filter(function (p) { return t.indexOf(limpo(p.nome)) >= 0; });
       if (porNome.length) {
+        porNome.sort(function (a, b) { return limpo(b.nome).length - limpo(a.nome).length; });
         var p = porNome[0];
         return dizer({
-          voce: pergunta, reacao: "Boa escolha!", anim: "animada",
-          texto: "Achei! Toque para ver as notas e os detalhes:",
-          extra: cartoes(ordenar(porNome)) + botaoWhats("Quero o " + p.nome, "Olá! Tenho interesse em: " + [p.tipo, p.nome].filter(Boolean).join(" ") + " (" + p.marca + ")."),
+          voce: pergunta, reacao: "Boa escolha!", anim: "animada", pensando: "Abrindo a ficha…",
+          texto: fichaFalada(p) + (p.emBreve ? " Ele está chegando: dá para reservar com a vendedora." : p.vendido ? " Esse já foi vendido, mas a vendedora pode encomendar." : ""),
+          extra: cartoes([p]) + botaoWhats("Quero o " + p.nome, "Olá! Tenho interesse em: " + [p.tipo, p.nome].filter(Boolean).join(" ") + " (" + p.marca + ")."),
           opcoes: VOLTAR
         });
       }
+      var FAQ = /preco|valor|quanto|custa|entrega|frete|pagamento|pagar|pix|cartao|parcel|o que e|diferenca|piramide|familia|curios|novidad|chegando|em breve|marca|original|vendedor|whats/;
+      var pedido = entender(t);
+      if (!FAQ.test(t) && !/como (fazer|usar|aplicar|fixar)/.test(t) && pedido.sinais >= 1) {
+        pedido.voce = pergunta;
+        return mostrarReceita(pedido, v);
+      }
       for (var i = 0; i < PALAVRAS.length; i++) if (PALAVRAS[i][0].test(t)) return executar(PALAVRAS[i][1], v);
+      if (pedido.sinais) return mostrarReceita(pedido, v);
       var termos = t.split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 4; });
       var porNota = PRODUTOS.filter(function (p) { var tx = textoDe(p); return termos.some(function (x) { return tx.indexOf(x) >= 0; }); });
       if (porNota.length) return dizer({ voce: pergunta, texto: "Encontrei isso no catálogo:", extra: cartoes(ordenar(porNota)), opcoes: VOLTAR });

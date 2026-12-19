@@ -235,3 +235,36 @@ ul { list-style: none; }
   .topo { gap: 10px; padding-left: 16px; padding-right: 14px; }
   .topo .marca-nome { font-size: clamp(0.86rem, 4.3vw, 1.3rem); letter-spacing: 0.14em; }   /* nome comprido cabe em uma linha */
 }
+
+/* perfil do perfume na ficha */
+.piramide-intro, .como-usar { font-size: 0.9rem; color: var(--suave); line-height: 1.55; margin: 4px 0 10px; }
+.pontos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.pontos span { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #fbe9ef; color: #8a3557; }
+.perfil { display: grid; gap: 8px; margin: 0 0 6px; }
+.perfil-item { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; }
+.perfil-item dt { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apagado); }
+.perfil-item dd { margin: 0; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.medidor { display: inline-flex; gap: 3px; }
+.medidor i { width: 14px; height: 6px; border-radius: 3px; background: #eadfd3; }
+.medidor i.on { background: var(--ouro); }
+/* quando usar: período, estações e ocasiões (inspirado nas indicações da Lab 8) */
+.uso { display: grid; gap: 10px; margin: 0 0 6px; }
+.uso-item { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: start; }
+.uso-item dt { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--apagado); padding-top: 7px; }
+.uso-item dd { margin: 0; display: grid; gap: 3px; }
+.uso-item small { font-size: 0.78rem; color: var(--suave); }
+.uso svg { width: 15px; height: 15px; flex: none; }
+.periodo { display: flex; gap: 3px; border-radius: 999px; overflow: hidden; background: var(--superficie-2); }
+.periodo-lado { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 8px; font-size: 0.82rem; color: var(--apagado); min-width: 0; }
+.periodo-lado.on { background: #f3d9e3; color: #8a3557; }
+.estacoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.estacoes span { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 10px; font-size: 0.78rem; background: var(--superficie-2); color: #b9afa2; }
+.estacoes span.on { background: #f3d9e3; color: #8a3557; }
+.ocasioes { display: flex; flex-wrap: wrap; gap: 6px; }
+.ocasioes span { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; padding: 5px 11px; border-radius: 999px; border: 1px solid #ecc6d4; color: #8a3557; background: #fff; }
+.ocasioes em { font-style: normal; font-size: 0.92rem; }
+@media (max-width: 420px) {
+  .uso-item { grid-template-columns: 1fr; gap: 4px; }
+  .uso-item dt { padding-top: 0; }
+  .estacoes { grid-template-columns: repeat(2, 1fr); }
+}
