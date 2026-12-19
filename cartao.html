@@ -58,6 +58,64 @@
   .cta span { display: block; font-size: 15px; opacity: .92; margin-top: 2px; }
   @keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
+  /* chamada do quiz */
+  .quizcta { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 14px; padding: 14px 16px; border-radius: 20px; cursor: pointer; text-align: left;
+             background: #fff; border: 2px dashed #f0a9bf; color: var(--texto); font: inherit; box-shadow: 0 6px 16px rgba(138,59,85,.08); }
+  .quizcta i { font-style: normal; font-size: 30px; }
+  .quizcta b { display: block; font-size: 17px; color: var(--vinho); }
+  .quizcta small { display: block; font-size: 13.5px; color: var(--suave); }
+  .quizcta span { margin-left: auto; color: var(--rosa); font-weight: 600; font-size: 22px; }
+  .tela { cursor: pointer; }
+
+  /* quiz (js/quiz.js) */
+  .qz { position: fixed; inset: 0; z-index: 50; background: rgba(74,42,49,.45); display: flex; align-items: flex-end; justify-content: center; }
+  .qz[hidden] { display: none; }
+  .qz-janela { position: relative; width: 100%; max-width: 460px; height: 100svh; overflow-y: auto; padding: 16px 18px 26px;
+               background: radial-gradient(100% 50% at 50% 0%, #fff 0%, #fdf1f4 60%, #f9dfe6 100%); animation: sobe .35s ease-out; }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .qz-x { position: absolute; right: 12px; top: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--vinho);
+          font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(138,59,85,.15); }
+  .qz-palco { position: relative; height: min(46svh, 400px); border-radius: 26px; overflow: hidden;
+              background: radial-gradient(70% 60% at 60% 40%, #fff 0%, #fbe3ea 60%, #f4c6d4 100%); }
+  .qz-midia { position: absolute; inset: 0; display: flex; justify-content: flex-end; align-items: flex-end; }
+  .qz-midia.pula { animation: pula .45s ease-out; }
+  @keyframes pula { 30% { transform: translateY(-10px); } }
+  .qz-beca { height: 96%; margin-right: 4%; }
+  video.qz-beca { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; }
+  .qz-fala { position: absolute; left: 12px; top: 14px; max-width: 58%; padding: 12px 14px; border-radius: 18px 18px 18px 4px; background: #fff;
+             box-shadow: 0 8px 20px rgba(138,59,85,.15); font-size: 16px; line-height: 1.35; }
+  .qz-fala.ve { animation: aparece .35s ease-out; }
+  @keyframes aparece { from { opacity: 0; transform: scale(.92); } }
+  .qz-fala b { color: var(--rosa); }
+  .qz-passos { display: flex; gap: 6px; justify-content: center; margin: 16px 0 12px; }
+  .qz-passos i { width: 34px; height: 6px; border-radius: 9px; background: #f3d3dc; }
+  .qz-passos i.on { background: var(--rosa); }
+  .qz-opcoes { display: grid; gap: 10px; }
+  .qz-opcoes button { padding: 15px 16px; border-radius: 16px; border: 1.5px solid #f0c3d0; background: #fff; color: var(--texto); font: 500 17px Jost, system-ui, sans-serif;
+                      text-align: left; cursor: pointer; transition: transform .15s, background .2s; }
+  .qz-opcoes button:active { transform: scale(.98); }
+  .qz-opcoes button.esc { background: var(--rosa); border-color: var(--rosa); color: #fff; }
+  .qz-gira { width: 46px; height: 46px; margin: 40px auto; border-radius: 50%; border: 5px solid #f3d3dc; border-top-color: var(--rosa); animation: gira .8s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .qz-res { display: grid; gap: 10px; margin-top: 16px; }
+  .qz-prod { position: relative; display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 18px; background: #fff; text-decoration: none;
+             box-shadow: 0 6px 16px rgba(138,59,85,.09); }
+  .qz-prod.top { border: 2px solid var(--rosa); padding-top: 18px; }
+  .qz-prod em { position: absolute; top: -11px; left: 14px; background: var(--rosa); color: #fff; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+  .qz-prod img { width: 78px; height: 78px; object-fit: contain; flex: none; border-radius: 10px; }
+  .qz-prod b { display: block; font-size: 16px; } .qz-prod small { display: block; color: var(--suave); font-size: 12px; }
+  .qz-prod p { margin: 3px 0 0; font-size: 13px; line-height: 1.3; }
+  .qz-prod span { display: block; margin-top: 3px; color: var(--rosa); font-weight: 600; }
+  .qz-fim { display: grid; gap: 10px; margin-top: 16px; }
+  .qz-zap { display: block; text-align: center; padding: 15px; border-radius: 99px; background: #25d366; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; }
+  .qz-de-novo { padding: 13px; border-radius: 99px; border: 1.5px solid #f0c3d0; background: #fff; color: var(--vinho); font: 600 15px Jost, system-ui, sans-serif; cursor: pointer; }
+  @media (min-width: 900px) {
+    .qz { align-items: center; }
+    .qz-janela { max-width: 860px; height: auto; max-height: 92vh; border-radius: 30px; display: grid; grid-template-columns: 360px 1fr; gap: 26px; padding: 26px; }
+    .qz-palco { height: 520px; }
+    .qz-corpo { align-self: center; }
+  }
+
   /* vantagens */
   .selos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
   .selo { background: rgba(255,255,255,.75); border: 1px solid #f3d3dc; border-radius: 16px; padding: 12px 6px; text-align: center; font-size: 12.5px; line-height: 1.25; }
@@ -119,9 +177,9 @@
   <header class="loja"><h1>Cantinho da Béca</h1><p>Perfumaria</p></header>
 
   <section class="hero">
-    <div class="tela" id="tela">
+    <div class="tela" id="tela" data-quiz>
       <img class="estatica" src="beca/parada.webp" alt="Béca, a perfumista do Cantinho">
-      <div class="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Vem escolher o seu cheirinho comigo? 💕</div>
+      <div class="fala">Oi! Eu sou a <b>Béca</b>, a perfumista do cantinho. Quer descobrir o seu perfume ideal? Toca aqui! 💕</div>
     </div>
   </section>
   </div>
@@ -131,6 +189,8 @@
     <strong>Ver o catálogo →</strong>
     <span>perfumes, body splashes e hidratantes</span>
   </a>
+
+  <button class="quizcta" type="button" data-quiz><i>🔮</i><div><b>Descubra o seu perfume ideal</b><small>4 perguntinhas rápidas com a Béca</small></div><span>→</span></button>
 
   <div class="selos">
     <div class="selo"><i>✨</i>Wepink, Lab 8 e Aura</div>
@@ -230,5 +290,6 @@
 })();
 </script>
 <script src="js/planilha.js"></script>
+<script src="js/quiz.js"></script>
 </body>
 </html>
