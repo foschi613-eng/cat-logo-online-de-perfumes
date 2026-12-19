@@ -14,10 +14,10 @@ const LOJA = {
   whatsapp: "5514997361084",              // só números, com DDI (55) e DDD
   assistente: "Béca",                     // nome da assistente virtual (a personagem do canto da tela)
   planilha: "1DsQ00CadrqyRlPYGPifuzJhugApQqv00ptmkHhQGsUk", // planilha Google de onde vêm os produtos (vazio = usa a lista abaixo)
-  pagamento: "",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
+  pagamento: "Pix ou dinheiro; outras formas, combine com a gente no WhatsApp",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"
-  cidade: ""                              // Ex.: "Araçatuba · SP"
+  cidade: "Lins · SP"                              // Ex.: "Araçatuba · SP"
 };
 
 /* Cada produto:

@@ -1,0 +1,42 @@
+/* =====================================================================
+   Tema único do Cantinho da Béca — catálogo, página de boas-vindas e balões da Béca.
+   Paleta: creme (fundo), preto-tinta (texto), dourado (marca/ação). Rosa só na própria Béca.
+   Mude as cores AQUI e as três peças acompanham.
+   ===================================================================== */
+:root {
+  color-scheme: only light;
+  /* fundo e superfícies */
+  --creme: #faf7f2;
+  --creme-2: #f4eee5;
+  --creme-3: #efe6d9;
+  --branco: #ffffff;
+  /* texto */
+  --tinta: #1f1b17;
+  --tinta-suave: #6f665b;
+  --tinta-apagada: #8f8679;
+  /* dourado da logo */
+  --ouro: #8c6d36;
+  --ouro-escuro: #6e5426;
+  --ouro-claro: #b08f55;
+  --ouro-brilho: #c9a96e;
+  --ouro-fundo: #f7efe0;          /* fundo de destaque suave (etiquetas, opção escolhida) */
+  /* bordas finas */
+  --borda: #d8c7a8;               /* borda dourada fina da caixa de diálogo */
+  --borda-int: #efe5d3;           /* filete interno da caixa */
+  --borda-opcao: #e0d3c0;
+  --linha: rgba(70, 52, 28, 0.16);
+  /* cores de ação */
+  --zap: #25d366;
+  --zap-escuro: #1ea952;
+  --promo: #b8323f;
+  /* sombras e cantos */
+  --sombra-caixa: 0 12px 28px rgba(70, 52, 28, 0.14);
+  --sombra-cartao: 0 6px 16px rgba(70, 52, 28, 0.09);
+  --raio-caixa: 18px;
+  --raio-cartao: 18px;
+  --raio-opcao: 12px;
+  --grad-ouro: linear-gradient(135deg, #b08f55 0%, #8c6d36 55%, #6e5426 100%);
+  /* fontes */
+  --serifa: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

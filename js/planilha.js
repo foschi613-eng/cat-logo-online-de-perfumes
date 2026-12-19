@@ -67,7 +67,8 @@
       ["frase", "frase"], ["descricao", "descricao"], ["ativos", "ativos"], ["foto", "imagem"], ["imagem", "imagem"],
       ["destaque", "destaque"],
       ["fixacao", "fixacao"], ["projecao", "projecao"], ["ocasiao", "ocasiao"], ["pontos fortes", "pontos"], ["acordes", "acordes"],
-      ["periodo", "periodo"], ["estac", "estacoes"], ["clima", "estacoes"]
+      ["periodo", "periodo"], ["estac", "estacoes"], ["clima", "estacoes"],
+      ["promo", "promo"]   // "Promoção (R$)": preço promocional (o preço normal aparece riscado)
     ];
     for (var i = 0; i < regras.length; i++) {
       // "Notas de topo / coração / fundo": a palavra pode vir no meio; as demais, no começo do título
@@ -124,11 +125,22 @@
         if (typeof preco === "number" && preco > 0) t.preco = preco;
         p.tamanhos = t.ml != null || t.preco != null ? [t] : [];
       }
+      delete p.precoDe; delete p.promo;
+      if (tem("promo") && p.tamanhos && p.tamanhos[0]) {
+        var promo = numero(L.promo), cheio = p.tamanhos[0].preco;
+        if (typeof promo === "number" && promo > 0 && (!cheio || promo < cheio)) {
+          if (cheio) p.precoDe = cheio;
+          p.tamanhos[0].preco = promo;
+          p.promo = true;
+        }
+      }
       var f = foto(L.imagem);
       if (f) p.imagem = f;
       if (tem("cor") && /^#[0-9a-f]{3,8}$/i.test(texto(L.cor))) p.cor = texto(L.cor);
       if (tem("destaque")) { if (sim(L.destaque)) p.destaque = true; else delete p.destaque; }
 
+      delete p.quantidade;
+      if (tem("quantidade") && texto(L.quantidade) !== "") p.quantidade = numero(L.quantidade);
       if (sit.indexOf("vend") === 0) p.vendido = true;
       else if (sit.indexOf("esgot") === 0) p.disponivel = false;
       else if (sit.indexOf("breve") >= 0) p.emBreve = true;

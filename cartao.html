@@ -4,42 +4,217 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<title>Cantinho da Béca — Perfumaria</title>
-<meta name="description" content="Oi! Eu sou a Béca. Clique e venha conhecer o meu cantinho de perfumes.">
+<title>Cantinho da Béca | Body splashes e perfumes Wepink, Lab 8 e Aura</title>
+<meta name="description" content="Body splashes, perfumes e hidratantes originais Wepink, Lab 8 e Aura com preço justo. Escolha pelas notas, descubra o seu perfume ideal com a Béca e peça pelo WhatsApp.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Cantinho da Béca">
 <meta property="og:title" content="Cantinho da Béca — Perfumaria">
-<meta property="og:description" content="Oi! Eu sou a Béca. Clique e venha conhecer o meu cantinho de perfumes 💕">
+<meta property="og:description" content="Perfumes, body splashes e hidratantes Wepink, Lab 8 e Aura. Vem conhecer o meu cantinho 💕">
 <meta property="og:url" content="https://foschi613-eng.github.io/cat-logo-online-de-perfumes/cartao.html">
-<meta property="og:image" content="https://foschi613-eng.github.io/cat-logo-online-de-perfumes/img/cartao-beca.png?v=5">
+<meta property="og:image" content="https://foschi613-eng.github.io/cat-logo-online-de-perfumes/img/cartao-beca.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="theme-color" content="#fdf1f4">
+<meta property="og:image:alt" content="Béca, a perfumista do Cantinho da Béca, com perfumes da loja">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf7f2">
+<link rel="preload" as="image" href="beca/parada.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/deb.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/deb.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light only; }
+  /* cores vêm de css/tema.css (as mesmas do catálogo); "rosa" aqui é o dourado da marca */
+  :root { color-scheme: light only; --rosa: var(--ouro); --vinho: var(--tinta); --texto: var(--tinta); --suave: var(--tinta-suave); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: #fdf1f4; color: #4a2a31; font-family: Jost, system-ui, sans-serif; }
+  html, body { margin: 0; background: #faf7f2; color: var(--texto); font-family: Jost, system-ui, sans-serif; }
   body { display: flex; justify-content: center; }
-  .cartao { width: 100%; max-width: 440px; min-height: 100svh; padding: 28px 22px 32px; display: flex; flex-direction: column; align-items: center;
-            background: radial-gradient(120% 70% at 50% 0%, #fff 0%, #fdf1f4 60%, #f9dfe6 100%); }
+  a { color: inherit; }
+  .pg { width: 100%; max-width: 460px; min-height: 100svh; padding: 14px 18px 30px; overflow: hidden;
+        background: radial-gradient(120% 55% at 50% 0%, #fff 0%, #faf7f2 55%, #f4eee5 100%); }
+
+  /* topo */
   .loja { text-align: center; }
-  .loja h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1; margin: 0; color: #8a3b55; }
-  .loja p { margin: 6px 0 0; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: #b77a8c; }
-  .balao { position: relative; display: block; margin: 26px 0 0; width: 100%; padding: 20px 22px 18px; border-radius: 26px; text-decoration: none; text-align: center;
-           background: #e2557f; color: #fff; box-shadow: 0 10px 24px rgba(226,85,127,.35); animation: pulsa 1.8s ease-in-out infinite; }
-  .balao::after { content: ""; position: absolute; left: 50%; bottom: -16px; margin-left: -14px; border: 16px solid transparent; border-bottom: 0; border-top-color: #e2557f; }
-  .balao strong { display: block; font-size: 30px; font-weight: 600; }
-  .balao span { display: block; font-size: 19px; margin-top: 4px; }
-  .balao em { font-style: normal; display: inline-block; margin-top: 10px; padding: 7px 18px; border-radius: 99px; background: #fff; color: #c23a64; font-weight: 600; font-size: 16px; }
-  @keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
-  .palco { margin-top: 18px; display: flex; justify-content: center; cursor: pointer; }
-  .zap { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 18px; padding: 16px; border-radius: 99px;
-         background: #25d366; color: #fff; text-decoration: none; font-size: 19px; font-weight: 600; box-shadow: 0 8px 18px rgba(37,211,102,.3); }
-  .zap svg { width: 26px; height: 26px; fill: #fff; }
-  @media (prefers-reduced-motion: reduce) { .balao { animation: none; } }
+  .loja .nome { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 42px; line-height: 1; margin: 0; color: var(--vinho); }
+  .loja .logo { display: block; width: min(168px, 46%); height: auto; margin: 0 auto; }
+  .loja .ass { margin: 6px 0 0; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: var(--suave); }
+
+  /* headline: o que vende, por quanto e qual o próximo passo */
+  .chamada { text-align: center; margin-top: 8px; }
+  .chamada h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 29px; line-height: 1.08; color: var(--texto); }
+  .chamada h1 em { font-style: normal; color: var(--rosa); white-space: nowrap; }
+  .chamada p { margin: 5px auto 0; max-width: 340px; font-size: 14.5px; line-height: 1.35; color: var(--suave); }
+  .chamada p b { color: var(--rosa); font-weight: 600; white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+
+  /* Béca solta na página (sem quadro); o balão fica acima dela, sem cobrir o rosto */
+  /* ===== Cena de diálogo (estilo jogo): Béca de meio corpo + caixa de fala embaixo ===== */
+  .hero { margin-top: 4px; }
+  .cena { position: relative; }
+  .retrato { position: relative; overflow: hidden; display: flex; justify-content: center; }
+  .retrato::before { content: ""; position: absolute; left: 50%; top: 6%; width: 86%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%;
+                     background: radial-gradient(circle, #fff 0%, rgba(255,255,255,.7) 40%, rgba(255,255,255,0) 70%); }
+  .retrato .deb, .retrato img.parada, .retrato .midia { position: relative; flex: none; }
+  .retrato .midia { width: 100%; height: auto; object-fit: contain; object-position: top; }
+  .retrato.com-video .deb { display: none; }
+  .brilhos { position: absolute; inset: 0; pointer-events: none; }
+  .brilhos i { position: absolute; font-style: normal; color: #c9a96e; opacity: .8; animation: cintila 2.6s ease-in-out infinite; }
+  @keyframes cintila { 0%, 100% { transform: scale(.7); opacity: .35; } 50% { transform: scale(1.1); opacity: .9; } }
+  .caixa { position: relative; z-index: 2; margin-top: -30px; padding: 22px 14px 12px; border-radius: 18px; background: rgba(255,255,255,.97);
+           border: 1px solid #d8c7a8; box-shadow: 0 12px 28px rgba(70,52,28,.14); cursor: default; }
+  .caixa::before { content: ""; position: absolute; inset: 4px; border: 1px solid #efe5d3; border-radius: 14px; pointer-events: none; }
+  .nome-tag { position: absolute; top: -15px; left: 16px; padding: 5px 16px 5px 14px; border-radius: 99px; background: var(--rosa); color: #fff;
+              font: 600 14px Jost, system-ui, sans-serif; letter-spacing: .03em; box-shadow: 0 4px 10px rgba(140,109,54,.35); }
+  .nome-tag small { font-weight: 400; opacity: .85; margin-left: 6px; }
+  .caixa-txt { margin: 0; min-height: 2.84em; font-size: 16px; line-height: 1.42; }
+  .caixa-txt b { color: var(--rosa); }
+  .caixa-seta { position: absolute; right: 16px; bottom: 10px; font-size: 11px; color: var(--rosa); animation: pisca 1s steps(2) infinite; }
+  .caixa-seta[hidden] { display: none; }
+  @keyframes pisca { 50% { opacity: 0; } }
+  .leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .escolhas { display: grid; gap: 8px; margin-top: 10px; }
+  .escolhas[hidden] { display: none; }
+  .cena:not(.qz-cena) .escolhas[hidden] { display: grid; visibility: hidden; }
+  .cena:not(.qz-cena) .escolhas[hidden] .escolha { animation: none; }
+  .escolha { position: relative; display: block; width: 100%; min-height: 44px; padding: 10px 12px 10px 28px; border-radius: 12px; border: 1px solid #e0d3c0;
+             background: #fffdf8; color: var(--texto); font: 500 15.5px Jost, system-ui, sans-serif; text-align: left; text-decoration: none; cursor: pointer;
+             transition: background .15s, border-color .15s, transform .15s; animation: entra .3s ease-out both; }
+  .escolha::before { content: "▸"; position: absolute; left: 11px; top: 50%; transform: translateY(-52%); color: var(--rosa); }
+  .escolha:hover, .escolha:focus-visible { background: #f7efe0; border-color: var(--rosa); }
+  .escolha:active { transform: scale(.98); }
+  .escolha.esc { background: var(--rosa); border-color: var(--rosa); color: #fff; } .escolha.esc::before { color: #fff; }
+  .escolha:nth-child(2) { animation-delay: .06s; } .escolha:nth-child(3) { animation-delay: .12s; } .escolha:nth-child(4) { animation-delay: .18s; }
+  @keyframes entra { from { opacity: 0; transform: translateX(-8px); } }
+
+  /* botão principal */
+  .cta { position: relative; display: block; margin-top: 14px; padding: 13px 18px 12px; border-radius: 20px; text-decoration: none; text-align: center; overflow: hidden;
+         background: linear-gradient(135deg, #b08f55 0%, #8c6d36 55%, #6e5426 100%); color: #fff; box-shadow: 0 14px 30px rgba(140,109,54,.45);
+         animation: pulsa 2s ease-in-out infinite; }
+  .cta::before { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+                 background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); animation: reluz 3.2s ease-in-out infinite; }
+  @keyframes reluz { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .cta strong { display: block; font-size: 23px; font-weight: 600; letter-spacing: .01em; }
+  .cta span { display: block; font-size: 14px; opacity: .95; margin-top: 1px; }
+  @keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+
+  /* quiz (js/quiz.js) */
+  .qz { position: fixed; inset: 0; z-index: 50; background: rgba(31,27,23,.45); display: flex; align-items: flex-end; justify-content: center; }
+  .qz[hidden] { display: none; }
+  /* janela do quiz com tamanho fixo: a Béca não muda de tamanho e só a área das opções rola, se precisar */
+  .qz-janela { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 460px; height: 100vh; height: 100svh; overflow: hidden; padding: 16px 18px 18px;
+               background: radial-gradient(100% 50% at 50% 0%, #fff 0%, #faf7f2 60%, #f4eee5 100%); animation: sobe .35s ease-out; }
+  .qz-cena { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .qz-cena .retrato { flex: none; }
+  .qz-cena .caixa { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .qz-cena .caixa-txt { flex: none; }
+  .qz-corpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -10px; padding: 0 10px 2px; }
+  .qz-corpo .escolhas { padding-bottom: 4px; }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .qz-x { position: absolute; right: 12px; top: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--vinho);
+          font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(70,52,28,.15); }
+  .qz-cena { margin-top: 6px; }
+  .qz-passos { position: absolute; top: -10px; right: 16px; display: flex; gap: 5px; padding: 6px 9px; border-radius: 99px; background: #fff; border: 1px solid #d8c7a8; }
+  .qz-passos i { width: 18px; height: 5px; border-radius: 9px; background: #eadfcd; }
+  .qz-passos i.on { background: var(--rosa); }
+  .qz-gira { width: 46px; height: 46px; margin: 40px auto; border-radius: 50%; border: 5px solid #e6dccd; border-top-color: var(--rosa); animation: gira .8s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .qz-res { display: grid; gap: 12px; margin-top: 14px; padding-top: 4px; }
+  .qz-dica { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--suave); }
+  .qz-prod { position: relative; display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 44px 8px 8px; border-radius: 18px; background: #fff; text-decoration: none;
+             border: 2px solid transparent; color: var(--texto); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, transform .15s;
+             box-shadow: 0 6px 16px rgba(70,52,28,.09); }
+  .qz-prod.top { padding-top: 16px; }
+  .qz-prod:active { transform: scale(.98); }
+  .qz-prod.sel { border-color: var(--rosa); background: #fffdf8; }
+  .qz-prod s { position: absolute; right: 14px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; border: 2px solid #d9cbb3; }
+  .qz-prod.sel s { border-color: var(--rosa); background: var(--rosa); box-shadow: inset 0 0 0 4px #fff; }
+  .qz-prod em { position: absolute; top: -11px; left: 14px; background: var(--rosa); color: #fff; font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+  .qz-prod img { width: 58px; height: 58px; object-fit: contain; flex: none; border-radius: 10px; }
+  .qz-prod b { display: block; font-size: 16px; } .qz-prod small { display: block; color: var(--suave); font-size: 12px; }
+  .qz-prod p { margin: 3px 0 0; font-size: 13px; line-height: 1.3; }
+  .qz-prod span { display: block; margin-top: 3px; color: var(--rosa); font-weight: 600; }
+  .qz-fim { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; padding: 10px 0 2px; background: linear-gradient(rgba(255,255,255,0), #fff 14px); }
+  .qz-ver[aria-disabled="true"] { background: #e6dccd; color: var(--suave); pointer-events: none; }
+  .qz-ver { display: flex; align-items: center; justify-content: center; min-height: 48px; text-align: center; padding: 8px 16px; border-radius: 99px; background: var(--texto); color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.2; }
+  .qz-de-novo { padding: 0 16px; min-height: 48px; white-space: nowrap; border-radius: 99px; border: 1.5px solid #e0d3c0; background: #fff; color: var(--vinho); font: 600 15px Jost, system-ui, sans-serif; cursor: pointer; }
+  @media (min-width: 900px) {
+    .qz { align-items: center; }
+    .qz-janela { height: min(720px, 92vh); border-radius: 30px; padding: 22px 26px 22px; }
+    .qz-janela { max-width: 600px; }
+  }
+
+  /* vantagens */
+  .selos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
+  .selo { background: rgba(255,255,255,.75); border: 1px solid #e6dccd; border-radius: 16px; padding: 12px 6px; text-align: center; font-size: 12.5px; line-height: 1.25; }
+  .selo i { display: block; font-style: normal; font-size: 22px; margin-bottom: 4px; }
+
+  /* vitrine */
+  .tit { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 2px 10px; }
+  .tit h2 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 25px; font-weight: 600; color: var(--vinho); }
+  .tit a { font-size: 14px; color: var(--rosa); font-weight: 500; text-decoration: none; }
+  .vitrine { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
+  .vitrine::-webkit-scrollbar { display: none; }
+  /* carrossel: setas aparecem no computador; no celular é só deslizar */
+  .carrossel { position: relative; }
+  .seta { display: none; position: absolute; top: 38%; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+          background: #fff; color: var(--texto); font-size: 28px; line-height: 40px; box-shadow: 0 6px 16px rgba(70,52,28,.18); transition: opacity .2s; }
+  .seta.ant { left: -14px; } .seta.prox { right: -14px; }
+  .seta:disabled { opacity: 0; pointer-events: none; }
+  .prod { flex: 0 0 132px; scroll-snap-align: start; background: #fff; border-radius: 18px; padding: 8px 8px 11px; text-decoration: none;
+          box-shadow: 0 6px 16px rgba(70,52,28,.09); }
+  .prod img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: #fff; }
+  .prod b { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; line-height: 1.2; min-height: 2.4em; }
+  .prod small { display: block; color: var(--suave); font-size: 11.5px; }
+  .prod span { display: block; margin-top: 3px; color: var(--rosa); font-weight: 600; font-size: 15px; }
+  .prod.esq { pointer-events: none; }
+  .prod.esq i { display: block; aspect-ratio: 1; border-radius: 12px; background: linear-gradient(90deg, #f4eee5, #fff, #f4eee5); background-size: 200% 100%; animation: brilha 1.2s linear infinite; }
+  .prod.esq b { height: 2.4em; margin-top: 8px; border-radius: 8px; background: #f4eee5; }
+  @keyframes brilha { to { background-position: -200% 0; } }
+  .prod { position: relative; }
+  .prod em.em-promo { background: #b8323f; }
+  .prod span s { color: var(--suave); font-weight: 400; font-size: 13px; margin-right: 3px; }
+  .prod em { position: absolute; top: 12px; left: 12px; padding: 3px 8px; border-radius: 99px; background: var(--texto); color: #fff; font-style: normal; font-size: 11px; font-weight: 600; }
+  .como { list-style: none; margin: 22px 0 0; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 6px 16px rgba(70,52,28,.08); display: grid; gap: 10px; }
+  .como li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
+  .como i { font-style: normal; font-size: 18px; line-height: 1.2; }
+  .breve { margin: 12px 2px 0; font-size: 17px; font-weight: 500; color: var(--vinho); text-align: center; }
+  .breve:empty { display: none; }
+
+  /* botões de baixo */
+  .zap, .comp { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 18px; padding: 15px; border-radius: 99px;
+                text-decoration: none; font: 600 18px Jost, system-ui, sans-serif; border: 0; cursor: pointer; }
+  .zap { background: #25d366; color: #fff; box-shadow: 0 8px 18px rgba(37,211,102,.3); }
+  .zap svg { width: 24px; height: 24px; fill: #fff; }
+  .comp { margin-top: 10px; background: #fff; color: var(--vinho); border: 1.5px solid #e0d3c0; font-size: 16px; }
+  .rodape { margin-top: 22px; text-align: center; font-size: 11.5px; color: var(--suave); }
+  .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--texto); color: #fff; padding: 10px 16px; border-radius: 99px;
+           font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .aviso.ve { opacity: 1; }
+  /* faixa de promoções */
+  .promo { display: flex; align-items: center; gap: 10px; margin: -14px -18px 12px; padding: 8px 18px; background: var(--vinho); color: #fff; font-size: 14px; min-height: 38px; }
+  .promo i { font-style: normal; font-size: 17px; }
+  .promo span { transition: opacity .4s; }
+  .promo:empty { display: none; }
+
+  /* computador: duas colunas */
+  @media (min-width: 900px) {
+    body { align-items: center; min-height: 100vh; background: radial-gradient(90% 80% at 30% 20%, #fff 0%, #faf7f2 50%, #efe6d9 100%); }
+    .pg { max-width: 1080px; min-height: 0; margin: 32px; padding: 0 0 34px; border-radius: 34px; background: rgba(255,255,255,.55);
+          box-shadow: 0 30px 70px rgba(70,52,28,.15); display: grid; grid-template-columns: 470px 1fr; column-gap: 40px; }
+    .promo { grid-column: 1 / -1; margin: 0 0 8px; padding: 12px 34px; border-radius: 34px 34px 0 0; justify-content: center; }
+    .lado { grid-row: 2 / 9; padding: 22px 0 0 34px; }
+    .direita { padding: 30px 34px 0 0; min-width: 0; }
+    .loja, .chamada { text-align: left; } .loja .logo { width: 330px; margin: 0; } .chamada { margin-top: 14px; } .chamada h1 { font-size: 40px; } .chamada p { margin: 8px 0 0; font-size: 15.5px; max-width: 400px; }
+    .cta { margin-top: 18px; padding: 18px 20px; border-radius: 22px; } .cta strong { font-size: 27px; } .cta span { font-size: 15px; margin-top: 3px; }
+    .vitrine { margin: 0; padding: 2px 0 8px; scroll-padding-inline: 0; scroll-behavior: smooth; cursor: grab; }
+    .vitrine.arrasta { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+    .seta { display: block; }
+    .prod { flex-basis: 150px; }
+    .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .botoes .zap, .botoes .comp { margin-top: 18px; }
+    .rodape { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { .brilhos i, .caixa-seta, .escolha, .cta, .cta::before, .prod.esq i, .qz-janela, .qz-midia.pula, .qz-fala.ve { animation: none; } }
 </style>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="img/logo/icone-32.png">
@@ -47,32 +222,217 @@
   <link rel="apple-touch-icon" href="img/logo/icone-180.png">
 </head>
 <body>
-<main class="cartao">
-  <div class="loja"><h1>Cantinho da Béca</h1><p>Perfumaria</p></div>
-  <a class="balao" id="loja" href="./">
-    <strong>Clique aqui 👆</strong>
-    <span>para ver o meu cantinho</span>
-    <em>Ver o catálogo →</em>
+<main class="pg">
+  <div class="promo" id="promo" aria-label="Promoções"></div>
+  <div class="lado">
+  <header class="loja"><picture><source media="(min-width: 900px)" srcset="img/logo/logo-horizontal.webp 1x, img/logo/logo-horizontal@2x.webp 2x" width="943" height="192"><img class="logo" src="img/logo/logo-vertical.webp" width="720" height="388" alt="Cantinho da Béca — Perfumaria"></picture></header>
+
+  <!-- Headline: em 5 segundos a pessoa sabe o que é, quanto custa e o que fazer -->
+  <div class="chamada">
+    <h1>O perfume que é a <em>sua cara</em></h1>
+    <p>Body splashes, perfumes e hidratantes originais Wepink, Lab 8 e Aura<span id="aPartir"></span>.</p>
+  </div>
+
+  <section class="hero cena" aria-label="A Béca se apresenta">
+    <div class="retrato" id="retrato" data-max="620" data-caber=".cta">
+      <div class="brilhos" aria-hidden="true"><i style="left:8%;top:22%">✦</i><i style="right:9%;top:14%;animation-delay:.8s">✧</i><i style="left:14%;top:62%;animation-delay:1.4s;font-size:12px">✦</i><i style="right:12%;top:55%;animation-delay:.4s;font-size:13px">✧</i></div>
+    </div>
+    <div class="caixa" id="caixa">
+      <span class="nome-tag">Béca <small>perfumista</small></span>
+      <p class="caixa-txt" id="caixaTxt" aria-hidden="true">Oi! Eu sou a <b>Béca</b>, a perfumista do Cantinho ✨</p>
+      <p class="leitor" aria-live="polite"></p>
+      <span class="caixa-seta" id="caixaSeta" hidden>▼</span>
+      <div class="escolhas" id="escolhas" hidden>
+        <button type="button" class="escolha" data-quiz>🔮 Quero descobrir meu perfume ideal</button>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="direita">
+  <a class="cta" href="./">
+    <strong>Veja nosso catálogo →</strong>
+    <span id="ctaSub">perfumes, body splashes e hidratantes com preços</span>
   </a>
-  <a class="palco" id="palco" href="./" aria-label="Ver o catálogo"></a>
+
+  <div class="tit"><h2>Destaques</h2></div>
+  <div class="carrossel">
+  <button type="button" class="seta ant" id="setaAnt" aria-label="Produtos anteriores">‹</button>
+  <div class="vitrine" id="vitrine" aria-busy="true" tabindex="0" aria-label="Destaques: promoções e últimas unidades"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
+  <button type="button" class="seta prox" id="setaProx" aria-label="Próximos produtos">›</button>
+  </div>
+  <p class="breve" id="breve"></p>
+
+  <!-- Como comprar: tira a dúvida de pagamento antes do clique no WhatsApp -->
+  <ul class="como">
+    <li><i>💸</i><span>Pagamento no <b>Pix</b> ou em <b>dinheiro</b></span></li>
+    <li><i>💬</i><span>Outra forma de pagamento? <b>Combine com a gente no WhatsApp</b></span></li>
+  </ul>
+
+  <div class="botoes">
   <a class="zap" id="zap" href="#">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
     Falar no WhatsApp
   </a>
+  <button class="comp" id="comp" type="button">💌 Indicar para uma amiga</button>
+  </div>
+
+  <p class="rodape">Revenda independente de produtos Wepink, Lab 8 e Aura Beauty</p>
+  </div>
 </main>
+<div class="aviso" id="aviso">Link copiado!</div>
+
 <script src="js/produtos.js"></script>
 <script>
-  document.getElementById("zap").href = "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") +
-    "?text=" + encodeURIComponent("Olá! Vi o cartão da Béca e quero conhecer os perfumes.");
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  /* ===== AJUSTES DESTA PÁGINA =====
+     video: vídeo (.mp4) ou GIF da Béca se apresentando. Enquanto o arquivo não existir, aparece a Béca animada do site.
+     promocoes: frases da faixa do topo (passam uma a uma). Vazio = só as automáticas (menor preço e novidades). */
+  var PAGINA = {
+    video: "",   // ex.: "beca/apresentacao.mp4" quando o arquivo existir (vazio evita pedir um arquivo que ainda não existe)
+    promocoes: []   // ponha aqui as promoções da semana, ex.: "Leve 2 body splashes e ganhe um brinde"
+  };
+  var LINK = location.origin + location.pathname;   // o endereço desta página (vale também com domínio próprio)
+
+  $("zap").href = "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") +
+    "?text=" + encodeURIComponent("Olá! Vi o cantinho da Béca e quero conhecer os perfumes.");
+
+  /* Indicar para uma amiga: menu de compartilhar do celular; sem ele, abre o WhatsApp com o link */
+  $("comp").addEventListener("click", function () {
+    var msg = "Olha que fofo o Cantinho da Béca! Perfumes, body splashes e hidratantes 💕";
+    if (navigator.share) { navigator.share({ title: "Cantinho da Béca", text: msg, url: LINK }).catch(function () {}); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg + " " + LINK), "_blank");
+  });
+
+  /* Vitrine com os produtos disponíveis (vem da planilha; a lista de js/produtos.js é a reserva) */
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var real = function (n) { return "R$ " + Number(n).toFixed(2).replace(".", ",").replace(",00", ""); };
+  var daPlanilha = false;   // preço só aparece quando vem da planilha (a lista de reserva tem preços antigos)
+  function vitrine() {
+    var disp = PRODUTOS.filter(function (p) { return p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false; });
+    /* Destaques: promoções (coluna "Promoção (R$)"), depois últimas unidades (Quantidade 1 ou 2), depois os marcados como Destaque.
+       Se nada estiver marcado, mostra os disponíveis para a seção não ficar vazia. */
+    var ultimas = function (p) { return daPlanilha && p.quantidade > 0 && p.quantidade <= 2; };
+    var peso = function (p) { return p.promo ? 3 : ultimas(p) ? 2 : p.destaque ? 1 : 0; };
+    var dest = disp.filter(function (p) { return peso(p) > 0; });
+    if (!dest.length) dest = disp.slice();
+    dest.sort(function (a, b) { return peso(b) - peso(a); });
+    $("vitrine").innerHTML = dest.slice(0, 10).map(function (p) {
+      var t = (p.tamanhos && p.tamanhos[0]) || {};
+      var img = /^https?:/.test(p.imagem) || /^img\//.test(p.imagem) ? p.imagem : "";
+      return '<a class="prod" href="./#' + encodeURIComponent(p.id) + '">' +
+        (p.promo && daPlanilha ? '<em class="em-promo">Promoção</em>' : ultimas(p) ? "<em>Últimas unidades</em>" : "") +
+        '<img loading="lazy" decoding="async" width="132" height="132" alt="" src="' + esc(img) + '">' +
+        "<b>" + esc(p.nome) + "</b><small>" + esc([p.marca, p.tipo].filter(Boolean).join(" · ")) + "</small>" +
+        (t.preco && daPlanilha ? "<span>" + (p.precoDe ? "<s>" + real(p.precoDe) + "</s> " : "") + real(t.preco) + "</span>" : "") + "</a>";
+    }).join("");
+    $("vitrine").removeAttribute("aria-busy");
+    if (window.marcaSetas) setTimeout(marcaSetas, 50);
+    if (disp.length) $("ctaSub").textContent = disp.length + " produtos disponíveis agora, com preços";
+    var breve = PRODUTOS.filter(function (p) { return p.emBreve; }).length;
+    $("breve").textContent = breve ? "+ " + breve + (breve > 1 ? " novidades chegando" : " novidade chegando") + " em breve 🎁" : "";
+    /* frases automáticas da faixa: menor preço de body splash disponível e novidades */
+    var splash = disp.filter(function (p) { return /splash/i.test(p.tipo || "") && p.tamanhos && p.tamanhos[0] && p.tamanhos[0].preco; })
+                     .map(function (p) { return p.tamanhos[0].preco; });
+    auto = [];
+    if (splash.length && daPlanilha) {
+      var menor = real(Math.min.apply(null, splash));
+      auto.push("Body splashes a partir de " + menor);
+      $("aPartir").innerHTML = ", a partir de <b>" + menor + "</b>";
+    }
+    if (daPlanilha) disp.filter(function (p) { return p.promo && p.precoDe; }).slice(0, 3).forEach(function (p) {
+      auto.unshift("Promoção: " + p.nome + " de " + real(p.precoDe) + " por " + real(p.tamanhos[0].preco));
+    });
+    if (breve) auto.push(breve + " novidades chegando: Wepink, Lab 8 e Aura");
+  }
+  var auto = [], vez = 0;
+  function faixa() {
+    var frases = PAGINA.promocoes.concat(auto);
+    if (!frases.length) frases = ["Perfumes originais Wepink, Lab 8 e Aura"];
+    var f = frases[vez++ % frases.length];
+    if (!$("promo").firstChild) $("promo").innerHTML = "<i>🎁</i><span></span>";
+    var sp = $("promo").querySelector("span");
+    sp.style.opacity = 0;
+    setTimeout(function () { sp.textContent = f; sp.style.opacity = 1; }, 350);
+  }
+  /* Carrossel da vitrine: setas, teclado, arrastar com o mouse e passagem automática no computador */
+  (function () {
+    var v = $("vitrine"), ant = $("setaAnt"), prox = $("setaProx");
+    var passo = function () { var c = v.querySelector(".prod"); return c ? c.offsetWidth + 10 : 160; };
+    var fim = function () { return v.scrollLeft + v.clientWidth >= v.scrollWidth - 4; };
+    var marca = function () { ant.disabled = v.scrollLeft <= 4; prox.disabled = fim(); };
+    var vai = function (d) { v.scrollBy({ left: d * passo(), behavior: "smooth" }); };
+    ant.addEventListener("click", function () { vai(-1); });
+    prox.addEventListener("click", function () { vai(1); });
+    v.addEventListener("scroll", marca, { passive: true });
+    window.addEventListener("resize", marca);
+    v.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); vai(1); } if (e.key === "ArrowLeft") { e.preventDefault(); vai(-1); } });
+    /* arrastar com o mouse (no celular o dedo já desliza) */
+    var x0 = null, s0 = 0, moveu = false;
+    v.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; x0 = e.clientX; s0 = v.scrollLeft; moveu = false; });
+    window.addEventListener("pointermove", function (e) { if (x0 === null) return; var dx = e.clientX - x0; if (Math.abs(dx) > 5) { moveu = true; v.classList.add("arrasta"); } v.scrollLeft = s0 - dx; });
+    window.addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; v.classList.remove("arrasta"); });
+    v.addEventListener("click", function (e) { if (moveu) { e.preventDefault(); moveu = false; } }, true);
+    v.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    /* passagem automática: só no computador, para ao passar o mouse e para quem desativou movimento */
+    var parado = false;
+    [v, ant, prox].forEach(function (el) {
+      el.addEventListener("mouseenter", function () { parado = true; });
+      el.addEventListener("mouseleave", function () { parado = false; });
+    });
+    v.addEventListener("focusin", function () { parado = true; });
+    v.addEventListener("focusout", function () { parado = false; });
+    if (matchMedia("(min-width: 900px) and (hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setInterval(function () { if (parado || document.hidden || v.getAttribute("aria-busy")) return; if (fim()) v.scrollTo({ left: 0, behavior: "smooth" }); else vai(1); }, 3500);
+    window.marcaSetas = marca;
+  })();
+
+  /* A planilha chama isto quando chega (na hora, se já houver leitura guardada no aparelho).
+     Se ela não responder a tempo, mostra a lista de reserva sem preços. */
+  window.Catalogo = { atualizar: function () { daPlanilha = window.PRECOS_OK = true; vitrine(); faixa(); } };
+  setTimeout(function () { if (!daPlanilha) { vitrine(); faixa(); } }, 2500);
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  faixa();
+  if (!calmo) setInterval(faixa, 4000);
+
+  /* vídeo/GIF da Béca: se o arquivo existir, ocupa o lugar da Béca animada */
+  if (PAGINA.video) {
+    var gif = /\.gif$/i.test(PAGINA.video);
+    var m = document.createElement(gif ? "img" : "video");
+    m.className = "midia"; m.alt = "Béca apresentando o Cantinho";
+    if (!gif) { m.muted = true; m.autoplay = true; m.loop = true; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "auto"; }
+    m.addEventListener(gif ? "load" : "loadeddata", function () {
+      $("retrato").classList.add("com-video"); $("retrato").appendChild(m);
+      if (!gif) m.play().catch(function () {});
+    });
+    m.src = PAGINA.video;
+  }
+})();
 </script>
+<script src="js/planilha.js"></script>
 <script src="js/beca-rig.js" defer></script>
+<script src="js/cena.js" defer></script>
+<script src="js/quiz.js" defer></script>
 <script>
+  /* Abertura: a Béca acena e se apresenta na caixa de fala; depois aparecem as escolhas */
   window.addEventListener("load", function () {
-    if (!window.Deb) return;
-    var h = Math.min(360, Math.round(window.innerHeight * 0.42));
-    var deb = Deb.criar(document.getElementById("palco"), { altura: h });
-    deb.estado("obrigada");
-    setTimeout(function () { deb.estado("acenar"); }, 4300);
+    var txt = document.getElementById("caixaTxt"), seta = document.getElementById("caixaSeta"), esc = document.getElementById("escolhas");
+    var deb = Cena.beca(document.getElementById("retrato"));
+    if (deb) deb.estado("acenar");
+    var segunda = function () {
+      seta.hidden = true;
+      Cena.escreve(txt, "Quer ajuda para escolher? Em <b>4 perguntinhas</b> eu te indico 3 perfumes 💕", function () { esc.hidden = false; });
+    };
+    Cena.escreve(txt, "Oi! Eu sou a <b>Béca</b>, a perfumista do Cantinho ✨", function () {
+      seta.hidden = false;
+      var t = setTimeout(segunda, 1600);
+      document.getElementById("caixa").addEventListener("click", function avanca(e) {
+        if (e.target.closest("button, a")) return;
+        clearTimeout(t); this.removeEventListener("click", avanca); segunda();
+      });
+    }, { falar: false });
   });
 </script>
 </body>

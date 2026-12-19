@@ -27,7 +27,7 @@
     raiz.className = "deba";
     raiz.innerHTML =
       '<section class="deba-balao fala" role="dialog" aria-label="' + NOME + ', assistente virtual" hidden>' +
-        '<span class="deba-nome">' + NOME + '</span>' +
+        '<span class="deba-nome">' + NOME + ' <small>perfumista</small></span>' +
         '<button type="button" class="deba-x" aria-label="Fechar">×</button>' +
         '<div class="deba-conteudo" aria-live="polite">' +
           '<p class="deba-voce" hidden></p>' +
@@ -149,12 +149,12 @@
 
     /* ---------- conversa ---------- */
     var INICIO = [
-      ["Ver disponíveis", "disponiveis"],
       ["Me ajude a escolher", "escolher"],
+      ["Ver disponíveis", "disponiveis"],
       ["Preços", "precos"],
       ["Novidades a caminho", "novidades"],
-      ["Curiosidades", "curiosidade"],
       ["Mais dúvidas", "duvidas"],
+      ["Curiosidades", "curiosidade"],
       ["Falar com a vendedora", "vendedora"]
     ];
     var DUVIDAS = [
@@ -357,7 +357,7 @@
       inicio: function (m) {
         dizer(Object.assign({
           pensar: false, anim: "obrigada",
-          texto: "Oi! Eu sou a " + NOME + ", perfumista do " + LOJA.nome + " 💕 Que bom ter você aqui! Qual fragrância combina com você hoje? Me conta do que você gosta que eu encontro o aroma perfeito.",
+          texto: "Oi! Eu sou a " + NOME + ", a perfumista do Cantinho ✨ Me conta do que você gosta que eu acho o perfume com a sua cara.",
           opcoes: INICIO
         }, m));
       },

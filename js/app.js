@@ -177,6 +177,10 @@
       ? `<span class="selo esgotado">Vendido</span>`
       : p.disponivel === false
       ? `<span class="selo esgotado">Esgotado</span>`
+      : p.promo
+      ? `<span class="selo promo">Promoção</span>`
+      : p.quantidade > 0 && p.quantidade <= 2
+      ? `<span class="selo">Últimas unidades</span>`
       : p.destaque
       ? `<span class="selo">Destaque</span>`
       : "";
@@ -257,7 +261,7 @@
         const preco = p.vendido
           ? "Vendido"
           : pr.length
-          ? `${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
+          ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
           : "<small>Consulte o valor</small>";
         return `
 <a class="cartao${fora ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
@@ -305,7 +309,7 @@
         ? `<div class="camada"><dt>${titulo}<small>${legenda}</small></dt><dd>${lista.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>`
         : "";
     const tamanhos = (p.tamanhos || [])
-      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}</strong></li>`)
+      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}</strong></li>`)
       .join("");
     const rotulo = [p.tipo, p.nome].filter(Boolean).join(" ");
     const pedido = linkWhats(
