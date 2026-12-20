@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=11");
+@import url("tema.css?v=12");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -222,6 +222,9 @@ section.breve[hidden], .grade[hidden] { display: none; }
   font-size: 1rem; font-weight: 600; letter-spacing: .02em; text-transform: none;
 }
 .btn-pedir:hover { background: var(--zap-escuro); }
+.ficha-resta { margin-top: 18px; font-size: .9rem; font-weight: 600; color: var(--promo); }
+.ficha-presente { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--ouro-fundo); border: 1px solid var(--borda-int); font-size: .9rem; color: var(--ouro-escuro); }
+.ficha-confianca { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 12px; font-size: .8rem; color: var(--tinta-suave); }
 @media (min-width: 760px) {
   .ficha { max-height: 90dvh; }
   .ficha-corpo { grid-template-columns: 5fr 6fr; }
@@ -329,16 +332,47 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .dq-preco s { font-size: .74em; color: var(--tinta-suave); margin-right: 4px; }
 .dq-cta { margin-top: 12px; padding: 10px 20px; border-radius: 999px; font-size: .9rem; font-weight: 600; color: #fff; background: var(--tinta); }
 /* promoção: banner escuro, a foto fica num círculo claro (o fundo branco da foto não some no escuro) */
-.dq-slide.promo { color: #fff;
+.dq-slide.promo:not(.com-cena) {
   background: radial-gradient(55% 80% at 74% 50%, color-mix(in srgb, var(--cor) 45%, #3a3128) 0%, transparent 72%), linear-gradient(115deg, #2a241e 0%, var(--tinta) 100%); }
-.dq-slide.promo .dq-palco { container-type: size; }
-.dq-slide.promo .dq-palco img { position: relative; inset: auto; width: min(92%, 90cqh, 420px); height: auto; aspect-ratio: 1; padding: 9%; border-radius: 50%; background: #fff;
+.dq-slide.promo:not(.com-cena) { color: #fff; }
+.dq-slide.promo:not(.com-cena) .dq-palco { container-type: size; }
+.dq-slide.promo:not(.com-cena) .dq-palco img { position: relative; inset: auto; width: min(92%, 90cqh, 420px); height: auto; aspect-ratio: 1; padding: 9%; border-radius: 50%; background: #fff;
   mix-blend-mode: normal; filter: none; box-shadow: 0 0 0 6px rgba(201, 169, 110, .35), 0 20px 50px rgba(0, 0, 0, .35); }
 .dq-slide.promo .dq-etiqueta { color: #fff; background: var(--promo); border-color: var(--promo); }
-.dq-slide.promo small, .dq-slide.promo .dq-preco s { color: rgba(255, 255, 255, .7); }
-.dq-slide.promo .dq-frase { color: var(--ouro-brilho); }
-.dq-slide.promo .dq-preco { color: var(--ouro-brilho); font-size: 1.5rem; }
-.dq-slide.promo .dq-cta { color: var(--tinta); background: var(--grad-ouro); color: #fff; }
+.dq-slide.promo:not(.com-cena) small, .dq-slide.promo:not(.com-cena) .dq-preco s { color: rgba(255, 255, 255, .7); }
+.dq-slide.promo:not(.com-cena) .dq-frase { color: var(--ouro-brilho); }
+.dq-slide.promo .dq-preco { font-size: 1.5rem; }
+.dq-slide.promo:not(.com-cena) .dq-preco { color: var(--ouro-brilho); }
+.dq-slide.promo:not(.com-cena) .dq-cta { background: var(--grad-ouro); color: #fff; }
+.dq-texto strong.longo { font-size: clamp(1.5rem, 3.2vw, 2.3rem); }
+/* banner com foto de cenário (ingredientes das notas): a foto ocupa o lado inteiro */
+.dq-slide.com-cena { background: linear-gradient(115deg, var(--creme) 0%, #efe8dc 100%); color: var(--tinta); }
+.dq-palco.cena { align-self: stretch; margin: 0 -58px 0 0; }
+.dq-palco.cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+.dq-palco.cena img.dq-mini { inset: auto 70px 18px auto; width: 26%; max-width: 150px; height: auto; aspect-ratio: 1; object-fit: contain; padding: 6px;
+  background: #fff; border-radius: 16px; border: 1px solid var(--borda); box-shadow: var(--sombra-caixa); -webkit-mask-image: none; mask-image: none; }
+.dq-slide.promo.com-cena .dq-texto small, .dq-slide.com-cena .dq-preco s { color: var(--tinta-suave); }
+.dq-slide.promo.com-cena .dq-frase { color: var(--ouro-escuro); }
+.dq-slide.promo.com-cena .dq-preco { color: var(--promo); }
+.dq-slide.promo.com-cena .dq-cta { background: var(--promo); }
+.dq-resta { margin-top: 6px; font-size: .82rem; font-weight: 600; color: var(--promo); }
+.dq-slide.promo:not(.com-cena) .dq-resta, .dq-slide.campanha .dq-resta { color: #ffb3ba; }
+/* campanha (Natal): fundo escuro, dourado, três produtos e brilhos */
+.dq-slide.campanha { color: #fff;
+  background: radial-gradient(50% 70% at 75% 50%, rgba(201, 169, 110, .28) 0%, transparent 70%), radial-gradient(40% 60% at 10% 100%, rgba(184, 50, 63, .35) 0%, transparent 70%),
+              linear-gradient(115deg, #2a241e 0%, var(--tinta) 100%); }
+.dq-slide.campanha .dq-etiqueta { color: var(--tinta); background: var(--ouro-brilho); border-color: var(--ouro-brilho); }
+.dq-slide.campanha strong { color: #fff; }
+.dq-slide.campanha .dq-frase { color: rgba(255, 255, 255, .82); font-style: normal; font-family: var(--sans); font-size: .95rem; -webkit-line-clamp: 3; }
+.dq-slide.campanha .dq-cta { background: var(--grad-ouro); }
+.dq-oferta { margin-top: 4px; font-size: 1.05rem; color: var(--ouro-brilho); }
+.dq-oferta b { font-family: var(--serifa); font-size: 2.2em; font-weight: 600; line-height: 1; }
+.dq-palco.trio { display: flex; align-items: center; justify-content: center; }
+.dq-palco.trio img { position: relative; inset: auto; width: 40%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 4%; mix-blend-mode: normal;
+  background: #fff; border-radius: 50%; box-shadow: 0 0 0 4px rgba(201, 169, 110, .45), 0 16px 30px rgba(0, 0, 0, .35); }
+.dq-palco.trio img:nth-child(2) { width: 48%; z-index: 1; margin: 0 -9%; }
+.dq-neve { position: absolute; inset: 10px 0 auto; text-align: center; font-style: normal; letter-spacing: 2.4em; font-size: .8rem; color: var(--ouro-brilho); opacity: .55; pointer-events: none; }
 /* setas (sem bolinhas) */
 .dq-seta { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 1px solid var(--borda);
   background: rgba(255, 255, 255, .88); color: var(--tinta); font-size: 28px; line-height: 38px; cursor: pointer; box-shadow: var(--sombra-cartao); }
@@ -352,6 +386,10 @@ section.breve[hidden], .grade[hidden] { display: none; }
   .dq-texto strong { font-size: clamp(1.8rem, 9vw, 2.4rem); }
   .dq-seta { top: 34%; width: 40px; height: 40px; margin-top: -20px; line-height: 34px; }
   .dq-cta { margin-top: 10px; }
+  .dq-palco.cena { margin: -14px -22px 0; height: 62vw; max-height: 300px; }
+  .dq-palco.cena img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  .dq-palco.cena img.dq-mini { inset: auto 14px 14px auto; width: 30%; }
+  .dq-palco.trio { height: 46vw; max-height: 210px; }
 }
 @media (min-width: 560px) { .dq-slide { padding-left: 64px; } }
 @media (min-width: 900px) {
