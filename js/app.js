@@ -507,7 +507,7 @@
     destaques();
     if (!ficha.open) rota();
   }
-  window.Catalogo = { atualizar };
+  window.Catalogo = { atualizar() { window.PRECOS_OK = true; atualizar(); } };   // planilha chegou: o quiz pode mostrar preços
 
   if (window.Planilha && Planilha.esperar) {
     $("#contagem").textContent = "Carregando produtos…";

@@ -1,5 +1,5 @@
 /* =====================================================================
-   QUIZ "DESCUBRA O SEU PERFUME IDEAL" (página de boas-vindas, cartao.html)
+   QUIZ "DESCUBRA O SEU PERFUME IDEAL" (boas-vindas cartao.html e popup no catálogo index.html)
    A Béca grande faz 4 perguntas, reage a cada escolha e indica 3 produtos
    da planilha (disponíveis primeiro; "em breve" só completa a lista).
 
@@ -170,6 +170,12 @@
       });
     });
     document.getElementById("qzDeNovo").addEventListener("click", comeca);
+    /* no catálogo o quiz é uma janela: o link fecha o quiz e abre a ficha na mesma página */
+    ver.addEventListener("click", function (e) {
+      if (!document.getElementById("catalogo")) return;
+      fecha();
+      if (ver.getAttribute("href") === "./") { e.preventDefault(); document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" }); }
+    });
   }
 
   function comeca() { passo = 0; resp = {}; pergunta(); }

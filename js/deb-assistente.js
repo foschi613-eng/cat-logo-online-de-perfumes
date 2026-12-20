@@ -152,7 +152,7 @@
 
     /* ---------- conversa ---------- */
     var INICIO = [
-      ["🔮 Descobrir meu perfume ideal", "quiz"],      // em destaque: abre o quiz da página de boas-vindas
+      ["🔮 Descobrir meu perfume ideal", "quiz"],      // em destaque: abre o quiz em popup (js/quiz.js)
       ["Me ajude a escolher", "escolher"],
       ["Ver disponíveis", "disponiveis"],
       ["Preços", "precos"],
@@ -511,7 +511,7 @@
     }
 
     function executar(acao, m) {
-      if (acao === "quiz") { location.href = "cartao.html#quiz"; return; }
+      if (acao === "quiz") { if (window.Quiz) Quiz.abrir(); else location.href = "cartao.html#quiz"; return; }   // quiz em janela própria, sem sair do catálogo
       if (acao.indexOf("c:") === 0) {
         var pp = acao.split(":");
         if (pp[1] === "quem") { consulta = { quem: pp[2] || "" }; return ACOES.consulta2(m); }
