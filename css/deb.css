@@ -402,3 +402,11 @@
   .deba-deb { transition: none; }
 }
 .deba-prod small.deba-porque { display: block; margin-top: 2px; color: #6e5426; font-size: .76rem; line-height: 1.3; }
+
+/* opção em destaque (quiz do perfume ideal): botão dourado ocupando a linha inteira */
+.deba-opcoes button.destaque { grid-column: 1 / -1; min-height: 46px; color: #fff; font-weight: 600; font-size: .98rem;
+  background: linear-gradient(135deg, #b08f55 0%, #8c6d36 55%, #6e5426 100%); border-color: #8c6d36; box-shadow: 0 6px 14px rgba(140, 109, 54, .3); }
+.deba-opcoes button.destaque::before { color: #fff; }
+.deba-opcoes button.destaque ~ button:last-child:nth-child(even) { grid-column: 1 / -1; }
+@media (hover: hover) { .deba-opcoes button.destaque:hover { background: linear-gradient(135deg, #a3824a 0%, #7d6030 55%, #5f4820 100%); border-color: #6e5426; } }
+.deba-opcoes button.destaque:focus-visible { outline: 2px solid #1f1b17; outline-offset: 2px; }

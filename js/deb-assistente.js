@@ -134,7 +134,7 @@
       if (id !== vez) return;
       elExtra.innerHTML = m.extra || "";
       elOpcoes.innerHTML = (m.opcoes || INICIO).map(function (b) {
-        return '<button type="button" data-acao="' + esc(b[1]) + '"' + (b[1] === "inicio" ? ' class="volta"' : "") + '>' + esc(b[0]) + '</button>';
+        return '<button type="button" data-acao="' + esc(b[1]) + '"' + (b[1] === "inicio" ? ' class="volta"' : b[1] === "quiz" ? ' class="destaque"' : "") + '>' + esc(b[0]) + '</button>';
       }).join("");
       elExtra.classList.add("entra"); elOpcoes.classList.add("entra");
       form.hidden = !!m.semCampo;
@@ -152,6 +152,7 @@
 
     /* ---------- conversa ---------- */
     var INICIO = [
+      ["🔮 Descobrir meu perfume ideal", "quiz"],      // em destaque: abre o quiz da página de boas-vindas
       ["Me ajude a escolher", "escolher"],
       ["Ver disponíveis", "disponiveis"],
       ["Preços", "precos"],
@@ -510,6 +511,7 @@
     }
 
     function executar(acao, m) {
+      if (acao === "quiz") { location.href = "cartao.html#quiz"; return; }
       if (acao.indexOf("c:") === 0) {
         var pp = acao.split(":");
         if (pp[1] === "quem") { consulta = { quem: pp[2] || "" }; return ACOES.consulta2(m); }

@@ -246,8 +246,99 @@
     return alvo.includes(estado.busca);
   }
 
+
+  /* ---------- Busca e filtros recolhidos atrás do botão "Buscar e filtrar" ---------- */
+  const btnFiltros = $("#btn-filtros"), caixaFiltros = $("#filtros");
+  function abrirFiltros(abre) {
+    caixaFiltros.hidden = !abre;
+    btnFiltros.setAttribute("aria-expanded", abre);
+    if (abre) setTimeout(() => $("#busca").focus({ preventScroll: true }), 30);
+  }
+  btnFiltros.addEventListener("click", () => abrirFiltros(caixaFiltros.hidden));
+  function marcaFiltros() {       // número de filtros em uso aparece no botão, mesmo com a caixa fechada
+    const n = (estado.genero !== "Todos") + (estado.familia !== "Todas") + (estado.ocasiao !== "Toda ocasião") + (estado.busca ? 1 : 0);
+    const el = $("#n-filtros");
+    el.hidden = !n; el.textContent = n;
+    $("#limpar-filtros").hidden = !n;
+  }
+  $("#limpar-filtros").addEventListener("click", () => {
+    Object.assign(estado, { genero: "Todos", familia: "Todas", ocasiao: "Toda ocasião", busca: "" });
+    $("#busca").value = "";
+    filtros(); listar();
+  });
+
+  /* ---------- Carrossel do topo: promoções primeiro, depois os produtos disponíveis com foto ---------- */
+  const dq = { trilho: $("#dq-trilho"), pontos: $("#dq-pontos"), vez: 0, timer: 0, parado: false };
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function destaques() {
+    const disp = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false);
+    const promo = disp.filter(([p]) => p.promo && p.precoDe);
+    const resto = disp.filter(([p]) => !(p.promo && p.precoDe));
+    const lista = [...promo, ...resto].slice(0, 12);
+    const preco = (p) => {
+      const pr = (p.tamanhos || []).map((t) => t.preco).filter((n) => typeof n === "number");
+      return pr.length ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}<b>${brl.format(Math.min(...pr))}</b>` : "";
+    };
+    dq.trilho.innerHTML = lista.map(([p, i], k) => {
+      const ehPromo = p.promo && p.precoDe;
+      return `<a class="dq-slide${ehPromo ? " promo" : ""}" href="#${esc(p.id)}" role="group" aria-roledescription="destaque" aria-label="${k + 1} de ${lista.length}: ${esc(p.nome)}">
+  <span class="dq-foto"><img src="${esc(p.imagem)}" alt="" data-i="${i}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${ehPromo ? "Promoção" : "Disponível agora"}</em>
+    <small>${esc([p.marca, p.tipo].filter(Boolean).join(" · "))}</small>
+    <strong>${esc(p.nome)}</strong>
+    ${p.frase ? `<span class="dq-frase">${esc(p.frase)}</span>` : ""}
+    <span class="dq-preco">${preco(p)}</span>
+    <span class="dq-ver">Ver detalhes →</span>
+  </span>
+</a>`;
+    }).join("");
+    dq.pontos.innerHTML = lista.map((x, k) => `<button type="button" role="tab" aria-label="Destaque ${k + 1}" data-k="${k}"></button>`).join("");
+    $(".destaques").hidden = !lista.length;
+    dq.vez = 0; marcaPonto(); roda();
+  }
+  const slides = () => dq.trilho.children;
+  function vai(k, suave = true) {
+    const n = slides().length; if (!n) return;
+    dq.vez = (k + n) % n;
+    dq.trilho.scrollTo({ left: slides()[dq.vez].offsetLeft, behavior: suave && !calmo ? "smooth" : "auto" });
+    marcaPonto();
+  }
+  function marcaPonto() {
+    [...dq.pontos.children].forEach((b, k) => b.setAttribute("aria-selected", k === dq.vez));
+  }
+  function roda() {          // passa sozinho a cada 4,5 s; para quando a pessoa mexe no carrossel
+    clearInterval(dq.timer);
+    if (calmo || dq.parado || slides().length < 2) return;
+    dq.timer = setInterval(() => { if (!document.hidden) vai(dq.vez + 1); }, 4500);
+  }
+  const para = () => { dq.parado = true; clearInterval(dq.timer); };
+  $("#dq-ant").addEventListener("click", () => { para(); vai(dq.vez - 1); });
+  $("#dq-prox").addEventListener("click", () => { para(); vai(dq.vez + 1); });
+  dq.pontos.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { para(); vai(+b.dataset.k); } });
+  dq.trilho.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); para(); vai(dq.vez + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); para(); vai(dq.vez - 1); }
+  });
+  dq.trilho.addEventListener("pointerdown", para, { passive: true });
+  dq.trilho.addEventListener("touchstart", para, { passive: true });
+  let fimRolar = 0;   // quando a pessoa arrasta com o dedo, a bolinha acompanha o slide que ficou na tela
+  dq.trilho.addEventListener("scroll", () => {
+    clearTimeout(fimRolar);
+    fimRolar = setTimeout(() => {
+      const w = dq.trilho.clientWidth || 1;
+      const k = Math.round(dq.trilho.scrollLeft / w);
+      if (k !== dq.vez) { dq.vez = Math.max(0, Math.min(k, slides().length - 1)); marcaPonto(); }
+    }, 90);
+  }, { passive: true });
+  const sec = $(".destaques");
+  sec.addEventListener("mouseenter", () => clearInterval(dq.timer));
+  sec.addEventListener("mouseleave", roda);
+  sec.addEventListener("focusin", () => clearInterval(dq.timer));
+
   /* ---------- Grade ---------- */
   function listar() {
+    marcaFiltros();
     const itens = PRODUTOS.map((p, i) => [p, i])
       .filter(([p]) => passa(p))
       .sort(([a], [b]) => ordem(a) - ordem(b));
@@ -374,6 +465,7 @@
   function atualizar() {
     filtros();
     listar();
+    destaques();
     if (!ficha.open) rota();
   }
   window.Catalogo = { atualizar };
