@@ -365,3 +365,4 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .filtros[hidden] { display: none; }
 .limpar-filtros { justify-self: start; padding: 6px 2px; border: 0; background: none; cursor: pointer; font: 500 .86rem var(--sans); color: var(--ouro-escuro); text-decoration: underline; text-underline-offset: 3px; }
 .limpar-filtros[hidden] { display: none; }
+.desconto { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #b8323f; color: #fff; font-size: 0.72em; font-weight: 600; vertical-align: middle; }
