@@ -17,7 +17,23 @@ const LOJA = {
   pagamento: "Pix ou dinheiro; outras formas, combine com a gente no WhatsApp",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
   instagram: "",                          // sem @. Ex.: "minhaloja"
-  cidade: "Lins · SP"                              // Ex.: "Araçatuba · SP"
+  cidade: "Lins · SP",                             // Ex.: "Araçatuba · SP"
+
+  /* Campanha do banner do topo: primeiro slide, aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
+  campanha: {
+    selo: "Especial de Natal",
+    titulo: "Presente que perfuma o Natal inteiro",
+    texto: "Body splashes e kits originais com preço de Natal. Poucas unidades: escolha o seu antes que acabe.",
+    botao: "Escolher meu presente",
+    fim: "2026-12-25"
+  },
+
+  /* Fotos com cenário (ingredientes das notas) para o banner do topo, por código do produto. */
+  cenas: {
+    "vf": "img/cenas/vf.webp",
+    "vf-golden": "img/cenas/vf-golden.webp",
+    "kit-vf-golden-splash-cream": "img/cenas/vf-golden.webp"
+  }
 };
 
 /* Cada produto:

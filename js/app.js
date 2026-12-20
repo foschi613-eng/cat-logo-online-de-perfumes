@@ -251,8 +251,127 @@
     return alvo.includes(estado.busca);
   }
 
+
+  /* ---------- Busca e filtros recolhidos atrás do botão "Buscar e filtrar" ---------- */
+  const btnFiltros = $("#btn-filtros"), caixaFiltros = $("#filtros");
+  function abrirFiltros(abre) {
+    caixaFiltros.hidden = !abre;
+    btnFiltros.setAttribute("aria-expanded", abre);
+    if (abre) setTimeout(() => $("#busca").focus({ preventScroll: true }), 30);
+  }
+  btnFiltros.addEventListener("click", () => abrirFiltros(caixaFiltros.hidden));
+  function marcaFiltros() {       // número de filtros em uso aparece no botão, mesmo com a caixa fechada
+    const n = (estado.genero !== "Todos") + (estado.familia !== "Todas") + (estado.ocasiao !== "Toda ocasião") + (estado.busca ? 1 : 0);
+    const el = $("#n-filtros");
+    el.hidden = !n; el.textContent = n;
+    $("#limpar-filtros").hidden = !n;
+  }
+  $("#limpar-filtros").addEventListener("click", () => {
+    Object.assign(estado, { genero: "Todos", familia: "Todas", ocasiao: "Toda ocasião", busca: "" });
+    $("#busca").value = "";
+    filtros(); listar();
+  });
+
+  /* ---------- Carrossel do topo: promoções primeiro, depois os produtos disponíveis com foto ---------- */
+  const dq = { trilho: $("#dq-trilho"), vez: 0, timer: 0, parado: false };
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function destaques() {
+    const disp = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false);
+    const promo = disp.filter(([p]) => p.promo && p.precoDe);
+    const resto = disp.filter(([p]) => !(p.promo && p.precoDe));
+    const lista = [...promo, ...resto].slice(0, 12);
+    const preco = (p) => {
+      const pr = (p.tamanhos || []).map((t) => t.preco).filter((n) => typeof n === "number");
+      return pr.length ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}<b>${brl.format(Math.min(...pr))}</b>` : "";
+    };
+    const cenas = LOJA.cenas || {};
+    const slidesHtml = lista.map(([p, i], k) => {
+      const ehPromo = p.promo && p.precoDe;
+      const desc = pctDesc(p);
+      const cena = cenas[p.id];
+      // escassez real: a quantidade vem da planilha
+      const resta = p.quantidade > 0 && p.quantidade <= 2 ? `<span class="dq-resta">${p.quantidade === 1 ? "Só 1 unidade" : "Últimas 2 unidades"}</span>` : "";
+      const foto = cena
+        ? `<span class="dq-palco cena"><img src="${esc(cena)}" alt="" decoding="async" ${k ? 'loading="lazy"' : ""}>${p.imagem && /kit/i.test(p.tipo || "") ? `<img class="dq-mini" src="${esc(p.imagem)}" alt="" loading="lazy">` : ""}</span>`
+        : `<span class="dq-palco"><img src="${esc(p.imagem)}" alt="" data-i="${i}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`;
+      return `<a class="dq-slide${ehPromo ? " promo" : ""}${cena ? " com-cena" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}" role="group" aria-roledescription="banner" aria-label="${esc(p.nome)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${ehPromo ? (desc > 0 ? `Promoção · ${desc}% off` : "Promoção") : "Pronta entrega"}</em>
+    <small>${esc([p.marca, p.tipo].filter(Boolean).join(" · "))}</small>
+    <strong${p.nome.length > 28 ? ' class="longo"' : ""}>${esc(p.nome)}</strong>
+    ${p.frase ? `<span class="dq-frase">${esc(p.frase)}</span>` : ""}
+    <span class="dq-preco">${preco(p)}</span>
+    ${resta}
+    <span class="dq-cta">${ehPromo ? "Garantir o meu" : "Ver produto"}</span>
+  </span>
+  ${foto}
+</a>`;
+    });
+    /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
+    const c = LOJA.campanha || {};
+    const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
+    if (c.titulo && (!fim || hoje <= fim) && lista.length) {
+      const maior = Math.max(0, ...promo.map(([p]) => pctDesc(p)));
+      const dias = fim ? Math.ceil((fim - hoje) / 864e5) : 0;
+      const prazo = fim ? (dias <= 1 ? "Termina hoje" : `Faltam ${dias} dias para o Natal`) : "";
+      const fotos = (promo.length ? promo : lista).slice(0, 3)
+        .map(([p]) => `<img src="${esc(p.imagem)}" alt="" decoding="async">`).join("");
+      slidesHtml.unshift(`<a class="dq-slide campanha" href="#catalogo" role="group" aria-roledescription="banner" aria-label="${esc(c.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">🎄 ${esc(c.selo || "Promoção")}</em>
+    <strong>${esc(c.titulo)}</strong>
+    ${maior > 0 ? `<span class="dq-oferta">até <b>${maior}% off</b></span>` : ""}
+    ${c.texto ? `<span class="dq-frase">${esc(c.texto)}</span>` : ""}
+    ${prazo ? `<span class="dq-resta">⏳ ${prazo}</span>` : ""}
+    <span class="dq-cta">${esc(c.botao || "Ver ofertas")}</span>
+  </span>
+  <span class="dq-palco trio">${fotos}</span>
+  <i class="dq-neve" aria-hidden="true">✦ ✧ ✦ ✧ ✦</i>
+</a>`);
+    }
+    dq.trilho.innerHTML = slidesHtml.join("");
+    $(".destaques").hidden = !slidesHtml.length;
+    dq.vez = 0; roda();
+  }
+  const slides = () => dq.trilho.children;
+  function vai(k, suave = true) {
+    const n = slides().length; if (!n) return;
+    dq.vez = (k + n) % n;
+    dq.trilho.scrollTo({ left: slides()[dq.vez].offsetLeft, behavior: suave && !calmo ? "smooth" : "auto" });
+    marcaPonto();
+  }
+  function marcaPonto() {}   // o banner não tem bolinhas (pedido do Bruno): só as setas
+  function roda() {          // passa sozinho a cada 4,5 s; para quando a pessoa mexe no carrossel
+    clearInterval(dq.timer);
+    if (calmo || dq.parado || slides().length < 2) return;
+    dq.timer = setInterval(() => { if (!document.hidden) vai(dq.vez + 1); }, 4500);
+  }
+  const para = () => { dq.parado = true; clearInterval(dq.timer); };
+  $("#dq-ant").addEventListener("click", () => { para(); vai(dq.vez - 1); });
+  $("#dq-prox").addEventListener("click", () => { para(); vai(dq.vez + 1); });
+  dq.trilho.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); para(); vai(dq.vez + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); para(); vai(dq.vez - 1); }
+  });
+  dq.trilho.addEventListener("pointerdown", para, { passive: true });
+  dq.trilho.addEventListener("touchstart", para, { passive: true });
+  let fimRolar = 0;   // quando a pessoa arrasta com o dedo, a bolinha acompanha o slide que ficou na tela
+  dq.trilho.addEventListener("scroll", () => {
+    clearTimeout(fimRolar);
+    fimRolar = setTimeout(() => {
+      const w = dq.trilho.clientWidth || 1;
+      const k = Math.round(dq.trilho.scrollLeft / w);
+      if (k !== dq.vez) { dq.vez = Math.max(0, Math.min(k, slides().length - 1)); marcaPonto(); }
+    }, 90);
+  }, { passive: true });
+  const sec = $(".destaques");
+  sec.addEventListener("mouseenter", () => clearInterval(dq.timer));
+  sec.addEventListener("mouseleave", roda);
+  sec.addEventListener("focusin", () => clearInterval(dq.timer));
+
   /* ---------- Grade ---------- */
   function listar() {
+    marcaFiltros();
     const itens = PRODUTOS.map((p, i) => [p, i])
       .filter(([p]) => passa(p))
       .sort(([a], [b]) => ordem(a) - ordem(b));
@@ -323,6 +442,9 @@
         : `Olá! Tenho interesse em: ${rotulo}${p.marca ? " (" + p.marca + ")" : ""}.`
     );
     const temNotas = n.topo || n.coracao || n.fundo;
+    const vende = !p.emBreve && !esgotado;
+    const camp = LOJA.campanha || {};
+    const natal = !!camp.titulo && (!camp.fim || new Date().toISOString().slice(0, 10) <= camp.fim);
 
     $("#ficha-corpo").innerHTML = `
 <div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${arte(p, i, "m")}</div>
@@ -350,7 +472,10 @@
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
   ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : p.vendido ? `<p class="aviso">Vendido. Consulte nova remessa.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
-  ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${p.emBreve || esgotado ? "Avise-me quando chegar" : "Pedir pelo WhatsApp"}</a>` : ""}
+  ${vende && p.quantidade > 0 && p.quantidade <= 2 ? `<p class="ficha-resta">${p.quantidade === 1 ? "Só 1 unidade a pronta entrega" : "Últimas 2 unidades a pronta entrega"}</p>` : ""}
+  ${vende && natal ? `<p class="ficha-presente">🎁 Um presente que perfuma o Natal inteiro. Peça antes que acabe.</p>` : ""}
+  ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${!vende ? "Avise-me quando chegar" : pctDesc(p) ? `Garantir com ${pctDesc(p)}% off` : "Pedir pelo WhatsApp"}</a>` : ""}
+  ${vende ? `<p class="ficha-confianca"><span>✓ Produto original</span><span>✓ Pix ou dinheiro</span><span>✓ Entrega combinada com a Débora</span></p>` : ""}
 </div>`;
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0;
@@ -379,6 +504,7 @@
   function atualizar() {
     filtros();
     listar();
+    destaques();
     if (!ficha.open) rota();
   }
   window.Catalogo = { atualizar };

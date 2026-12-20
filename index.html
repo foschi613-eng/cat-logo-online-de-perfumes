@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tema.css?v=10">
-<link rel="stylesheet" href="css/estilo.css?v=10">
-<link rel="stylesheet" href="css/deb.css?v=10">
+<link rel="stylesheet" href="css/tema.css?v=12">
+<link rel="stylesheet" href="css/estilo.css?v=12">
+<link rel="stylesheet" href="css/deb.css?v=12">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="img/logo/icone-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="img/logo/icone-192.png">
@@ -41,18 +41,24 @@
 </header>
 
 <main>
-  <section class="hero">
-    <p class="sobretitulo">Catálogo <span data-loja="colecao"></span></p>
-    <h1>Encontre o perfume que é a <em>sua cara</em></h1>
-    <p class="hero-texto">Body splashes, perfumes e hidratantes originais Wepink, Lab 8 e Aura. Toque no produto para ver as notas e peça pelo WhatsApp.</p>
-    <div class="hero-acoes">
-      <a class="btn-ouro" href="#catalogo">Ver produtos ↓</a>
-      <a class="btn-linha" href="cartao.html#quiz">🔮 Meu perfume ideal</a>
-    </div>
+  <!-- Banner do topo (estilo publicitário, só com setas): promoções e fotos dos produtos disponíveis (montado por js/app.js a partir da planilha) -->
+  <section class="destaques" aria-roledescription="carrossel" aria-label="Promoções e produtos">
+    <h1 class="oculto">Catálogo do Cantinho da Béca: perfumes, body splashes e hidratantes originais</h1>
+    <div class="dq-trilho" id="dq-trilho" tabindex="0"></div>
+    <button type="button" class="dq-seta ant" id="dq-ant" aria-label="Anterior">‹</button>
+    <button type="button" class="dq-seta prox" id="dq-prox" aria-label="Próximo">›</button>
   </section>
 
   <section id="catalogo" class="catalogo">
-    <div class="filtros">
+    <!-- Busca e filtros ficam recolhidos atrás de um botão -->
+    <div class="barra-filtros">
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <button type="button" class="btn-filtros" id="btn-filtros" aria-expanded="false" aria-controls="filtros">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        Buscar e filtrar<span class="n-filtros" id="n-filtros" hidden></span>
+      </button>
+    </div>
+    <div class="filtros" id="filtros" hidden>
       <label class="busca">
         <span class="oculto">Buscar</span>
         <input id="busca" type="search" placeholder="Buscar por nome, marca ou nota…" autocomplete="off">
@@ -60,9 +66,9 @@
       <div class="chips" id="chips-genero" role="group" aria-label="Filtrar por gênero"></div>
       <div class="chips" id="chips-familia" role="group" aria-label="Filtrar por família olfativa"></div>
       <div class="chips" id="chips-ocasiao" role="group" aria-label="Filtrar por ocasião" hidden></div>
+      <button type="button" class="limpar-filtros" id="limpar-filtros" hidden>Limpar filtros</button>
     </div>
 
-    <p class="contagem" id="contagem" aria-live="polite"></p>
     <div class="grade" id="grade"></div>
     <section class="breve" id="breve" hidden>
       <h2 class="breve-titulo">Em breve</h2>
@@ -84,13 +90,13 @@
   <div class="ficha-corpo" id="ficha-corpo"></div>
 </dialog>
 
-<script src="js/produtos.js?v=10"></script>
-<script src="js/planilha.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/produtos.js?v=12"></script>
+<script src="js/planilha.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
 <!-- Béca, a assistente virtual: só é carregada depois que o catálogo já apareceu -->
 <script>
   window.addEventListener("load", function () {
-    var arquivos = ["js/beca-rig.js?v=10", "js/deb-assistente.js?v=10"], faltam = arquivos.length;
+    var arquivos = ["js/beca-rig.js?v=12", "js/deb-assistente.js?v=12"], faltam = arquivos.length;
     arquivos.forEach(function (a) {
       var s = document.createElement("script");
       s.src = a; s.async = false;                       // baixam juntos, executam na ordem
