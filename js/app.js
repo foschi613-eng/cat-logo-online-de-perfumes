@@ -170,6 +170,11 @@
     return `<h3>Como usar</h3><p class="como-usar">${t}${cuidado}</p>`;
   };
   const precos = (p) => (p.tamanhos || []).map((t) => t.preco).filter((v) => typeof v === "number");
+  const pctDesc = (p) => {
+    const pr = precos(p);
+    return p.precoDe && pr.length ? Math.round((1 - Math.min(...pr) / p.precoDe) * 100) : 0;
+  };
+  const tagDesc = (p) => (pctDesc(p) > 0 ? ` <span class="desconto">-${pctDesc(p)}%</span>` : "");
   const selo = (p) =>
     p.emBreve
       ? `<span class="selo breve">Em breve</span>`
@@ -178,7 +183,7 @@
       : p.disponivel === false
       ? `<span class="selo esgotado">Esgotado</span>`
       : p.promo
-      ? `<span class="selo promo">Promoção</span>`
+      ? `<span class="selo promo">Promoção${pctDesc(p) > 0 ? ` -${pctDesc(p)}%` : ""}</span>`
       : p.quantidade > 0 && p.quantidade <= 2
       ? `<span class="selo">Últimas unidades</span>`
       : p.destaque
@@ -261,7 +266,7 @@
         const preco = p.vendido
           ? "Vendido"
           : pr.length
-          ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}`
+          ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}${tagDesc(p)}`
           : "<small>Consulte o valor</small>";
         return `
 <a class="cartao${fora ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
@@ -309,7 +314,7 @@
         ? `<div class="camada"><dt>${titulo}<small>${legenda}</small></dt><dd>${lista.map((x) => `<span>${esc(x)}</span>`).join("")}</dd></div>`
         : "";
     const tamanhos = (p.tamanhos || [])
-      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}</strong></li>`)
+      .map((t) => `<li><span>${esc(t.ml)} ml</span><strong>${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${typeof t.preco === "number" ? brl.format(t.preco) : "Consulte"}${tagDesc(p)}</strong></li>`)
       .join("");
     const rotulo = [p.tipo, p.nome].filter(Boolean).join(" ");
     const pedido = linkWhats(
