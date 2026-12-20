@@ -273,7 +273,7 @@
   });
 
   /* ---------- Carrossel do topo: promoções primeiro, depois os produtos disponíveis com foto ---------- */
-  const dq = { trilho: $("#dq-trilho"), pontos: $("#dq-pontos"), vez: 0, timer: 0, parado: false };
+  const dq = { trilho: $("#dq-trilho"), vez: 0, timer: 0, parado: false };
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function destaques() {
     const disp = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false);
@@ -286,21 +286,21 @@
     };
     dq.trilho.innerHTML = lista.map(([p, i], k) => {
       const ehPromo = p.promo && p.precoDe;
-      return `<a class="dq-slide${ehPromo ? " promo" : ""}" href="#${esc(p.id)}" role="group" aria-roledescription="destaque" aria-label="${k + 1} de ${lista.length}: ${esc(p.nome)}">
-  <span class="dq-foto"><img src="${esc(p.imagem)}" alt="" data-i="${i}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>
+      const desc = pctDesc(p);
+      return `<a class="dq-slide${ehPromo ? " promo" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}" role="group" aria-roledescription="banner" aria-label="${k + 1} de ${lista.length}: ${esc(p.nome)}">
   <span class="dq-texto">
-    <em class="dq-etiqueta">${ehPromo ? `Promoção${pctDesc(p) > 0 ? ` -${pctDesc(p)}%` : ""}` : "Disponível agora"}</em>
+    <em class="dq-etiqueta">${ehPromo ? (desc > 0 ? `Promoção · ${desc}% off` : "Promoção") : "Disponível agora"}</em>
     <small>${esc([p.marca, p.tipo].filter(Boolean).join(" · "))}</small>
     <strong>${esc(p.nome)}</strong>
     ${p.frase ? `<span class="dq-frase">${esc(p.frase)}</span>` : ""}
     <span class="dq-preco">${preco(p)}</span>
-    <span class="dq-ver">Ver detalhes →</span>
+    <span class="dq-cta">Ver produto</span>
   </span>
+  <span class="dq-palco"><img src="${esc(p.imagem)}" alt="" data-i="${i}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>
 </a>`;
     }).join("");
-    dq.pontos.innerHTML = lista.map((x, k) => `<button type="button" role="tab" aria-label="Destaque ${k + 1}" data-k="${k}"></button>`).join("");
     $(".destaques").hidden = !lista.length;
-    dq.vez = 0; marcaPonto(); roda();
+    dq.vez = 0; roda();
   }
   const slides = () => dq.trilho.children;
   function vai(k, suave = true) {
@@ -309,9 +309,7 @@
     dq.trilho.scrollTo({ left: slides()[dq.vez].offsetLeft, behavior: suave && !calmo ? "smooth" : "auto" });
     marcaPonto();
   }
-  function marcaPonto() {
-    [...dq.pontos.children].forEach((b, k) => b.setAttribute("aria-selected", k === dq.vez));
-  }
+  function marcaPonto() {}   // o banner não tem bolinhas (pedido do Bruno): só as setas
   function roda() {          // passa sozinho a cada 4,5 s; para quando a pessoa mexe no carrossel
     clearInterval(dq.timer);
     if (calmo || dq.parado || slides().length < 2) return;
@@ -320,7 +318,6 @@
   const para = () => { dq.parado = true; clearInterval(dq.timer); };
   $("#dq-ant").addEventListener("click", () => { para(); vai(dq.vez - 1); });
   $("#dq-prox").addEventListener("click", () => { para(); vai(dq.vez + 1); });
-  dq.pontos.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { para(); vai(+b.dataset.k); } });
   dq.trilho.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); para(); vai(dq.vez + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); para(); vai(dq.vez - 1); }
