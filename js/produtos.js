@@ -23,6 +23,24 @@ const LOJA = {
      é igual ou menor que este número. 0 = desligados. Para religar, troque por 2, por exemplo. */
   avisoPoucasUnidades: 0,
 
+  /* Ordem da lista: Lab 8 primeiro, depois os body splashes da Wepink, depois o resto; dentro de cada grupo,
+     os mais vendidos na internet antes. São os códigos dos produtos, na ordem "mais vendidos" das lojas oficiais
+     (lab8oficial.com.br e wepink.com.br, consultadas em 23/12/2026). Quem não está aqui fica no fim do seu grupo.
+     Esgotados continuam depois dos disponíveis, e "Em breve" continua na seção do fim. */
+  maisVendidos: [
+    // Lab 8
+    "lab8-effervescent-summer", "lab8-diamant", "lab8-dolce-blue", "lab8-blue-savana", "lab8-enigma-perfeito",
+    "lab8-la-vita", "lab8-windstorm", "lab8-al-zahabi", "lab8-vanilla", "lab8-solene",
+    // Body splashes Wepink
+    "vf-golden", "obsessed-lovely", "fatal-black-for-her", "obsessed", "heaven-v", "heaven-blue", "celebrate-life",
+    "liberte", "heaven", "perfect-pear", "wonderful", "eternal-sucre", "brave-element", "lauv-green", "vf-aqua", "vf",
+    "liberte-affair", "ever-strong", "lion-blanc", "heaven-pink", "lion-noir",
+    // Perfumes, cremes, kits e desodorantes Wepink
+    "vf-golden-perfume", "fatal-black-for-her-perfume", "body-cream-vf-golden", "kit-vf-golden", "kit-vf-golden-splash-cream",
+    "body-cream-fatal-black-for-her", "liberte-perfume", "kit-fatal-black-for-her", "brave-element-perfume",
+    "antitranspirante-heaven-santal-fig", "lion-blanc-perfume", "obsessed-lovely-perfume", "body-cream-heaven-pink"
+  ],
+
   /* Campanha do banner do topo: terceiro slide (depois da Lab 8 e da linha árabe), aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
   campanha: {
     selo: "Especial de Natal",

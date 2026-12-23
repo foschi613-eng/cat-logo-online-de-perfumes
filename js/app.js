@@ -191,6 +191,9 @@
   // "Lançamento" aparece junto com os outros selos (fica embaixo quando já há um)
   const seloLanca = (p) => (p.lancamento ? `<span class="selo lancamento">Lançamento</span>` : "");
   const ordem = (p) => (p.emBreve ? 2 : p.vendido || p.disponivel === false ? 1 : 0);
+  // Ordem da lista: Lab 8, body splashes Wepink, resto; dentro do grupo, LOJA.maisVendidos
+  const grupoLista = (p) => (/^lab ?8/i.test(p.marca || "") ? 0 : /^wepink/i.test(p.marca || "") && /^body splash/i.test(p.tipo || "") ? 1 : 2);
+  const posVenda = (p) => { const k = (LOJA.maisVendidos || []).indexOf(p.id); return k < 0 ? 9999 : k; };
   const classeArte = (p) => (p.imagem ? " foto" : "");
 
   /* ---------- Filtros ---------- */
@@ -448,7 +451,7 @@
     marcaFiltros();
     const itens = PRODUTOS.map((p, i) => [p, i])
       .filter(([p]) => passa(p))
-      .sort(([a], [b]) => ordem(a) - ordem(b));
+      .sort(([a], [b]) => ordem(a) - ordem(b) || grupoLista(a) - grupoLista(b) || posVenda(a) - posVenda(b));
     const principais = itens.filter(([p]) => !p.emBreve);
     const breve = itens.filter(([p]) => p.emBreve);
     $("#grade").innerHTML = principais
