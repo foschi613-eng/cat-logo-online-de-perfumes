@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=16");
+@import url("tema.css?v=17");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -422,7 +422,7 @@ section.breve[hidden], .grade[hidden] { display: none; }
   .dq-botoes { justify-content: center; }
 }
 @media (min-width: 560px) { .dq-slide { padding-left: 64px; } }
-@media (min-width: 560px) and (max-width: 899px) { .dq-slide.arabe strong { font-size: clamp(1.9rem, 6.2vw, 3.2rem); } }
+@media (min-width: 560px) and (max-width: 899px) { .dq-slide.arabe strong, .dq-slide.lab8 strong { font-size: clamp(1.9rem, 6.2vw, 3.2rem); } }
 @media (min-width: 900px) {
   .dq-slide { height: clamp(380px, 38vw, 540px); padding: 0 96px 0 clamp(80px, 9vw, 160px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .dq-seta { width: 52px; height: 52px; margin-top: -26px; font-size: 32px; line-height: 46px; }
