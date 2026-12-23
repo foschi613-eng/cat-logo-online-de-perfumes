@@ -28,6 +28,16 @@ const LOJA = {
     fim: "2026-12-25"
   },
 
+  /* Banner da linha árabe (vem logo depois da campanha). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
+     Para desligar, apague "titulo". */
+  linhaArabe: {
+    selo: "Linha árabe",
+    titulo: "Três desejos? Bastam duas borrifadas.",
+    texto: "Al Zahabi, o ouro que chega antes de você. Vanilla, a baunilha que arranca elogios.",
+    imagem: "img/cenas/linha-arabe.webp",
+    produtos: ["lab8-al-zahabi", "lab8-vanilla"]
+  },
+
   /* Fotos com cenário (ingredientes das notas) para o banner do topo, por código do produto. */
   cenas: {
     "vf": "img/cenas/vf.webp",

@@ -307,6 +307,21 @@
   ${foto}
 </a>`;
     });
+    /* Slide da linha árabe: os dois frascos na mesma cena, com um botão para a ficha de cada um */
+    const a = LOJA.linhaArabe || {};
+    const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
+    if (a.titulo && a.imagem && daLinha.length) {
+      const situacao = daLinha.every((p) => p.emBreve) ? " · Em breve" : daLinha.some((p) => p.emBreve) ? "" : " · Pronta entrega";
+      slidesHtml.unshift(`<div class="dq-slide arabe" role="group" aria-roledescription="banner" aria-label="${esc(a.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${esc(a.selo || "Linha árabe")}${situacao}</em>
+    <strong>${esc(a.titulo)}</strong>
+    ${a.texto ? `<span class="dq-frase">${esc(a.texto)}</span>` : ""}
+    <span class="dq-botoes">${daLinha.map((p) => `<a class="dq-cta" href="#${esc(p.id)}">${esc(p.nome)}</a>`).join("")}</span>
+  </span>
+  <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
+</div>`);
+    }
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
     const c = LOJA.campanha || {};
     const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
