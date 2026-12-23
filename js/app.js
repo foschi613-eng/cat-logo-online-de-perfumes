@@ -286,7 +286,11 @@
     const a = LOJA.linhaArabe || {};
     const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
     const temArabe = !!(a.titulo && a.imagem && daLinha.length);
-    const fila = [...promo, ...resto];
+    /* Novidade Lab 8: um banner só para a marca; com ele ligado, os Lab 8 não ganham slide individual */
+    const nv = LOJA.novidadeLab8 || {};
+    const novos = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
+    const temNovidade = !!(nv.titulo && nv.imagem && novos.length);
+    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && /^lab ?8/i.test(p.marca || "")));
     const vaga = fila.findIndex(([p]) => p.id === a.noLugarDe);
     if (temArabe && vaga >= 0) fila.splice(vaga, 1);
     const lista = fila.slice(0, 12);
@@ -336,9 +340,7 @@
 </div>`);
     }
     /* Slide "Novidade Lab 8": todos os frascos juntos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
-    const nv = LOJA.novidadeLab8 || {};
-    const novos = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
-    if (nv.titulo && nv.imagem && novos.length) {
+    if (temNovidade) {
       const situacao = novos.every((p) => p.emBreve) ? " · Em breve" : novos.some((p) => p.emBreve) ? "" : " · Pronta entrega";
       slidesHtml.unshift(`<a class="dq-slide com-cena lab8" href="#catalogo" data-busca="${esc(nv.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc(nv.titulo)}">
   <span class="dq-texto">
