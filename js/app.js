@@ -288,9 +288,11 @@
     const temArabe = !!(a.titulo && a.imagem && daLinha.length);
     /* Novidade Lab 8: um banner só para a marca; com ele ligado, os Lab 8 não ganham slide individual */
     const nv = LOJA.novidadeLab8 || {};
-    const novos = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
+    const ehLab8 = (p) => /^lab ?8/i.test(p.marca || "");
+    const novos = PRODUTOS.filter((p) => ehLab8(p) && emEstoque(p));
+    const naFoto = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
     const temNovidade = !!(nv.titulo && nv.imagem && novos.length);
-    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && /^lab ?8/i.test(p.marca || "")));
+    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && ehLab8(p)));
     const vaga = fila.findIndex(([p]) => p.id === a.noLugarDe);
     if (temArabe && vaga >= 0) fila.splice(vaga, 1);
     const lista = fila.slice(0, 12);
@@ -339,7 +341,7 @@
   <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
 </div>`);
     }
-    /* Slide "Novidade Lab 8": todos os frascos juntos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
+    /* Slide "Novidade Lab 8": os frascos mais famosos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
     if (temNovidade) {
       const situacao = novos.every((p) => p.emBreve) ? " · Em breve" : novos.some((p) => p.emBreve) ? "" : " · Pronta entrega";
       slidesHtml.unshift(`<a class="dq-slide com-cena lab8" href="#catalogo" data-busca="${esc(nv.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc(nv.titulo)}">
@@ -349,7 +351,7 @@
     ${nv.texto ? `<span class="dq-frase">${esc(nv.texto)}</span>` : ""}
     <span class="dq-cta">${esc(nv.botao || "Ver a linha")}</span>
   </span>
-  <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="Frascos dos perfumes Lab 8" decoding="async"></span>
+  <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="${esc("Frascos " + naFoto.map((p) => p.nome).join(", ") + ", da Lab 8")}" decoding="async"></span>
 </a>`);
     }
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
