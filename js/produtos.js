@@ -80,7 +80,8 @@ const LOJA = {
     texto: "Flores brancas, rosa e um fundo doce de baunilha que não passa despercebido. Para mulheres memoráveis.",
     botao: "Ver produtos",
     busca: "Fatal Black",
-    imagem: "img/cenas/fatal-black.webp",
+    imagem: "img/cenas/fatal-black-flores.webp",             // celular e tablet
+    imagemLarga: "img/cenas/fatal-black-flores-largo.webp",  // computador: ocupa o banner inteiro, atrás do texto
     produtos: ["fatal-black-for-her-perfume", "body-cream-fatal-black-for-her", "fatal-black-for-her"]
   },
 

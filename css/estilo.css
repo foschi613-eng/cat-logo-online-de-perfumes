@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=26");
+@import url("tema.css?v=27");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -393,7 +393,7 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .dq-slide.lab8 { background: linear-gradient(100deg, #faf1e8 0%, #f1ddd0 100%); }
 .dq-slide.lab8 .dq-etiqueta { color: #fff; background: var(--ouro-escuro); border-color: var(--ouro-escuro); }
 .dq-slide.lab8 .dq-frase { -webkit-line-clamp: 4; }
-.dq-slide.fatal { background: linear-gradient(100deg, #f8f0fb 0%, #e3cdef 100%); }
+.dq-slide.fatal { background: linear-gradient(100deg, #f8f4f9 0%, #e6d5ea 100%); }
 .dq-slide.fatal .dq-etiqueta { color: #fff; background: #5b2379; border-color: #5b2379; }
 .dq-slide.fatal strong { color: #2f1140; }
 .dq-slide.fatal .dq-frase { color: #5b2379; -webkit-line-clamp: 4; }
@@ -436,6 +436,9 @@ section.breve[hidden], .grade[hidden] { display: none; }
   .dq-slide { height: clamp(380px, 38vw, 540px); padding: 0 96px 0 clamp(80px, 9vw, 160px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .dq-seta { width: 52px; height: 52px; margin-top: -26px; font-size: 32px; line-height: 46px; }
   .dq-slide.arabe .dq-palco.cena, .dq-slide.lab8 .dq-palco.cena, .dq-slide.fatal .dq-palco.cena { margin-right: -96px; }
+  /* Fatal Black: a arte larga encosta na direita e passa por trás do texto */
+  .dq-slide.fatal .dq-palco.cena { position: static; margin: 0; }
+  .dq-slide.fatal .dq-palco.cena img { inset: 0 0 0 auto; width: auto; max-width: none; min-width: 72%; object-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 25%); mask-image: linear-gradient(90deg, transparent 0, #000 25%); }
   .dq-seta.ant { left: 24px; } .dq-seta.prox { right: 24px; }
   .dq-frase { font-size: 1.35rem; }
   .dq-preco { font-size: 1.6rem; }

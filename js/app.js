@@ -342,7 +342,7 @@
     ${fb.texto ? `<span class="dq-frase">${esc(fb.texto)}</span>` : ""}
     <span class="dq-cta">${esc(fb.botao || "Ver produtos")}</span>
   </span>
-  <span class="dq-palco cena"><img src="${esc(fb.imagem)}" alt="Perfume, body cream e body splash Fatal Black For Her, da Wepink, entre flores brancas" decoding="async"></span>
+  <picture class="dq-palco cena">${fb.imagemLarga ? `<source media="(min-width: 900px)" srcset="${esc(fb.imagemLarga)}">` : ""}<img src="${esc(fb.imagem)}" alt="Perfume, body cream e body splash Fatal Black For Her, da Wepink, entre jasmins, rosas e favas de baunilha" decoding="async"></picture>
 </a>`);
     }
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
