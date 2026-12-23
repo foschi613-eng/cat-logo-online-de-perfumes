@@ -61,6 +61,7 @@ const LOJA = {
    imagem      opcional — caminho da foto, ex.: "img/heaven-pink.webp"
    cor         cor do frasco ilustrado (usada quando não há foto)
    destaque    opcional — true mostra o selo "Destaque"
+   lancamento  opcional — true mostra o selo "Lançamento" (junto com os outros)
    emBreve     opcional — true mostra o selo "Em breve" (ainda não disponível)
    vendido     opcional — true mostra o selo "Vendido" (já foi vendido)
    disponivel  opcional — false mostra "Esgotado"
