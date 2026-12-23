@@ -189,6 +189,8 @@
       : p.destaque
       ? `<span class="selo">Destaque</span>`
       : "";
+  // "Lançamento" aparece junto com os outros selos (fica embaixo quando já há um)
+  const seloLanca = (p) => (p.lancamento ? `<span class="selo lancamento">Lançamento</span>` : "");
   const ordem = (p) => (p.emBreve ? 2 : p.vendido || p.disponivel === false ? 1 : 0);
   const classeArte = (p) => (p.imagem ? " foto" : "");
 
@@ -389,7 +391,7 @@
           : "<small>Consulte o valor</small>";
         return `
 <a class="cartao${fora ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
-  <div class="cartao-arte${classeArte(p)}">${selo(p)}${arte(p, i)}</div>
+  <div class="cartao-arte${classeArte(p)}">${selo(p)}${seloLanca(p)}${arte(p, i)}</div>
   <div class="cartao-info">
     <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
     <h2 class="cartao-nome">${esc(p.nome)}</h2>
@@ -405,7 +407,7 @@
       .map(
         ([p, i]) => `
 <a class="cartao compacto" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
-  <div class="cartao-arte${classeArte(p)}">${arte(p, i)}</div>
+  <div class="cartao-arte${classeArte(p)}">${seloLanca(p)}${arte(p, i)}</div>
   <div class="cartao-info">
     <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
     <h3 class="cartao-nome">${esc(p.nome)}</h3>
@@ -447,7 +449,7 @@
     const natal = !!camp.titulo && (!camp.fim || new Date().toISOString().slice(0, 10) <= camp.fim);
 
     $("#ficha-corpo").innerHTML = `
-<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${arte(p, i, "m")}</div>
+<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${seloLanca(p)}${arte(p, i, "m")}</div>
 <div class="ficha-texto">
   <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
   <h2 id="ficha-nome">${esc(p.nome)}</h2>

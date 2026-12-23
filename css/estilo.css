@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=13");
+@import url("tema.css?v=14");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -145,6 +145,8 @@ ul { list-style: none; }
 .selo.esgotado { color: var(--suave); background: rgba(255, 255, 255, 0.9); border: 1px solid var(--linha); }
 .selo.breve { color: #fff; background: var(--texto); }
 .selo.promo { color: #fff; background: var(--promo); }
+.selo + .selo.lancamento { top: 38px; }
+.compacto .selo { top: 7px; left: 7px; padding: 3px 7px; font-size: 0.54rem; letter-spacing: 0.06em; }
 .cartao-preco s, .ficha s { font-size: 0.8em; color: var(--suave); margin-right: 4px; }
 .indisponivel .cartao-arte svg, .indisponivel .cartao-arte img { opacity: 0.5; }
 .cartao-arte.foto, .ficha-arte.foto { background: #fff; }
