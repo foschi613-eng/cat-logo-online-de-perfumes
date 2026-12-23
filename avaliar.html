@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Avalie sua compra | Cantinho da Béca</title>
+<meta name="description" content="Conte o que achou do seu perfume e do Cantinho da Béca. Leva um minutinho.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cantinho da Béca">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="O que você achou do seu perfume?">
+<meta property="og:description" content="Escolha o produto, dê suas estrelas e conte sua opinião. Leva um minutinho 💕">
+<meta property="og:url" content="https://foschi613-eng.github.io/cat-logo-online-de-perfumes/avaliar.html">
+<meta property="og:image" content="https://foschi613-eng.github.io/cat-logo-online-de-perfumes/img/cartao-beca.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#faf7f2">
+<link rel="preload" as="image" href="beca/parada.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/tema.css?v=28">
+<link rel="stylesheet" href="css/deb.css?v=28">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/logo/icone-32.png">
+<link rel="apple-touch-icon" href="img/logo/icone-180.png">
+<style>
+  /* cores e fontes: css/tema.css */
+  * { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--creme); color: var(--tinta); font: 16px/1.45 var(--sans); }
+  h1, h2, p, fieldset { margin: 0; padding: 0; border: 0; }
+  button, input, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pg { max-width: 480px; margin: 0 auto; padding: 14px 18px 40px; }
+  .logo { display: block; width: 190px; height: auto; margin: 0 auto 4px; }
+
+  /* cena da Béca, igual à da página de boas-vindas */
+  .cena { position: relative; }
+  .retrato { position: relative; overflow: hidden; display: flex; justify-content: center; }
+  .retrato .deb, .retrato img.parada { position: relative; flex: none; }
+  .caixa { position: relative; z-index: 2; margin-top: -26px; padding: 22px 16px 14px; border-radius: var(--raio-caixa); background: var(--branco); border: 1px solid var(--borda); box-shadow: var(--sombra-caixa); }
+  .caixa::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--borda-int); border-radius: 14px; pointer-events: none; }
+  .nome-tag { position: absolute; top: -15px; left: 16px; padding: 5px 15px; border-radius: 99px; background: var(--ouro); color: #fff; font-weight: 600; font-size: 14px; }
+  .nome-tag small { font-weight: 400; margin-left: 5px; }
+  .caixa-txt { min-height: 2.9em; }
+  .caixa-txt b { color: var(--ouro); }
+
+  form { margin-top: 26px; }
+  h1, h2, legend { font-family: var(--serifa); font-weight: 600; line-height: 1.08; }
+  h1 { font-size: 34px; }
+  .bloco { margin-top: 30px; }
+  .bloco h2 { font-size: 27px; }
+  .rotulo { display: block; margin: 16px 0 6px; font-weight: 500; }
+  .rotulo small { font-size: 14px; font-weight: 400; color: var(--tinta-suave); }
+  input[type=text], input[type=search], textarea { display: block; width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid var(--borda); border-radius: 12px; background: var(--branco); }
+  textarea { min-height: 104px; resize: vertical; line-height: 1.45; }
+  ::placeholder { color: #82796c; opacity: 1; }
+
+  /* produto que comprou */
+  .prods { display: grid; gap: 6px; max-height: 326px; margin-top: 8px; padding: 6px; overflow-y: auto; border: 1px solid var(--borda); border-radius: 14px; background: var(--creme-2); }
+  .prod { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 5px 12px 5px 5px; border: 1px solid transparent; border-radius: 10px; background: var(--branco); text-align: left; cursor: pointer; }
+  .prod img { width: 54px; height: 54px; flex: none; object-fit: contain; }
+  .prod b { display: block; font-weight: 500; line-height: 1.2; }
+  .prod small { font-size: 14px; color: var(--tinta-suave); }
+  .prod span { flex: 1; }
+  .prod em { font-style: normal; color: var(--ouro-escuro); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+  #escolhido { margin-top: 12px; border-color: var(--ouro); }
+  @media (hover: hover) { .prods .prod:hover { border-color: var(--ouro-claro); } }
+  .nada { padding: 16px 10px; color: var(--tinta-suave); }
+
+  /* estrelas */
+  .estrelas { display: flex; align-items: center; margin: 4px 0 0 -6px; }
+  .estrelas label { position: relative; display: block; width: 52px; height: 52px; padding: 5px; cursor: pointer; }
+  .estrelas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .estrelas svg { display: block; width: 100%; height: 100%; fill: var(--creme-3); stroke: var(--ouro-claro); stroke-width: 1; stroke-linejoin: round; transition: transform .15s; }
+  .estrelas .on svg { fill: var(--ouro-brilho); stroke: var(--ouro); }
+  .estrelas input:checked + svg { transform: scale(1.12); }
+  .estrelas input:focus-visible + svg { outline: 2px solid var(--ouro); border-radius: 8px; }
+  .diz { min-height: 1.45em; color: var(--ouro-escuro); font-weight: 500; }
+
+  .aceite { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; cursor: pointer; }
+  .aceite input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--ouro); }
+  .erro { margin-top: 6px; color: var(--promo); font-weight: 500; }
+  .botao { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 22px; padding: 10px 20px; border: 0; border-radius: 18px; background: var(--ouro); color: #fff; font-size: 19px; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; }
+  .botao:disabled { opacity: .65; cursor: default; }
+  .botao.vazado { margin-top: 10px; min-height: 50px; background: none; border: 1px solid var(--ouro); color: var(--ouro-escuro); font-size: 17px; font-weight: 500; }
+  .fim { margin-top: 26px; }
+  .fim p { margin-top: 10px; }
+  .rodape { margin-top: 34px; font-size: 14px; color: var(--tinta-suave); text-align: center; }
+  .rodape a { color: var(--ouro-escuro); }
+
+  @media (min-width: 900px) {
+    .pg { display: grid; grid-template-columns: 400px minmax(0, 520px); column-gap: 72px; justify-content: center; align-items: start; max-width: none; padding: 34px 32px 60px; }
+    .lado { position: sticky; top: 34px; }
+    .logo { width: 260px; margin-bottom: 14px; }
+    form, .fim { margin-top: 8px; }
+    h1 { font-size: 44px; }
+    .rodape { grid-column: 2; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { .estrelas svg { transition: none; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="lado">
+    <a href="./"><img class="logo" src="img/logo/logo-horizontal@2x.webp" width="943" height="192" alt="Cantinho da Béca — Perfumaria"></a>
+    <section class="cena" aria-label="Béca">
+      <div class="retrato" id="retrato" data-max="400"></div>
+      <div class="caixa">
+        <span class="nome-tag">Béca <small>perfumista</small></span>
+        <p class="caixa-txt" id="fala" aria-hidden="true"></p>
+        <p class="leitor oculto" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <form id="form" novalidate>
+    <h1>O que você achou da sua compra?</h1>
+
+    <section class="bloco" id="b-produto">
+      <h2 id="t-produto">Produto que você comprou</h2>
+      <div id="escolher">
+        <label class="oculto" for="busca">Buscar produto</label>
+        <input type="search" id="busca" placeholder="Buscar pelo nome ou pela marca" autocomplete="off" style="margin-top:12px">
+        <div class="prods" id="prods" role="group" aria-labelledby="t-produto"></div>
+      </div>
+      <button type="button" class="prod" id="escolhido" hidden></button>
+      <p class="erro" id="e-produto" role="alert" hidden>Escolha o produto que você comprou.</p>
+
+      <fieldset>
+        <legend class="oculto">Estrelas para o produto</legend>
+        <span class="rotulo" aria-hidden="true">Quantas estrelas ele merece?</span>
+        <div class="estrelas" data-nome="nota"></div>
+        <p class="diz" id="d-nota"></p>
+      </fieldset>
+      <p class="erro" id="e-nota" role="alert" hidden>Toque nas estrelas para dar sua nota.</p>
+
+      <label class="rotulo" for="opiniao">Sua opinião sobre o produto <small>(se quiser)</small></label>
+      <textarea id="opiniao" maxlength="600" placeholder="O cheiro, quanto dura na pele, os elogios que recebeu…"></textarea>
+    </section>
+
+    <section class="bloco">
+      <h2>E a loja?</h2>
+      <fieldset>
+        <legend class="oculto">Estrelas para a loja</legend>
+        <span class="rotulo" aria-hidden="true">Quantas estrelas para o Cantinho da Béca? <small>(se quiser)</small></span>
+        <div class="estrelas" data-nome="notaLoja"></div>
+        <p class="diz" id="d-notaLoja"></p>
+      </fieldset>
+      <label class="rotulo" for="opiniaoLoja">Sua opinião sobre a loja <small>(se quiser)</small></label>
+      <textarea id="opiniaoLoja" maxlength="600" placeholder="O atendimento, a entrega, a embalagem…"></textarea>
+    </section>
+
+    <section class="bloco">
+      <label class="rotulo" for="nome" style="margin-top:0">Seu primeiro nome</label>
+      <input type="text" id="nome" maxlength="40" autocomplete="given-name">
+      <p class="erro" id="e-nome" role="alert" hidden>Escreva seu primeiro nome.</p>
+      <div class="oculto" aria-hidden="true"><input type="text" id="site" tabindex="-1" autocomplete="off"></div>
+      <label class="aceite"><input type="checkbox" id="autoriza"><span>Autorizo a divulgação da minha avaliação e do meu primeiro nome no site do Cantinho da Béca.</span></label>
+      <p class="erro" id="e-envio" role="alert" hidden></p>
+      <button class="botao" id="enviar">Enviar avaliação</button>
+      <a class="botao vazado" id="plano-b" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
+    </section>
+  </form>
+
+  <section class="fim" id="fim" tabindex="-1" hidden>
+    <h1 id="fim-titulo"></h1>
+    <p id="fim-texto"></p>
+    <button type="button" class="botao" id="outra">Avaliar outro produto</button>
+    <a class="botao vazado" href="./">Ver o catálogo</a>
+  </section>
+
+  <p class="rodape">Seu nome e sua opinião são usados só para esta avaliação. Para apagar, <a id="apagar" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p>
+</main>
+
+<script src="js/produtos.js?v=28"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var limpo = function (s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  var zap = function (t) { return "https://wa.me/" + LOJA.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(t); };
+  var URL_ENVIO = /^https:\/\//.test(LOJA.avaliacoes || "") ? LOJA.avaliacoes : "";   // vazio = envia pelo WhatsApp
+  var pedido = new URLSearchParams(location.search);   // avaliar.html?p=codigo-do-produto&n=Ana
+  var escolha = null, protocolo = novoProtocolo();
+  function novoProtocolo() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+
+  $("apagar").href = zap("Olá! Quero apagar a avaliação que enviei.");
+  $("nome").value = (pedido.get("n") || "").slice(0, 40);
+  if (!URL_ENVIO) $("enviar").textContent = "Enviar pelo WhatsApp";
+
+  /* ---------- Béca ---------- */
+  function fala(html, estado) {
+    if (!window.Cena) { $("fala").innerHTML = html; return; }
+    if (estado) Cena.estado(estado);
+    Cena.escreve($("fala"), html, null, { ms: 14, letras: 2, falar: !estado });
+  }
+
+  /* ---------- Produto ---------- */
+  function linha(p) {
+    return '<img src="' + esc(p.imagem || "img/logo/icone-64.png") + '" alt="" loading="lazy" width="54" height="54"><span><b>' + esc(p.nome) + "</b><small>" +
+      esc([p.marca, p.tipo].filter(Boolean).join(" · ")) + "</small></span>";
+  }
+  function lista() {
+    var b = limpo($("busca").value.trim());
+    var itens = PRODUTOS.filter(function (p) { return !p.emBreve && limpo([p.nome, p.marca, p.tipo].join(" ")).indexOf(b) >= 0; })
+      .sort(function (x, y) { return x.nome.localeCompare(y.nome, "pt-BR"); });
+    $("prods").innerHTML = itens.map(function (p) { return '<button type="button" class="prod" data-id="' + esc(p.id) + '">' + linha(p) + "</button>"; }).join("") ||
+      '<p class="nada">Não achei esse nome. Tente só uma parte dele, como "golden".</p>';
+  }
+  function escolhe(p, foco) {
+    escolha = p ? { id: p.id, nome: p.nome, tipo: p.tipo || "" } : null;
+    $("escolher").hidden = !!p; $("escolhido").hidden = !p;
+    if (p) {
+      $("escolhido").innerHTML = linha(p) + "<em>Trocar</em>";
+      $("e-produto").hidden = true;
+      if (foco) $("escolhido").focus({ preventScroll: true });
+    } else { $("busca").value = ""; lista(); if (foco) $("busca").focus(); }
+  }
+  $("busca").addEventListener("input", lista);
+  $("busca").addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
+  $("prods").addEventListener("click", function (e) {
+    var b = e.target.closest(".prod"); if (!b) return;
+    escolhe(PRODUTOS.find(function (p) { return p.id === b.dataset.id; }), true);
+    fala("<b>" + esc(escolha.nome) + "</b>! E aí, quantas estrelas?");
+  });
+  $("escolhido").addEventListener("click", function () { escolhe(null, true); });
+  function doLink() {
+    var p = !escolha && pedido.get("p") && PRODUTOS.find(function (x) { return x.id === pedido.get("p"); });
+    if (p) escolhe(p);
+  }
+  /* a planilha chegou (js/planilha.js): refaz a lista sem mexer no que já foi escolhido */
+  window.Catalogo = { atualizar: function () { doLink(); lista(); } };
+  doLink(); lista();
+
+  /* ---------- Estrelas ---------- */
+  var DIZ = ["", "Não gostei", "Podia ser melhor", "É bom", "Gostei muito", "Amei!"];
+  var REAGE = {
+    nota: ["", "Poxa, sinto muito. Me conta o que aconteceu?", "Hum, me conta o que faltou?", "Que bom! O que faria ele ganhar mais estrelas?", "Que delícia de nota! Me conta o que você mais gostou?", "Cinco estrelas! Me conta tudo sobre ele ✨"],
+    notaLoja: ["", "Sinto muito. Conta pra gente o que houve?", "Obrigada por dizer. O que podemos melhorar?", "Obrigada! O que podemos melhorar?", "Obrigada pelo carinho!", "A Débora vai amar saber disso 💕"]
+  };
+  document.querySelectorAll(".estrelas").forEach(function (el) {
+    var nome = el.dataset.nome;
+    el.innerHTML = [1, 2, 3, 4, 5].map(function (n) {
+      return '<label><span class="oculto">' + n + (n > 1 ? " estrelas" : " estrela") + '</span><input type="radio" name="' + nome + '" value="' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg></label>';
+    }).join("");
+    el.addEventListener("change", function () {
+      pinta(nome);
+      var n = nota(nome);
+      fala(REAGE[nome][n], n >= 4 ? "animada" : n === 3 ? "" : "pensando");
+      if (nome === "nota") $("e-nota").hidden = true;
+    });
+  });
+  function nota(nome) { var m = document.querySelector('input[name="' + nome + '"]:checked'); return m ? +m.value : 0; }
+  function pinta(nome) {
+    var n = nota(nome);
+    document.querySelectorAll('input[name="' + nome + '"]').forEach(function (i) { i.parentNode.classList.toggle("on", +i.value <= n); });
+    $("d-" + nome).textContent = DIZ[n];
+  }
+  $("nome").addEventListener("input", function () { if (this.value.trim()) $("e-nome").hidden = true; });
+
+  /* ---------- Envio ---------- */
+  function dados() {
+    return { protocolo: protocolo, produtoId: escolha.id, produto: escolha.nome + (escolha.tipo ? " (" + escolha.tipo + ")" : ""), nota: nota("nota"),
+      opiniao: $("opiniao").value.trim(), notaLoja: nota("notaLoja") || "", opiniaoLoja: $("opiniaoLoja").value.trim(),
+      nome: $("nome").value.trim(), autoriza: $("autoriza").checked, site: $("site").value };
+  }
+  function mensagem(d) {
+    return ["*Minha avaliação* 💕", "", "*Produto:* " + d.produto, "*Estrelas:* " + "⭐".repeat(d.nota) + " (" + d.nota + " de 5)", d.opiniao && "*Opinião:* " + d.opiniao,
+      d.notaLoja && "\n*Loja:* " + "⭐".repeat(d.notaLoja) + " (" + d.notaLoja + " de 5)", d.opiniaoLoja && "*Opinião sobre a loja:* " + d.opiniaoLoja,
+      "\n*Nome:* " + d.nome, "*Pode publicar no site:* " + (d.autoriza ? "sim" : "não")].filter(function (x, i) { return x || i === 1; }).join("\n");
+  }
+  function fim(d, peloZap) {
+    $("form").hidden = true; $("fim").hidden = false;
+    $("fim-titulo").textContent = peloZap ? "Falta só tocar em enviar" : "Obrigada, " + d.nome + "!";
+    $("fim-texto").textContent = peloZap
+      ? "Sua avaliação está escrita na conversa do WhatsApp. Envie a mensagem para ela chegar até a gente."
+      : d.autoriza ? "Recebemos sua avaliação. Depois de uma conferida rápida, ela aparece no site." : "Recebemos sua avaliação. Ela fica só entre nós e não vai para o site.";
+    fala(peloZap ? "Já deixei tudo escrito. É só enviar!" : "Obrigada de coração, <b>" + esc(d.nome) + "</b>! 💕", "obrigada");
+    scrollTo({ top: 0, behavior: "auto" });
+    $("fim").focus({ preventScroll: true });
+  }
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var falta = [];
+    [["produto", !escolha, function () { return $("busca"); }], ["nota", !nota("nota"), function () { return document.querySelector('input[name="nota"]'); }], ["nome", !$("nome").value.trim(), function () { return $("nome"); }]].forEach(function (c) {
+      $("e-" + c[0]).hidden = !c[1]; if (c[1]) falta.push(c[2]());
+    });
+    if (falta.length) { falta[0].focus({ preventScroll: true }); falta[0].scrollIntoView({ block: "center" }); return; }
+    var d = dados();
+    if (!URL_ENVIO) { window.open(zap(mensagem(d)), "_blank", "noopener"); fim(d, true); return; }
+    var b = $("enviar"); b.disabled = true; b.textContent = "Enviando…"; $("e-envio").hidden = true;
+    var corta = new AbortController(), relogio = setTimeout(function () { corta.abort(); }, 20000);
+    // texto simples: o Apps Script não aceita a consulta prévia que o navegador faz para JSON
+    fetch(URL_ENVIO, { method: "POST", body: JSON.stringify(d), signal: corta.signal }).then(function (r) { return r.json(); }).then(function (r) {
+      if (!r || !r.ok) throw 0;
+      fim(d);
+    }).catch(function () {
+      $("e-envio").textContent = "Não consegui enviar agora. Tente de novo ou mande pelo WhatsApp: já deixei tudo escrito.";
+      $("e-envio").hidden = false; $("plano-b").href = zap(mensagem(d)); $("plano-b").hidden = false;
+    }).then(function () { clearTimeout(relogio); b.disabled = false; b.textContent = "Enviar avaliação"; });
+  });
+  /* outro produto: mantém o nome, a autorização e não pede a nota da loja de novo */
+  $("outra").addEventListener("click", function () {
+    protocolo = novoProtocolo(); pedido.delete("p");
+    document.querySelectorAll(".estrelas input").forEach(function (i) { i.checked = false; });
+    pinta("nota"); pinta("notaLoja"); $("opiniao").value = $("opiniaoLoja").value = "";
+    $("plano-b").hidden = true; $("e-envio").hidden = true;
+    $("fim").hidden = true; $("form").hidden = false; escolhe(null);
+    $("b-produto").scrollIntoView(); fala("Oba, mais um! Qual foi o outro?");
+  });
+
+  window.addEventListener("load", function () {
+    if (window.Cena) Cena.beca($("retrato"));
+    var n = $("nome").value.trim();
+    fala("Oi" + (n ? ", <b>" + esc(n) + "</b>" : "") + "! Quero saber tudo: " + (escolha ? "gostou do <b>" + esc(escolha.nome) + "</b>?" : "o que você achou do seu perfume?"), "ola");
+  });
+})();
+</script>
+<script src="js/planilha.js?v=28"></script>
+<script src="js/beca-rig.js?v=28"></script>
+<script src="js/cena.js?v=28"></script>
+</body>
+</html>

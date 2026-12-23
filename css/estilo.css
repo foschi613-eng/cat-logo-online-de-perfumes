@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=27");
+@import url("tema.css?v=28");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -461,3 +461,23 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .limpar-filtros { justify-self: start; padding: 6px 2px; border: 0; background: none; cursor: pointer; font: 500 .86rem var(--sans); color: var(--ouro-escuro); text-decoration: underline; text-underline-offset: 3px; }
 .limpar-filtros[hidden] { display: none; }
 .desconto { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #b8323f; color: #fff; font-size: 0.72em; font-weight: 600; vertical-align: middle; }
+
+/* ---------- Avaliações das clientes (js/avaliacoes.js) ---------- */
+.avaliacoes { max-width: 1240px; margin: 0 auto; padding: 44px clamp(16px, 4vw, 40px) 56px; }
+.avaliacoes[hidden] { display: none; }
+.avaliacoes h2 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.05; }
+.av-resumo, .av-media { margin-top: 6px; color: var(--tinta-suave); }
+.av-resumo b, .av-media b { color: var(--ouro-escuro); font-weight: 600; font-size: 1.25em; }
+.av-lista { display: flex; gap: 14px; margin-top: 18px; padding: 2px 2px 14px; overflow-x: auto; scroll-snap-type: x proximity; }
+.av-lista .av-cartao { flex: 0 0 min(320px, 84%); scroll-snap-align: start; }
+.av-cartao { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--borda-opcao); border-radius: var(--raio-cartao); background: var(--branco); overflow-wrap: anywhere; }
+.av-cartao p { font-size: 1rem; line-height: 1.45; }
+.av-cartao .av-loja { font-size: .92rem; color: var(--tinta-suave); }
+.av-cartao footer { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: auto; padding-top: 6px; font-size: .88rem; }
+.av-cartao footer b { font-weight: 600; }
+.av-cartao footer a { color: var(--ouro-escuro); text-decoration: underline; text-underline-offset: 3px; }
+.av-cartao footer small { color: var(--tinta-suave); font-size: 1em; }
+.av-estrelas { color: var(--ouro-claro); font-size: 1.2rem; letter-spacing: .08em; line-height: 1; }
+.av-estrelas i { color: var(--creme-3); font-style: normal; }
+.av-ficha { display: grid; gap: 10px; margin-top: 12px; }
+.av-botao { display: inline-flex; align-items: center; min-height: 46px; margin-top: 12px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--ouro); color: var(--ouro-escuro); font-weight: 500; }
