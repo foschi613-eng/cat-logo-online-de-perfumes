@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=13");
+@import url("tema.css?v=15");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -200,6 +200,17 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .ativos span { padding: 5px 12px; font-size: 0.82rem; border: 1px solid var(--linha); border-radius: 999px; background: var(--superficie-2); }
 .ficha-arte.foto { padding: 0; }
 .ficha-arte.foto img { max-height: 46dvh; }
+.galeria { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.galeria::-webkit-scrollbar { display: none; }
+.galeria-foto { flex: 0 0 100%; min-width: 0; display: grid; place-items: center; scroll-snap-align: start; scroll-snap-stop: always; }
+.galeria-seta {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 42px; height: 42px; padding: 0 0 4px;
+  font-family: var(--sans); font-size: 1.6rem; line-height: 1; color: var(--texto);
+  background: rgba(255, 255, 255, 0.88); border: 1px solid var(--linha); border-radius: 50%; cursor: pointer;
+}
+.galeria-seta[hidden] { display: none; }
+.galeria-seta.ant { left: 10px; }
+.galeria-seta.prox { right: 10px; }
 .ficha-descricao { margin-top: 16px; color: #4a433b; font-size: 1.02rem; }
 .ficha-texto h3 {
   margin: 30px 0 12px; padding-top: 22px; border-top: 1px solid var(--linha);
