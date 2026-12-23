@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc  O script só enxerga esta planilha, nenhuma outra do Drive */
 /* =====================================================================
    AVALIAÇÕES DAS CLIENTES — Cantinho da Béca
    Roda dentro de uma planilha Google PRIVADA (Extensões > Apps Script).
