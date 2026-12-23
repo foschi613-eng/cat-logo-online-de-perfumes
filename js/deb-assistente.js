@@ -153,23 +153,11 @@
     /* ---------- conversa ---------- */
     var INICIO = [
       ["🔮 Descobrir meu perfume ideal", "quiz"],      // em destaque: abre o quiz em popup (js/quiz.js)
-      ["Me ajude a escolher", "escolher"],
-      ["Ver disponíveis", "disponiveis"],
-      ["Preços", "precos"],
-      ["Novidades a caminho", "novidades"],
-      ["Mais dúvidas", "duvidas"],
+      ["Sobre a Lab 8", "lab8"],
+      ["Sobre a Wepink", "wepink"],
+      ["Novidades", "novidades"],
       ["Curiosidades", "curiosidade"],
       ["Falar com a vendedora", "vendedora"]
-    ];
-    var DUVIDAS = [
-      ["O que é body splash?", "bodysplash"],
-      ["Perfume, colônia ou splash?", "concentracao"],
-      ["Topo, coração e fundo?", "piramide"],
-      ["Famílias olfativas", "familias"],
-      ["Nossas marcas", "marcas"],
-      ["Como fazer durar mais?", "dicas"],
-      ["Pagamento e entrega", "pagamento"],
-      ["Voltar ao início", "inicio"]
     ];
     var comNota = function (re) {
       return ordenar(PRODUTOS.filter(function (p) { return re.test(textoDe(p)); })).slice(0, 4);
@@ -192,7 +180,7 @@
       ["As notas gourmand lembram comida: caramelo, pralinê, açúcar, cacau. São as queridinhas de quem ama um cheiro doce.", /praline|caramelo|acucar|cacau/]
     ];
     var curIdx = Math.floor(Math.random() * CURIOSIDADES.length);
-    var VOLTAR = [["Me ajude a escolher", "escolher"], ["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]];
+    var VOLTAR = [["Falar com a vendedora", "vendedora"], ["Voltar ao início", "inicio"]];
     var fam = function (p) { return limpo(p.familia); };
     var fundo = function (p) { return limpo(((p.notas || {}).fundo || []).join(" ")); };
     var GOSTOS = {
@@ -356,6 +344,20 @@
       if (p.fixacao) linhas.push("Fixação " + minus(p.fixacao) + (p.projecao ? " e projeção " + minus(p.projecao) : "") + ".");
       return linhas.filter(Boolean).join(" ");
     }
+    /* perfume que serve de referência olfativa para cada Lab 8 do catálogo (tabela da própria marca) */
+    var REFERENCIAS = {
+      "lab8-effervescent-summer": "God of Fire",
+      "lab8-windstorm": "Absolu Aventus (Creed)",
+      "lab8-al-zahabi": "Jubilation 40 (Amouage)",
+      "lab8-vanilla": "Vanilla 28 (Kayali)",
+      "lab8-blue-savana": "Bleu + Sauvage",
+      "lab8-diamant": "Chloé",
+      "lab8-dolce-blue": "Light Blue",
+      "lab8-enigma-perfeito": "Prada Paradoxe",
+      "lab8-la-vita": "La Vie Est Belle",
+      "lab8-solene": "Libre Intense"
+    };
+    var daMarca = function (re) { return ordenar(PRODUTOS.filter(function (p) { return re.test(limpo(p.marca)) && !p.vendido && p.disponivel !== false; })); };
     var consulta = {};
     var ACOES = {
       inicio: function (m) {
@@ -419,7 +421,7 @@
           tipo: "dica",
           texto: "Três cuidados para a fragrância durar mais:",
           extra: '<ul class="deba-dicas"><li>Aplique logo após o banho, com a pele hidratada.</li><li>Borrife no pescoço, nos pulsos e atrás dos joelhos.</li><li>Use o hidratante da mesma linha antes do body splash.</li><li>Borrife também nas roupas e no cabelo: o tecido segura o cheiro por mais tempo.</li><li>Não esfregue os pulsos depois de borrifar.</li></ul>',
-          opcoes: [["Ver hidratante", "gosto:hidratante"], ["Ver disponíveis", "disponiveis"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Ver hidratante", "gosto:hidratante"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       pagamento: function (m) {
@@ -438,7 +440,7 @@
           anim: "animada",
           texto: "Tem muita coisa chegando! São " + n.length + " novidades" + (marcas.length ? " de " + marcas.join(", ").replace(/, ([^,]*)$/, " e $1") : "") + ". Quer garantir a sua? Peça para a vendedora reservar.",
           extra: cartoes(n.slice(0, 6)) + botaoWhats("Quero reservar", "Olá! Vi as novidades do catálogo e quero reservar um produto."),
-          opcoes: [["Ver disponíveis", "disponiveis"], ["Curiosidades", "curiosidade"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Sobre a Lab 8", "lab8"], ["Curiosidades", "curiosidade"], ["Voltar ao início", "inicio"]]
         } : {
           texto: "Por enquanto não tem novidade anunciada, mas sempre chega coisa nova. Fale com a vendedora!",
           extra: botaoWhats("Chamar no WhatsApp", "Olá! Quando chegam novidades?"), opcoes: VOLTAR
@@ -451,16 +453,13 @@
           tipo: "dica", anim: "borrifar", pensar: false,
           texto: c[0],
           extra: prods.length ? '<p>No catálogo tem:</p>' + cartoes(prods) : "",
-          opcoes: [["Outra curiosidade", "curiosidade"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Outra curiosidade", "curiosidade"], ["Voltar ao início", "inicio"]]
         }, m));
-      },
-      duvidas: function (m) {
-        dizer(Object.assign({ pensar: false, texto: "Pode perguntar! Escolha um assunto ou me conte o que procura, do seu jeito. Exemplo: \u201cum perfume fresco para o trabalho\u201d.", opcoes: DUVIDAS }, m));
       },
       concentracao: function (m) {
         dizer(Object.assign({
           texto: "A diferença está na quantidade de essência. Body splash é o mais leve, para borrifar no corpo todo e reaplicar. Desodorante colônia é mais concentrado e dura mais. Deo parfum, como os da Lab 8, tem ainda mais essência e alta fixação: poucas borrifadas bastam.",
-          opcoes: [["Ver perfumes", "gosto:perfume"], ["O que é body splash?", "bodysplash"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Ver perfumes", "gosto:perfume"], ["O que é body splash?", "bodysplash"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       piramide: function (m) {
@@ -468,21 +467,42 @@
           tipo: "dica",
           texto: "Toda fragrância evolui na pele em três etapas:",
           extra: '<ul class="deba-dicas"><li><b>Topo:</b> a primeira impressão, geralmente cítrica ou frutada. Dura poucos minutos.</li><li><b>Coração:</b> aparece depois e é a personalidade do perfume, muitas vezes floral.</li><li><b>Fundo:</b> madeiras, baunilha, âmbar e musk. É o que fica na pele por horas.</li></ul><p>Em cada produto do catálogo você vê as três!</p>',
-          opcoes: [["Famílias olfativas", "familias"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Famílias olfativas", "familias"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       familias: function (m) {
         dizer(Object.assign({
           texto: "As famílias olfativas agrupam perfumes parecidos:",
           extra: '<ul class="deba-dicas"><li><b>Floral:</b> rosa, jasmim, flor de laranjeira. Romântico.</li><li><b>Frutado:</b> pera, frutas vermelhas, maçã. Alegre.</li><li><b>Oriental ou âmbar:</b> baunilha, âmbar, especiarias. Quente e envolvente.</li><li><b>Amadeirado:</b> cedro, sândalo, vetiver. Elegante.</li><li><b>Cítrico e aromático:</b> bergamota, limão, lavanda. Fresco.</li><li><b>Fougère e chipre:</b> clássicos, com lavanda, musgo e patchouli.</li></ul>',
-          opcoes: [["Me ajude a escolher", "escolher"], ["Mais dúvidas", "duvidas"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Voltar ao início", "inicio"]]
         }, m));
       },
       marcas: function (m) {
         dizer(Object.assign({
           texto: "Aqui no " + LOJA.nome + " você encontra:",
           extra: '<ul class="deba-dicas"><li><b>Wepink:</b> marca brasileira de body splashes, colônias e cremes perfumados, famosa pelos frascos rosa.</li><li><b>Lab 8:</b> perfumaria brasileira com deo parfums de alta fixação, nas linhas Essencial, Niche e Árabe.</li><li><b>Aura Beauty:</b> a marca de beleza da Jade Picon, com body splashes, lotions e perfumes inspirados em deusas.</li></ul><p>Somos revenda independente: os produtos são originais, das próprias marcas.</p>',
-          opcoes: [["Ver disponíveis", "disponiveis"], ["Novidades a caminho", "novidades"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Sobre a Lab 8", "lab8"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      lab8: function (m) {
+        var l = daMarca(/^lab ?8/);
+        dizer(Object.assign({
+          anim: "borrifar",
+          texto: "A Lab 8 é uma perfumaria brasileira de deo parfums de 100 ml, com alta concentração de essência. Cada criação é original e parte de uma referência olfativa: um perfume famoso que serve de inspiração para o cheiro.",
+          extra: '<ul class="deba-dicas"><li><b>Essencial:</b> a linha clássica, para todo dia e toda ocasião.</li><li><b>Niche:</b> perfumaria de nicho, mais marcante e diferente.</li><li><b>Árabe:</b> densos e quentes, com oud, baunilha e especiarias.</li></ul>' +
+            (l.length ? "<p>No catálogo, com a referência olfativa de cada um:</p>" + cartoes(l, l.map(function (p) { return REFERENCIAS[p.id] ? "Referência olfativa: " + REFERENCIAS[p.id] : p.familia; })) +
+              '<p class="deba-aviso">As outras marcas são citadas só como referência olfativa. Não há vínculo, equivalência ou associação com elas.</p>' : ""),
+          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      wepink: function (m) {
+        var l = daMarca(/^wepink/).slice(0, 6);
+        dizer(Object.assign({
+          anim: "borrifar",
+          texto: "A Wepink é a marca brasileira da Virginia Fonseca, famosa pelos body splashes e pelas linhas que combinam entre si.",
+          extra: '<ul class="deba-dicas"><li><b>Body splash:</b> leve, para o corpo todo e para reaplicar durante o dia.</li><li><b>Perfume (colônia):</b> a mesma fragrância, mais concentrada.</li><li><b>Body cream:</b> hidrata e ajuda o perfume a durar mais.</li></ul>' +
+            (l.length ? "<p>Alguns do catálogo:</p>" + cartoes(l) : "") + '<p class="deba-aviso">Somos revenda independente: os produtos são originais, da própria marca.</p>',
+          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Lab 8", "lab8"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       vendedora: function (m) {
@@ -490,7 +510,7 @@
           pensar: false,
           texto: "É só tocar no botão abaixo para conversar e negociar direto com a vendedora pelo WhatsApp.",
           extra: botaoWhats("Abrir WhatsApp da vendedora", "Olá! Vi o catálogo e quero falar sobre os produtos."),
-          opcoes: [["Ver disponíveis", "disponiveis"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Voltar ao início", "inicio"]]
         }, m));
       }
     };
@@ -529,6 +549,8 @@
     var PALAVRAS = [
       [/\b(oi|ola|bom dia|boa tarde|boa noite)\b/, "inicio"],
       [/preco|valor|quanto|custa/, "precos"],
+      [/lab ?8/, "lab8"],
+      [/wepink|we pink|virginia/, "wepink"],
       [/dispon|estoque|tem o que|quais/, "disponiveis"],
       [/entrega|frete|pagamento|pagar|pix|cartao|parcel/, "pagamento"],
       [/durar|fixa|duracao/, "dicas"],
@@ -542,7 +564,7 @@
       [/escolh|indica|sugest|presente/, "escolher"],
       [/novidad|chegando|em breve|lancament|reserv/, "novidades"],
       [/curios|sabia/, "curiosidade"],
-      [/marca|wepink|lab ?8|aura|original/, "marcas"],
+      [/marca|aura|original/, "marcas"],
       [/coloni|parfum|concentra|diferenca/, "concentracao"],
       [/piramide|notas de topo|topo e coracao/, "piramide"],
       [/familia/, "familias"],
@@ -562,7 +584,7 @@
           opcoes: VOLTAR
         });
       }
-      var FAQ = /preco|valor|quanto|custa|entrega|frete|pagamento|pagar|pix|cartao|parcel|o que e|diferenca|piramide|familia|curios|novidad|chegando|em breve|marca|original|vendedor|whats/;
+      var FAQ = /preco|valor|quanto|custa|entrega|frete|pagamento|pagar|pix|cartao|parcel|o que e|diferenca|piramide|familia|curios|novidad|chegando|em breve|marca|lab ?8|wepink|we pink|virginia|original|vendedor|whats/;
       var pedido = entender(t);
       if (!FAQ.test(t) && !/como (fazer|usar|aplicar|fixar)/.test(t) && pedido.sinais >= 1) {
         pedido.voce = pergunta;
@@ -599,18 +621,14 @@
     }
     function convidar() {
       if (estado !== "fechada") return;
+      visto();
       var id = ++vez;
       estado = "convite";
       balao.hidden = false; tipoBalao("convite"); raiz.classList.add("ativa");
       elVoce.hidden = true; elDica.hidden = true; elPontos.hidden = true; form.hidden = true;
       elExtra.innerHTML = ""; elOpcoes.innerHTML = "";
       deb.estado("obrigada");   // cumprimento: a reverência
-      var CONVITES = [
-        "Oi! Sou a " + NOME + " 💕 Posso ajudar você a escolher?",
-        "Oi! Sou a " + NOME + " 💕 Quer saber uma curiosidade sobre perfumes?",
-        "Oi! Sou a " + NOME + " 💕 Tem novidade chegando, quer ver?"
-      ];
-      escreve(CONVITES[Math.floor(Math.random() * CONVITES.length)], id);
+      escreve("Oi! Eu sou a " + NOME + " 💕 Seja bem-vinda(o) ao Cantinho da " + NOME + "! Posso ajudar?", id);
     }
 
     elDeb.addEventListener("click", function () { estado === "aberta" ? fechar() : abrir(); });
@@ -643,8 +661,8 @@
     try { jaViu = sessionStorage.getItem("deb-visto") === "1"; } catch (e) {}
     // quem chega pelo cartão de visita (ou pelo quiz) já foi recebido pela Béca lá: aqui ela só cumprimenta, sem abrir o balão
     if (/\/cartao\.html/.test(document.referrer || "")) { jaViu = true; visto(); }
-    // ao entrar no site, a Béca já se apresenta sozinha (uma vez por visita); depois a pessoa fecha se quiser
-    if (!jaViu && opc.convite !== false) setTimeout(function () { if (estado === "fechada") abrir(); }, opc.esperaConvite || 1500);
+    // ao entrar no site, só um balãozinho de boas-vindas (uma vez por visita); a janela completa abre quando a pessoa toca na Béca ou no balãozinho
+    if (!jaViu && opc.convite !== false) setTimeout(convidar, opc.esperaConvite || 1500);
     else setTimeout(function () { if (estado === "fechada") deb.estado("obrigada"); }, 1500);   // ao abrir o site, cumprimenta com a reverência
 
     return { deb: deb, abrir: abrir, fechar: fechar, convidar: convidar, dizer: dizer, reagir: reagir, executar: executar, responder: responder, cartoes: cartoes, botaoWhats: botaoWhats };
