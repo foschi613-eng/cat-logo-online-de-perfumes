@@ -267,8 +267,9 @@
 .deba-balao.dica .deba-rabo { background: #fffdf8; }
 
 /* convite (balão pequeno, com a assistente fechada) */
-.deba-balao.convite { width: auto; max-width: min(255px, calc(100vw - 16px)); padding: 18px 16px 12px; cursor: pointer; }
-.deba-balao.convite .deba-texto { padding-right: 20px; }
+.deba-balao.convite { width: auto; max-width: min(255px, calc(100vw - 16px)); padding: 14px 16px 12px; cursor: pointer; }
+.deba-balao.convite .deba-texto { padding-right: 24px; font-size: .95rem; line-height: 1.4; }
+.deba-balao.convite .deba-nome { display: none; }      /* o texto já diz quem ela é */
 
 /* opções, produtos, listas, WhatsApp e campo de pergunta */
 .deba-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
@@ -410,3 +411,6 @@
 .deba-opcoes button.destaque ~ button:last-child:nth-child(even) { grid-column: 1 / -1; }
 @media (hover: hover) { .deba-opcoes button.destaque:hover { background: linear-gradient(135deg, #a3824a 0%, #7d6030 55%, #5f4820 100%); border-color: #6e5426; } }
 .deba-opcoes button.destaque:focus-visible { outline: 2px solid #1f1b17; outline-offset: 2px; }
+
+/* aviso em letra miúda (referência olfativa, revenda) */
+.deba-extra p.deba-aviso { font-size: .78rem; line-height: 1.35; color: #7a6f64; }

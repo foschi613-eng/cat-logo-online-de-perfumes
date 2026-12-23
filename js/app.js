@@ -282,7 +282,14 @@
     const disp = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false);
     const promo = disp.filter(([p]) => p.promo && p.precoDe);
     const resto = disp.filter(([p]) => !(p.promo && p.precoDe));
-    const lista = [...promo, ...resto].slice(0, 12);
+    /* Linha árabe: entra no lugar de um produto do carrossel (LOJA.linhaArabe.noLugarDe) */
+    const a = LOJA.linhaArabe || {};
+    const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
+    const temArabe = !!(a.titulo && a.imagem && daLinha.length);
+    const fila = [...promo, ...resto];
+    const vaga = fila.findIndex(([p]) => p.id === a.noLugarDe);
+    if (temArabe && vaga >= 0) fila.splice(vaga, 1);
+    const lista = fila.slice(0, 12);
     const preco = (p) => {
       const pr = (p.tamanhos || []).map((t) => t.preco).filter((n) => typeof n === "number");
       return pr.length ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}<b>${brl.format(Math.min(...pr))}</b>` : "";
@@ -310,6 +317,24 @@
   ${foto}
 </a>`;
     });
+    /* Slide da linha árabe: os dois frascos na mesma cena, com um botão para a ficha de cada um */
+    if (temArabe) {
+      const situacao = daLinha.every((p) => p.emBreve) ? " · Em breve" : daLinha.some((p) => p.emBreve) ? "" : " · Pronta entrega";
+      // preço só com todos à venda: "R$ X cada" quando é igual, "a partir de R$ X" quando muda
+      const valores = daLinha.map((p) => (p.emBreve ? NaN : Math.min(...precos(p))));
+      const menor = Math.min(...valores);
+      const valor = !isFinite(menor) ? "" : daLinha.length > 1 && valores.every((v) => v === menor) ? `<b>${brl.format(menor)}</b> cada` : `${daLinha.length > 1 ? "a partir de " : ""}<b>${brl.format(menor)}</b>`;
+      slidesHtml.splice(vaga < 0 ? promo.length : Math.min(vaga, slidesHtml.length), 0, `<div class="dq-slide arabe" role="group" aria-roledescription="banner" aria-label="${esc(a.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${esc(a.selo || "Linha árabe")}${situacao}</em>
+    <strong>${esc(a.titulo)}</strong>
+    ${a.texto ? `<span class="dq-frase">${esc(a.texto)}</span>` : ""}
+    ${valor ? `<span class="dq-preco">${valor}</span>` : ""}
+    <span class="dq-botoes">${daLinha.map((p) => `<a class="dq-cta" href="#${esc(p.id)}">${esc(p.nome)}</a>`).join("")}</span>
+  </span>
+  <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
+</div>`);
+    }
     /* Slide "Novidade Lab 8": todos os frascos juntos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
     const nv = LOJA.novidadeLab8 || {};
     const novos = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
@@ -324,26 +349,6 @@
   </span>
   <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="Frascos dos perfumes Lab 8" decoding="async"></span>
 </a>`);
-    }
-    /* Slide da linha árabe: os dois frascos na mesma cena, com um botão para a ficha de cada um */
-    const a = LOJA.linhaArabe || {};
-    const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
-    if (a.titulo && a.imagem && daLinha.length) {
-      const situacao = daLinha.every((p) => p.emBreve) ? " · Em breve" : daLinha.some((p) => p.emBreve) ? "" : " · Pronta entrega";
-      // preço só com todos à venda: "R$ X cada" quando é igual, "a partir de R$ X" quando muda
-      const valores = daLinha.map((p) => (p.emBreve ? NaN : Math.min(...precos(p))));
-      const menor = Math.min(...valores);
-      const valor = !isFinite(menor) ? "" : daLinha.length > 1 && valores.every((v) => v === menor) ? `<b>${brl.format(menor)}</b> cada` : `${daLinha.length > 1 ? "a partir de " : ""}<b>${brl.format(menor)}</b>`;
-      slidesHtml.unshift(`<div class="dq-slide arabe" role="group" aria-roledescription="banner" aria-label="${esc(a.titulo)}">
-  <span class="dq-texto">
-    <em class="dq-etiqueta">${esc(a.selo || "Linha árabe")}${situacao}</em>
-    <strong>${esc(a.titulo)}</strong>
-    ${a.texto ? `<span class="dq-frase">${esc(a.texto)}</span>` : ""}
-    ${valor ? `<span class="dq-preco">${valor}</span>` : ""}
-    <span class="dq-botoes">${daLinha.map((p) => `<a class="dq-cta" href="#${esc(p.id)}">${esc(p.nome)}</a>`).join("")}</span>
-  </span>
-  <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
-</div>`);
     }
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
     const c = LOJA.campanha || {};
