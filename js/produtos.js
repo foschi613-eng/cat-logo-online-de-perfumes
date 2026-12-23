@@ -16,6 +16,8 @@ const LOJA = {
   planilha: "1DsQ00CadrqyRlPYGPifuzJhugApQqv00ptmkHhQGsUk", // planilha Google de onde vêm os produtos (vazio = usa a lista abaixo)
   pagamento: "Pix ou dinheiro; outras formas, combine com a gente no WhatsApp",                          // opcional. Ex.: "Pix, dinheiro ou cartão"
   entrega: "",                            // opcional. Ex.: "Entrega grátis em Bauru; outras cidades a combinar"
+  // Endereço /exec do Apps Script das avaliações (ver ferramentas/avaliacoes/LEIA-ME.md). Vazio = avaliar.html envia pelo WhatsApp
+  avaliacoes: "https://script.google.com/macros/s/AKfycby15fPQcVn8kr1lQUR1Zq1HEOMVser7abBgXEaVQNWUjAcME7KgpbdSYawSK16BfODpvA/exec",
   instagram: "",                          // sem @. Ex.: "minhaloja"
   cidade: "Lins · SP",                             // Ex.: "Araçatuba · SP"
 

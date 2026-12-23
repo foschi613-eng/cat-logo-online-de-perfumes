@@ -569,6 +569,7 @@
   }
   ${modoDeUsar(p)}
   ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
+  <div id="ficha-avaliacoes" data-id="${esc(p.id)}">${window.Avaliacoes ? Avaliacoes.ficha(p.id) : ""}</div>
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
   ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : esgotado ? `<p class="aviso">Esgotado no momento. Consulte nova remessa.</p>` : ""}
