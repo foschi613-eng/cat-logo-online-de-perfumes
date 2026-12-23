@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf7f2">
 <link rel="preload" as="image" href="beca/parada.webp" fetchpriority="high">
-<link rel="stylesheet" href="css/tema.css?v=15">
-<link rel="stylesheet" href="css/deb.css?v=15">
+<link rel="stylesheet" href="css/tema.css?v=16">
+<link rel="stylesheet" href="css/deb.css?v=16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -260,7 +260,7 @@
   <div class="tit"><h2>Destaques</h2></div>
   <div class="carrossel">
   <button type="button" class="seta ant" id="setaAnt" aria-label="Produtos anteriores">‹</button>
-  <div class="vitrine" id="vitrine" aria-busy="true" tabindex="0" aria-label="Destaques: promoções e últimas unidades"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
+  <div class="vitrine" id="vitrine" aria-busy="true" tabindex="0" aria-label="Destaques"><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div><div class="prod esq"><i></i><b></b></div></div>
   <button type="button" class="seta prox" id="setaProx" aria-label="Próximos produtos">›</button>
   </div>
   <p class="breve" id="breve"></p>
@@ -284,7 +284,7 @@
 </main>
 <div class="aviso" id="aviso">Link copiado!</div>
 
-<script src="js/produtos.js?v=15"></script>
+<script src="js/produtos.js?v=16"></script>
 <script>
 (function () {
   "use strict";
@@ -316,9 +316,9 @@
   var daPlanilha = false;   // preço só aparece quando vem da planilha (a lista de reserva tem preços antigos)
   function vitrine() {
     var disp = PRODUTOS.filter(function (p) { return p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false; });
-    /* Destaques: promoções (coluna "Promoção (R$)"), depois últimas unidades (Quantidade 1 ou 2), depois os marcados como Destaque.
+    /* Destaques: promoções (coluna "Promoção (R$)"), depois últimas unidades (se LOJA.avisoPoucasUnidades estiver ligado), depois os marcados como Destaque.
        Se nada estiver marcado, mostra os disponíveis para a seção não ficar vazia. */
-    var ultimas = function (p) { return daPlanilha && p.quantidade > 0 && p.quantidade <= 2; };
+    var ultimas = function (p) { return daPlanilha && p.quantidade > 0 && p.quantidade <= (LOJA.avisoPoucasUnidades || 0); };
     var peso = function (p) { return p.promo ? 3 : ultimas(p) ? 2 : p.destaque ? 1 : 0; };
     var dest = disp.filter(function (p) { return peso(p) > 0; });
     if (!dest.length) dest = disp.slice();
@@ -415,10 +415,10 @@
   }
 })();
 </script>
-<script src="js/planilha.js?v=15"></script>
-<script src="js/beca-rig.js?v=15" defer></script>
-<script src="js/cena.js?v=15" defer></script>
-<script src="js/quiz.js?v=15" defer></script>
+<script src="js/planilha.js?v=16"></script>
+<script src="js/beca-rig.js?v=16" defer></script>
+<script src="js/cena.js?v=16" defer></script>
+<script src="js/quiz.js?v=16" defer></script>
 <script>
   /* Abertura: a Béca acena e se apresenta na caixa de fala; depois aparecem as escolhas */
   window.addEventListener("load", function () {
