@@ -425,6 +425,25 @@
   /* ---------- Ficha do perfume ---------- */
   const ficha = $("#ficha");
 
+  /* Segunda foto (LOJA.fotos2): passa de lado com o dedo ou pelas setas */
+  const foto2 = (p) => (p.imagem && (LOJA.fotos2 || {})[p.id]) || null;
+  const galeria = (p, i) => `<div class="galeria" id="galeria" tabindex="0" role="group" aria-label="Fotos de ${esc(p.nome)}">
+  <div class="galeria-foto">${arte(p, i, "m")}</div>
+  <div class="galeria-foto"><img src="${esc(foto2(p).img)}" alt="${esc(foto2(p).alt)}" decoding="async"></div>
+</div>
+<button class="galeria-seta ant" type="button" data-passo="-1" aria-label="Foto anterior" hidden>‹</button>
+<button class="galeria-seta prox" type="button" data-passo="1" aria-label="Ver a inspiração">›</button>`;
+  function ligaGaleria() {
+    const g = $("#galeria");
+    if (!g) return;
+    const setas = [...g.parentNode.querySelectorAll(".galeria-seta")];
+    setas.forEach((b) => b.addEventListener("click", () => g.scrollTo({ left: b.dataset.passo > 0 ? g.clientWidth : 0, behavior: calmo ? "auto" : "smooth" })));
+    g.addEventListener("scroll", () => {
+      const segunda = g.scrollLeft > g.clientWidth / 2;
+      setas[0].hidden = !segunda; setas[1].hidden = segunda;
+    }, { passive: true });
+  }
+
   function abrir(id) {
     const i = PRODUTOS.findIndex((p) => p.id === id);
     if (i < 0) return fechar();
@@ -450,7 +469,7 @@
     const natal = !!camp.titulo && (!camp.fim || new Date().toISOString().slice(0, 10) <= camp.fim);
 
     $("#ficha-corpo").innerHTML = `
-<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${seloLanca(p)}${arte(p, i, "m")}</div>
+<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${seloLanca(p)}${foto2(p) ? galeria(p, i) : arte(p, i, "m")}</div>
 <div class="ficha-texto">
   <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
   <h2 id="ficha-nome">${esc(p.nome)}</h2>
@@ -480,6 +499,7 @@
   ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${!vende ? "Avise-me quando chegar" : pctDesc(p) ? `Garantir com ${pctDesc(p)}% off` : "Pedir pelo WhatsApp"}</a>` : ""}
   ${vende ? `<p class="ficha-confianca"><span>✓ Produto original</span><span>✓ Pix ou dinheiro</span><span>✓ Entrega combinada com a Débora</span></p>` : ""}
 </div>`;
+    ligaGaleria();
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0;
   }
