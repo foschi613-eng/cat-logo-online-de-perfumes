@@ -175,6 +175,7 @@
     return p.precoDe && pr.length ? Math.round((1 - Math.min(...pr) / p.precoDe) * 100) : 0;
   };
   const tagDesc = (p) => (pctDesc(p) > 0 ? ` <span class="desconto">-${pctDesc(p)}%</span>` : "");
+  const poucas = (p) => p.quantidade > 0 && p.quantidade <= (LOJA.avisoPoucasUnidades || 0);   // desligado enquanto for 0
   const selo = (p) =>
     p.emBreve
       ? `<span class="selo breve">Em breve</span>`
@@ -184,7 +185,7 @@
       ? `<span class="selo esgotado">Esgotado</span>`
       : p.promo
       ? `<span class="selo promo">Promoção${pctDesc(p) > 0 ? ` -${pctDesc(p)}%` : ""}</span>`
-      : p.quantidade > 0 && p.quantidade <= 2
+      : poucas(p)
       ? `<span class="selo">Últimas unidades</span>`
       : p.destaque
       ? `<span class="selo">Destaque</span>`
@@ -292,7 +293,7 @@
       const desc = pctDesc(p);
       const cena = cenas[p.id];
       // escassez real: a quantidade vem da planilha
-      const resta = p.quantidade > 0 && p.quantidade <= 2 ? `<span class="dq-resta">${p.quantidade === 1 ? "Só 1 unidade" : "Últimas 2 unidades"}</span>` : "";
+      const resta = poucas(p) ? `<span class="dq-resta">${p.quantidade === 1 ? "Só 1 unidade" : `Últimas ${p.quantidade} unidades`}</span>` : "";
       const foto = cena
         ? `<span class="dq-palco cena"><img src="${esc(cena)}" alt="" decoding="async" ${k ? 'loading="lazy"' : ""}>${p.imagem && /kit/i.test(p.tipo || "") ? `<img class="dq-mini" src="${esc(p.imagem)}" alt="" loading="lazy">` : ""}</span>`
         : `<span class="dq-palco"><img src="${esc(p.imagem)}" alt="" data-i="${i}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`;
@@ -493,7 +494,7 @@
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
   ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : p.vendido ? `<p class="aviso">Vendido. Consulte nova remessa.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
-  ${vende && p.quantidade > 0 && p.quantidade <= 2 ? `<p class="ficha-resta">${p.quantidade === 1 ? "Só 1 unidade a pronta entrega" : "Últimas 2 unidades a pronta entrega"}</p>` : ""}
+  ${vende && poucas(p) ? `<p class="ficha-resta">${p.quantidade === 1 ? "Só 1 unidade a pronta entrega" : `Últimas ${p.quantidade} unidades a pronta entrega`}</p>` : ""}
   ${vende && natal ? `<p class="ficha-presente">🎁 Um presente que perfuma o Natal inteiro. Peça antes que acabe.</p>` : ""}
   ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${!vende ? "Avise-me quando chegar" : pctDesc(p) ? `Garantir com ${pctDesc(p)}% off` : "Pedir pelo WhatsApp"}</a>` : ""}
   ${vende ? `<p class="ficha-confianca"><span>✓ Produto original</span><span>✓ Pix ou dinheiro</span><span>✓ Entrega combinada com a Débora</span></p>` : ""}
