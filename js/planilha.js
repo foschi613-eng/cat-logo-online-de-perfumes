@@ -8,7 +8,7 @@
    Colunas reconhecidas (pelo título, em qualquer ordem):
    Nome · Situação · Preço · Quantidade · Marca · Tipo · Volume (ml) · Gênero ·
    Família olfativa · Frase · Descrição · Notas de topo · Notas de coração ·
-   Notas de fundo · Ativos · Foto · Destaque · Código · Fixação · Projeção ·
+   Notas de fundo · Ativos · Foto · Destaque · Lançamento (Sim/Não) · Código · Fixação · Projeção ·
    Ocasião (etiquetas separadas por ";") · Pontos fortes · Acordes ·
    Período (Dia, Mais dia, Dia e noite, Mais noite, Noite) · Estações ("Todas" ou lista com ";")
    ===================================================================== */
@@ -65,7 +65,7 @@
       ["quantidade", "quantidade"], ["estoque", "quantidade"], ["nome", "nome"], ["marca", "marca"], ["tipo", "tipo"],
       ["volume", "ml"], ["genero", "genero"], ["familia", "familia"], ["concentracao", "concentracao"],
       ["frase", "frase"], ["descricao", "descricao"], ["ativos", "ativos"], ["foto", "imagem"], ["imagem", "imagem"],
-      ["destaque", "destaque"],
+      ["destaque", "destaque"], ["lancamento", "lancamento"],
       ["fixacao", "fixacao"], ["projecao", "projecao"], ["ocasiao", "ocasiao"], ["pontos fortes", "pontos"], ["acordes", "acordes"],
       ["periodo", "periodo"], ["estac", "estacoes"], ["clima", "estacoes"],
       ["promo", "promo"]   // "Promoção (R$)": preço promocional (o preço normal aparece riscado)
@@ -138,6 +138,7 @@
       if (f) p.imagem = f;
       if (tem("cor") && /^#[0-9a-f]{3,8}$/i.test(texto(L.cor))) p.cor = texto(L.cor);
       if (tem("destaque")) { if (sim(L.destaque)) p.destaque = true; else delete p.destaque; }
+      if (tem("lancamento")) { if (sim(L.lancamento)) p.lancamento = true; else delete p.lancamento; }
 
       delete p.quantidade;
       if (tem("quantidade") && texto(L.quantidade) !== "") p.quantidade = numero(L.quantidade);

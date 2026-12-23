@@ -19,6 +19,10 @@ const LOJA = {
   instagram: "",                          // sem @. Ex.: "minhaloja"
   cidade: "Lins · SP",                             // Ex.: "Araçatuba · SP"
 
+  /* Avisos de poucas unidades ("Últimas unidades", "Só 1 unidade"): aparecem quando a Quantidade da planilha
+     é igual ou menor que este número. 0 = desligados. Para religar, troque por 2, por exemplo. */
+  avisoPoucasUnidades: 0,
+
   /* Campanha do banner do topo: primeiro slide, aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
   campanha: {
     selo: "Especial de Natal",
@@ -43,6 +47,20 @@ const LOJA = {
     "vf": "img/cenas/vf.webp",
     "vf-golden": "img/cenas/vf-golden.webp",
     "kit-vf-golden-splash-cream": "img/cenas/vf-golden.webp"
+  },
+
+  /* Segunda foto da ficha (Lab 8): o mesmo frasco ao lado do perfume em que ele é inspirado. */
+  fotos2: {
+    "lab8-al-zahabi": { img: "img/produtos/lab8-al-zahabi-inspiracao.webp", alt: "Inspirado em Jubilation 40, da Amouage" },
+    "lab8-blue-savana": { img: "img/produtos/lab8-blue-savana-inspiracao.webp", alt: "Inspirado em Bleu de Chanel e Sauvage, da Dior" },
+    "lab8-diamant": { img: "img/produtos/lab8-diamant-inspiracao.webp", alt: "Inspirado em Chloé Eau de Parfum" },
+    "lab8-dolce-blue": { img: "img/produtos/lab8-dolce-blue-inspiracao.webp", alt: "Inspirado em Light Blue, da Dolce & Gabbana" },
+    "lab8-effervescent-summer": { img: "img/produtos/lab8-effervescent-summer-inspiracao.webp", alt: "Inspirado em God of Fire, de Stéphane Humbert Lucas, e Vibrato, da Sospiro" },
+    "lab8-enigma-perfeito": { img: "img/produtos/lab8-enigma-perfeito-inspiracao.webp", alt: "Inspirado em Paradoxe, da Prada" },
+    "lab8-la-vita": { img: "img/produtos/lab8-la-vita-inspiracao.webp", alt: "Inspirado em La Vie Est Belle, da Lancôme" },
+    "lab8-solene": { img: "img/produtos/lab8-solene-inspiracao.webp", alt: "Inspirado em Libre Intense, da Yves Saint Laurent" },
+    "lab8-vanilla": { img: "img/produtos/lab8-vanilla-inspiracao.webp", alt: "Inspirado em Vanilla 28, da Kayali" },
+    "lab8-windstorm": { img: "img/produtos/lab8-windstorm-inspiracao.webp", alt: "Inspirado em Absolu Aventus, da Creed" }
   }
 };
 
@@ -61,6 +79,7 @@ const LOJA = {
    imagem      opcional — caminho da foto, ex.: "img/heaven-pink.webp"
    cor         cor do frasco ilustrado (usada quando não há foto)
    destaque    opcional — true mostra o selo "Destaque"
+   lancamento  opcional — true mostra o selo "Lançamento" (junto com os outros)
    emBreve     opcional — true mostra o selo "Em breve" (ainda não disponível)
    vendido     opcional — true mostra o selo "Vendido" (já foi vendido)
    disponivel  opcional — false mostra "Esgotado"

@@ -175,6 +175,7 @@
     return p.precoDe && pr.length ? Math.round((1 - Math.min(...pr) / p.precoDe) * 100) : 0;
   };
   const tagDesc = (p) => (pctDesc(p) > 0 ? ` <span class="desconto">-${pctDesc(p)}%</span>` : "");
+  const poucas = (p) => p.quantidade > 0 && p.quantidade <= (LOJA.avisoPoucasUnidades || 0);   // desligado enquanto for 0
   const selo = (p) =>
     p.emBreve
       ? `<span class="selo breve">Em breve</span>`
@@ -184,11 +185,13 @@
       ? `<span class="selo esgotado">Esgotado</span>`
       : p.promo
       ? `<span class="selo promo">Promoção${pctDesc(p) > 0 ? ` -${pctDesc(p)}%` : ""}</span>`
-      : p.quantidade > 0 && p.quantidade <= 2
+      : poucas(p)
       ? `<span class="selo">Últimas unidades</span>`
       : p.destaque
       ? `<span class="selo">Destaque</span>`
       : "";
+  // "Lançamento" aparece junto com os outros selos (fica embaixo quando já há um)
+  const seloLanca = (p) => (p.lancamento ? `<span class="selo lancamento">Lançamento</span>` : "");
   const ordem = (p) => (p.emBreve ? 2 : p.vendido || p.disponivel === false ? 1 : 0);
   const classeArte = (p) => (p.imagem ? " foto" : "");
 
@@ -290,7 +293,7 @@
       const desc = pctDesc(p);
       const cena = cenas[p.id];
       // escassez real: a quantidade vem da planilha
-      const resta = p.quantidade > 0 && p.quantidade <= 2 ? `<span class="dq-resta">${p.quantidade === 1 ? "Só 1 unidade" : "Últimas 2 unidades"}</span>` : "";
+      const resta = poucas(p) ? `<span class="dq-resta">${p.quantidade === 1 ? "Só 1 unidade" : `Últimas ${p.quantidade} unidades`}</span>` : "";
       const foto = cena
         ? `<span class="dq-palco cena"><img src="${esc(cena)}" alt="" decoding="async" ${k ? 'loading="lazy"' : ""}>${p.imagem && /kit/i.test(p.tipo || "") ? `<img class="dq-mini" src="${esc(p.imagem)}" alt="" loading="lazy">` : ""}</span>`
         : `<span class="dq-palco"><img src="${esc(p.imagem)}" alt="" data-i="${i}" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`;
@@ -409,7 +412,7 @@
           : "<small>Consulte o valor</small>";
         return `
 <a class="cartao${fora ? " indisponivel" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
-  <div class="cartao-arte${classeArte(p)}">${selo(p)}${arte(p, i)}</div>
+  <div class="cartao-arte${classeArte(p)}">${selo(p)}${seloLanca(p)}${arte(p, i)}</div>
   <div class="cartao-info">
     <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
     <h2 class="cartao-nome">${esc(p.nome)}</h2>
@@ -425,7 +428,7 @@
       .map(
         ([p, i]) => `
 <a class="cartao compacto" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}">
-  <div class="cartao-arte${classeArte(p)}">${arte(p, i)}</div>
+  <div class="cartao-arte${classeArte(p)}">${seloLanca(p)}${arte(p, i)}</div>
   <div class="cartao-info">
     <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
     <h3 class="cartao-nome">${esc(p.nome)}</h3>
@@ -441,6 +444,25 @@
 
   /* ---------- Ficha do perfume ---------- */
   const ficha = $("#ficha");
+
+  /* Segunda foto (LOJA.fotos2): passa de lado com o dedo ou pelas setas */
+  const foto2 = (p) => (p.imagem && (LOJA.fotos2 || {})[p.id]) || null;
+  const galeria = (p, i) => `<div class="galeria" id="galeria" tabindex="0" role="group" aria-label="Fotos de ${esc(p.nome)}">
+  <div class="galeria-foto">${arte(p, i, "m")}</div>
+  <div class="galeria-foto"><img src="${esc(foto2(p).img)}" alt="${esc(foto2(p).alt)}" decoding="async"></div>
+</div>
+<button class="galeria-seta ant" type="button" data-passo="-1" aria-label="Foto anterior" hidden>‹</button>
+<button class="galeria-seta prox" type="button" data-passo="1" aria-label="Ver a inspiração">›</button>`;
+  function ligaGaleria() {
+    const g = $("#galeria");
+    if (!g) return;
+    const setas = [...g.parentNode.querySelectorAll(".galeria-seta")];
+    setas.forEach((b) => b.addEventListener("click", () => g.scrollTo({ left: b.dataset.passo > 0 ? g.clientWidth : 0, behavior: calmo ? "auto" : "smooth" })));
+    g.addEventListener("scroll", () => {
+      const segunda = g.scrollLeft > g.clientWidth / 2;
+      setas[0].hidden = !segunda; setas[1].hidden = segunda;
+    }, { passive: true });
+  }
 
   function abrir(id) {
     const i = PRODUTOS.findIndex((p) => p.id === id);
@@ -467,7 +489,7 @@
     const natal = !!camp.titulo && (!camp.fim || new Date().toISOString().slice(0, 10) <= camp.fim);
 
     $("#ficha-corpo").innerHTML = `
-<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${arte(p, i, "m")}</div>
+<div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${seloLanca(p)}${foto2(p) ? galeria(p, i) : arte(p, i, "m")}</div>
 <div class="ficha-texto">
   <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
   <h2 id="ficha-nome">${esc(p.nome)}</h2>
@@ -492,11 +514,12 @@
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
   ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : p.vendido ? `<p class="aviso">Vendido. Consulte nova remessa.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
-  ${vende && p.quantidade > 0 && p.quantidade <= 2 ? `<p class="ficha-resta">${p.quantidade === 1 ? "Só 1 unidade a pronta entrega" : "Últimas 2 unidades a pronta entrega"}</p>` : ""}
+  ${vende && poucas(p) ? `<p class="ficha-resta">${p.quantidade === 1 ? "Só 1 unidade a pronta entrega" : `Últimas ${p.quantidade} unidades a pronta entrega`}</p>` : ""}
   ${vende && natal ? `<p class="ficha-presente">🎁 Um presente que perfuma o Natal inteiro. Peça antes que acabe.</p>` : ""}
   ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${!vende ? "Avise-me quando chegar" : pctDesc(p) ? `Garantir com ${pctDesc(p)}% off` : "Pedir pelo WhatsApp"}</a>` : ""}
   ${vende ? `<p class="ficha-confianca"><span>✓ Produto original</span><span>✓ Pix ou dinheiro</span><span>✓ Entrega combinada com a Débora</span></p>` : ""}
 </div>`;
+    ligaGaleria();
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0;
   }
