@@ -23,13 +23,14 @@ const LOJA = {
      é igual ou menor que este número. 0 = desligados. Para religar, troque por 2, por exemplo. */
   avisoPoucasUnidades: 0,
 
-  /* Campanha do banner do topo: primeiro slide, aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
+  /* Campanha do banner do topo: terceiro slide (depois da Lab 8 e da linha árabe), aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
   campanha: {
     selo: "Especial de Natal",
     titulo: "Presente que perfuma o Natal inteiro",
     texto: "Body splashes e kits originais com preço de Natal. Poucas unidades: escolha o seu antes que acabe.",
     botao: "Escolher meu presente",
-    fim: "2026-12-25"
+    fim: "2026-12-25",
+    semSlide: ["vf"]                      // já aparecem neste banner: ficam sem slide próprio enquanto a campanha durar
   },
 
   /* Banner "Novidade Lab 8": um só para a marca (com ele ligado, os Lab 8 não ganham banner individual no topo).
@@ -44,7 +45,7 @@ const LOJA = {
     produtos: ["lab8-al-zahabi", "lab8-effervescent-summer", "lab8-vanilla"]
   },
 
-  /* Banner da linha árabe: ocupa, no carrossel do topo, o lugar do produto indicado em "noLugarDe" (que continua à venda na lista). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
+  /* Banner da linha árabe: segundo slide do topo; o produto indicado em "noLugarDe" sai do carrossel (e continua à venda na lista). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
      Para desligar, apague "titulo". */
   linhaArabe: {
     selo: "Linha árabe",
