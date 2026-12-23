@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=28");
+@import url("tema.css?v=29");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -393,6 +393,8 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .dq-slide.lab8 { background: linear-gradient(100deg, #faf1e8 0%, #f1ddd0 100%); }
 .dq-slide.lab8 .dq-etiqueta { color: #fff; background: var(--ouro-escuro); border-color: var(--ouro-escuro); }
 .dq-slide.lab8 .dq-frase { -webkit-line-clamp: 4; }
+.dq-slide.campanha.com-cena { background: #1d0d0b; }
+.dq-slide.campanha .dq-palco.cena img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%); mask-image: linear-gradient(90deg, transparent 0, #000 12%); }
 .dq-slide.fatal { background: linear-gradient(100deg, #f8f4f9 0%, #e6d5ea 100%); }
 .dq-slide.fatal .dq-etiqueta { color: #fff; background: #5b2379; border-color: #5b2379; }
 .dq-slide.fatal strong { color: #2f1140; }
@@ -426,19 +428,28 @@ section.breve[hidden], .grade[hidden] { display: none; }
   .dq-palco.cena img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
   .dq-palco.cena img.dq-mini { inset: auto 14px 14px auto; width: 30%; }
   .dq-palco.trio { height: 46vw; max-height: 210px; }
-  .dq-slide.arabe .dq-palco.cena, .dq-slide.lab8 .dq-palco.cena, .dq-slide.fatal .dq-palco.cena { height: 66vw; max-height: 340px; }
-  .dq-slide.arabe .dq-palco.cena img, .dq-slide.lab8 .dq-palco.cena img, .dq-slide.fatal .dq-palco.cena img { -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
+  .dq-slide.arabe .dq-palco.cena, .dq-slide.lab8 .dq-palco.cena, .dq-slide.fatal .dq-palco.cena, .dq-slide.campanha .dq-palco.cena { height: 66vw; max-height: 340px; }
+  .dq-slide.arabe .dq-palco.cena img, .dq-slide.lab8 .dq-palco.cena img, .dq-slide.fatal .dq-palco.cena img, .dq-slide.campanha .dq-palco.cena img { -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
   .dq-botoes { justify-content: center; }
 }
 @media (min-width: 560px) { .dq-slide { padding-left: 64px; } }
-@media (min-width: 560px) and (max-width: 899px) { .dq-slide.arabe strong, .dq-slide.lab8 strong, .dq-slide.fatal strong { font-size: clamp(1.9rem, 6.2vw, 3.2rem); } }
+@media (min-width: 560px) and (max-width: 899px) { .dq-slide.arabe strong, .dq-slide.lab8 strong, .dq-slide.fatal strong, .dq-slide.campanha.com-cena strong { font-size: clamp(1.9rem, 6.2vw, 3.2rem); } }
+@media (min-width: 560px) and (max-width: 899px) {
+  /* Natal no tablet: a arte inteira, com os três produtos à vista */
+  .dq-slide.campanha.com-cena { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .dq-slide.campanha .dq-palco.cena img { object-fit: contain; -webkit-mask-image: none; mask-image: none; }
+}
 @media (min-width: 900px) {
   .dq-slide { height: clamp(380px, 38vw, 540px); padding: 0 96px 0 clamp(80px, 9vw, 160px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .dq-seta { width: 52px; height: 52px; margin-top: -26px; font-size: 32px; line-height: 46px; }
-  .dq-slide.arabe .dq-palco.cena, .dq-slide.lab8 .dq-palco.cena, .dq-slide.fatal .dq-palco.cena { margin-right: -96px; }
-  /* Fatal Black: a arte larga encosta na direita e passa por trás do texto */
-  .dq-slide.fatal .dq-palco.cena { position: static; margin: 0; }
-  .dq-slide.fatal .dq-palco.cena img { inset: 0 0 0 auto; width: auto; max-width: none; min-width: 72%; object-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 25%); mask-image: linear-gradient(90deg, transparent 0, #000 25%); }
+  .dq-slide.arabe .dq-palco.cena, .dq-slide.lab8 .dq-palco.cena, .dq-slide.fatal .dq-palco.cena, .dq-slide.campanha .dq-palco.cena { margin-right: -96px; }
+  /* Fatal Black e Natal: a arte larga encosta na direita e passa por trás do texto */
+  .dq-slide.fatal .dq-palco.cena, .dq-slide.campanha .dq-palco.cena { position: static; margin: 0; }
+  .dq-slide.fatal .dq-palco.cena img, .dq-slide.campanha .dq-palco.cena img { inset: 0 0 0 auto; width: auto; max-width: none; min-width: 72%; object-position: right center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 25%); mask-image: linear-gradient(90deg, transparent 0, #000 25%); }
+  /* Natal: texto na parte livre da arte, sem encostar nos produtos */
+  .dq-slide.campanha.com-cena .dq-texto { max-width: min(35vw, 640px); }
+  .dq-slide.campanha.com-cena strong { font-size: clamp(2.1rem, 3.9vw, 4.4rem); }
+  .dq-slide.campanha.com-cena .dq-frase { text-shadow: 0 1px 6px #1d0d0b, 0 0 14px #1d0d0b; }
   .dq-seta.ant { left: 24px; } .dq-seta.prox { right: 24px; }
   .dq-frase { font-size: 1.35rem; }
   .dq-preco { font-size: 1.6rem; }
