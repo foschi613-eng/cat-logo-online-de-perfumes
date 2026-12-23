@@ -312,11 +312,16 @@
     const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
     if (a.titulo && a.imagem && daLinha.length) {
       const situacao = daLinha.every((p) => p.emBreve) ? " · Em breve" : daLinha.some((p) => p.emBreve) ? "" : " · Pronta entrega";
+      // preço só com todos à venda: "R$ X cada" quando é igual, "a partir de R$ X" quando muda
+      const valores = daLinha.map((p) => (p.emBreve ? NaN : Math.min(...precos(p))));
+      const menor = Math.min(...valores);
+      const valor = !isFinite(menor) ? "" : daLinha.length > 1 && valores.every((v) => v === menor) ? `<b>${brl.format(menor)}</b> cada` : `${daLinha.length > 1 ? "a partir de " : ""}<b>${brl.format(menor)}</b>`;
       slidesHtml.unshift(`<div class="dq-slide arabe" role="group" aria-roledescription="banner" aria-label="${esc(a.titulo)}">
   <span class="dq-texto">
     <em class="dq-etiqueta">${esc(a.selo || "Linha árabe")}${situacao}</em>
     <strong>${esc(a.titulo)}</strong>
     ${a.texto ? `<span class="dq-frase">${esc(a.texto)}</span>` : ""}
+    ${valor ? `<span class="dq-preco">${valor}</span>` : ""}
     <span class="dq-botoes">${daLinha.map((p) => `<a class="dq-cta" href="#${esc(p.id)}">${esc(p.nome)}</a>`).join("")}</span>
   </span>
   <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
