@@ -32,6 +32,17 @@ const LOJA = {
     fim: "2026-12-25"
   },
 
+  /* Banner "Novidade Lab 8" (os árabes têm banner próprio). O botão filtra o catálogo por "busca". Para desligar, apague "titulo". */
+  novidadeLab8: {
+    selo: "Novidade · Lab 8",
+    titulo: "Oito motivos para chegar mais perto.",
+    texto: "A Lab 8 chegou ao Cantinho: do frescor do Dolce Blue ao calor do Solène, tem um que é a sua cara.",
+    botao: "Conhecer a Lab 8",
+    busca: "Lab 8",
+    imagem: "img/cenas/lab8-novidades.webp",
+    produtos: ["lab8-solene", "lab8-blue-savana", "lab8-effervescent-summer", "lab8-windstorm", "lab8-dolce-blue", "lab8-diamant", "lab8-la-vita", "lab8-enigma-perfeito"]
+  },
+
   /* Banner da linha árabe: ocupa, no carrossel do topo, o lugar do produto indicado em "noLugarDe" (que continua à venda na lista). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
      Para desligar, apague "titulo". */
   linhaArabe: {

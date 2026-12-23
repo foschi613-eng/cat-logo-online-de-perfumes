@@ -286,7 +286,11 @@
     const a = LOJA.linhaArabe || {};
     const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
     const temArabe = !!(a.titulo && a.imagem && daLinha.length);
-    const fila = [...promo, ...resto];
+    /* Novidade Lab 8: um banner só para a marca; com ele ligado, os Lab 8 não ganham slide individual */
+    const nv = LOJA.novidadeLab8 || {};
+    const novos = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
+    const temNovidade = !!(nv.titulo && nv.imagem && novos.length);
+    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && /^lab ?8/i.test(p.marca || "")));
     const vaga = fila.findIndex(([p]) => p.id === a.noLugarDe);
     if (temArabe && vaga >= 0) fila.splice(vaga, 1);
     const lista = fila.slice(0, 12);
@@ -335,6 +339,19 @@
   <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
 </div>`);
     }
+    /* Slide "Novidade Lab 8": todos os frascos juntos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
+    if (temNovidade) {
+      const situacao = novos.every((p) => p.emBreve) ? " · Em breve" : novos.some((p) => p.emBreve) ? "" : " · Pronta entrega";
+      slidesHtml.unshift(`<a class="dq-slide com-cena lab8" href="#catalogo" data-busca="${esc(nv.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc(nv.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${esc(nv.selo || "Novidade")}${situacao}</em>
+    <strong>${esc(nv.titulo)}</strong>
+    ${nv.texto ? `<span class="dq-frase">${esc(nv.texto)}</span>` : ""}
+    <span class="dq-cta">${esc(nv.botao || "Ver a linha")}</span>
+  </span>
+  <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="Frascos dos perfumes Lab 8" decoding="async"></span>
+</a>`);
+    }
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
     const c = LOJA.campanha || {};
     const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
@@ -361,6 +378,16 @@
     $(".destaques").hidden = !slidesHtml.length;
     dq.vez = 0; roda();
   }
+  // banner com data-busca: mostra só os produtos daquela marca e desce até eles
+  dq.trilho.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-busca]");
+    if (!b || !b.dataset.busca) return;
+    e.preventDefault();
+    Object.assign(estado, { genero: "Todos", familia: "Todas", ocasiao: "Toda ocasião", busca: semAcento(b.dataset.busca) });
+    $("#busca").value = b.dataset.busca;
+    filtros(); listar();
+    $("#catalogo").scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
+  });
   const slides = () => dq.trilho.children;
   function vai(k, suave = true) {
     const n = slides().length; if (!n) return;
