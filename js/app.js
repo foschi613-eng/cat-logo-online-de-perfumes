@@ -282,7 +282,7 @@
     const disp = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false);
     const promo = disp.filter(([p]) => p.promo && p.precoDe);
     const resto = disp.filter(([p]) => !(p.promo && p.precoDe));
-    /* Linha árabe: entra no lugar de um produto do carrossel (LOJA.linhaArabe.noLugarDe) */
+    /* Linha árabe: tira um produto do carrossel (LOJA.linhaArabe.noLugarDe) */
     const a = LOJA.linhaArabe || {};
     const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
     const temArabe = !!(a.titulo && a.imagem && daLinha.length);
@@ -292,7 +292,12 @@
     const novos = PRODUTOS.filter((p) => ehLab8(p) && emEstoque(p));
     const naFoto = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
     const temNovidade = !!(nv.titulo && nv.imagem && novos.length);
-    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && ehLab8(p)));
+    /* Campanha: os produtos de "semSlide" já aparecem no banner dela e não ganham slide individual */
+    const c = LOJA.campanha || {};
+    const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
+    const temCampanha = !!(c.titulo && (!fim || hoje <= fim) && disp.length);
+    const semSlide = temCampanha ? c.semSlide || [] : [];
+    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && ehLab8(p)) && !semSlide.includes(p.id));
     const vaga = fila.findIndex(([p]) => p.id === a.noLugarDe);
     if (temArabe && vaga >= 0) fila.splice(vaga, 1);
     const lista = fila.slice(0, 12);
@@ -323,6 +328,27 @@
   ${foto}
 </a>`;
     });
+    /* Ordem do topo (Bruno, 23/12/2026): Lab 8, linha árabe, Natal e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
+    if (temCampanha) {
+      const maior = Math.max(0, ...promo.map(([p]) => pctDesc(p)));
+      const dias = fim ? Math.ceil((fim - hoje) / 864e5) : 0;
+      const prazo = fim ? (dias <= 1 ? "Termina hoje" : `Faltam ${dias} dias para o Natal`) : "";
+      const fotos = (promo.length ? promo : disp).slice(0, 3)
+        .map(([p]) => `<img src="${esc(p.imagem)}" alt="" decoding="async">`).join("");
+      slidesHtml.unshift(`<a class="dq-slide campanha" href="#catalogo" role="group" aria-roledescription="banner" aria-label="${esc(c.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">🎄 ${esc(c.selo || "Promoção")}</em>
+    <strong>${esc(c.titulo)}</strong>
+    ${maior > 0 ? `<span class="dq-oferta">até <b>${maior}% off</b></span>` : ""}
+    ${c.texto ? `<span class="dq-frase">${esc(c.texto)}</span>` : ""}
+    ${prazo ? `<span class="dq-resta">⏳ ${prazo}</span>` : ""}
+    <span class="dq-cta">${esc(c.botao || "Ver ofertas")}</span>
+  </span>
+  <span class="dq-palco trio">${fotos}</span>
+  <i class="dq-neve" aria-hidden="true">✦ ✧ ✦ ✧ ✦</i>
+</a>`);
+    }
     /* Slide da linha árabe: os dois frascos na mesma cena, com um botão para a ficha de cada um */
     if (temArabe) {
       const situacao = daLinha.every((p) => p.emBreve) ? " · Em breve" : daLinha.some((p) => p.emBreve) ? "" : " · Pronta entrega";
@@ -330,7 +356,7 @@
       const valores = daLinha.map((p) => (p.emBreve ? NaN : Math.min(...precos(p))));
       const menor = Math.min(...valores);
       const valor = !isFinite(menor) ? "" : daLinha.length > 1 && valores.every((v) => v === menor) ? `<b>${brl.format(menor)}</b> cada` : `${daLinha.length > 1 ? "a partir de " : ""}<b>${brl.format(menor)}</b>`;
-      slidesHtml.splice(vaga < 0 ? promo.length : Math.min(vaga, slidesHtml.length), 0, `<div class="dq-slide arabe" role="group" aria-roledescription="banner" aria-label="${esc(a.titulo)}">
+      slidesHtml.unshift(`<div class="dq-slide arabe" role="group" aria-roledescription="banner" aria-label="${esc(a.titulo)}">
   <span class="dq-texto">
     <em class="dq-etiqueta">${esc(a.selo || "Linha árabe")}${situacao}</em>
     <strong>${esc(a.titulo)}</strong>
@@ -352,28 +378,6 @@
     <span class="dq-cta">${esc(nv.botao || "Ver a linha")}</span>
   </span>
   <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="${esc("Frascos " + naFoto.map((p) => p.nome).join(", ") + ", da Lab 8")}" decoding="async"></span>
-</a>`);
-    }
-    /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
-    const c = LOJA.campanha || {};
-    const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
-    if (c.titulo && (!fim || hoje <= fim) && lista.length) {
-      const maior = Math.max(0, ...promo.map(([p]) => pctDesc(p)));
-      const dias = fim ? Math.ceil((fim - hoje) / 864e5) : 0;
-      const prazo = fim ? (dias <= 1 ? "Termina hoje" : `Faltam ${dias} dias para o Natal`) : "";
-      const fotos = (promo.length ? promo : lista).slice(0, 3)
-        .map(([p]) => `<img src="${esc(p.imagem)}" alt="" decoding="async">`).join("");
-      slidesHtml.unshift(`<a class="dq-slide campanha" href="#catalogo" role="group" aria-roledescription="banner" aria-label="${esc(c.titulo)}">
-  <span class="dq-texto">
-    <em class="dq-etiqueta">🎄 ${esc(c.selo || "Promoção")}</em>
-    <strong>${esc(c.titulo)}</strong>
-    ${maior > 0 ? `<span class="dq-oferta">até <b>${maior}% off</b></span>` : ""}
-    ${c.texto ? `<span class="dq-frase">${esc(c.texto)}</span>` : ""}
-    ${prazo ? `<span class="dq-resta">⏳ ${prazo}</span>` : ""}
-    <span class="dq-cta">${esc(c.botao || "Ver ofertas")}</span>
-  </span>
-  <span class="dq-palco trio">${fotos}</span>
-  <i class="dq-neve" aria-hidden="true">✦ ✧ ✦ ✧ ✦</i>
 </a>`);
     }
     dq.trilho.innerHTML = slidesHtml.join("");
