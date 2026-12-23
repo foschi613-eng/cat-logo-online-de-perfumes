@@ -179,9 +179,7 @@
   const selo = (p) =>
     p.emBreve
       ? `<span class="selo breve">Em breve</span>`
-      : p.vendido
-      ? `<span class="selo esgotado">Vendido</span>`
-      : p.disponivel === false
+      : p.vendido || p.disponivel === false   // a situação "Vendido" da planilha aparece como "Esgotado"
       ? `<span class="selo esgotado">Esgotado</span>`
       : p.promo
       ? `<span class="selo promo">Promoção${pctDesc(p) > 0 ? ` -${pctDesc(p)}%` : ""}</span>`
@@ -445,8 +443,8 @@
         const fora = p.disponivel === false || p.vendido;
         const notas = ((p.notas && p.notas.topo) || p.ativos || []).slice(0, 3).map(esc).join(" · ");
         const pr = precos(p);
-        const preco = p.vendido
-          ? "Vendido"
+        const preco = fora
+          ? "Esgotado"
           : pr.length
           ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}${pr.length > 1 ? "<small>a partir de</small> " : ""}${brl.format(Math.min(...pr))}${tagDesc(p)}`
           : "<small>Consulte o valor</small>";
@@ -553,7 +551,7 @@
   ${p.ativos && p.ativos.length ? `<h3>Ativos</h3><p class="ativos">${p.ativos.map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}
   <h3>Tamanhos e valores</h3>
   <ul class="tamanhos">${tamanhos}</ul>
-  ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : p.vendido ? `<p class="aviso">Vendido. Consulte nova remessa.</p>` : esgotado ? `<p class="aviso">Esgotado no momento.</p>` : ""}
+  ${p.emBreve ? `<p class="aviso">Em breve no catálogo.</p>` : esgotado ? `<p class="aviso">Esgotado no momento. Consulte nova remessa.</p>` : ""}
   ${vende && poucas(p) ? `<p class="ficha-resta">${p.quantidade === 1 ? "Só 1 unidade a pronta entrega" : `Últimas ${p.quantidade} unidades a pronta entrega`}</p>` : ""}
   ${vende && natal ? `<p class="ficha-presente">🎁 Um presente que perfuma o Natal inteiro. Peça antes que acabe.</p>` : ""}
   ${pedido ? `<a class="btn-pedir" href="${esc(pedido)}" target="_blank" rel="noopener">${!vende ? "Avise-me quando chegar" : pctDesc(p) ? `Garantir com ${pctDesc(p)}% off` : "Pedir pelo WhatsApp"}</a>` : ""}

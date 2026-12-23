@@ -54,7 +54,7 @@
     var deb = window.Deb.criar(elDeb);
 
     /* ---------- produtos ---------- */
-    var situacao = function (p) { return p.emBreve ? "Em breve" : p.vendido ? "Vendido" : p.disponivel === false ? "Esgotado" : ""; };
+    var situacao = function (p) { return p.emBreve ? "Em breve" : p.vendido || p.disponivel === false ? "Esgotado" : ""; };
     var disponiveis = function () { return PRODUTOS.filter(function (p) { return !situacao(p); }); };
     var preco = function (p) {
       var v = (p.tamanhos || []).map(function (t) { return t.preco; }).filter(function (x) { return typeof x === "number"; });
@@ -362,7 +362,7 @@
           texto: "Hoje temos " + (d.length === 1 ? "1 produto disponível" : d.length + " produtos disponíveis") + ". Toque em um para ver as notas:",
           extra: cartoes(d), opcoes: VOLTAR
         } : {
-          texto: "No momento está tudo vendido. Fale com a vendedora para saber da próxima remessa.",
+          texto: "No momento está tudo esgotado. Fale com a vendedora para saber da próxima remessa.",
           extra: botaoWhats("Chamar no WhatsApp", "Olá! Vi o catálogo e quero saber quando chegam novos produtos."), opcoes: VOLTAR
         }, m));
       },
@@ -568,7 +568,7 @@
         var p = porNome[0];
         return dizer({
           voce: pergunta, reacao: "Boa escolha!", anim: "animada", pensando: "Abrindo a ficha…",
-          texto: fichaFalada(p) + (p.emBreve ? " Ele está chegando: dá para reservar com a vendedora." : p.vendido ? " Esse já foi vendido, mas a vendedora pode encomendar." : ""),
+          texto: fichaFalada(p) + (p.emBreve ? " Ele está chegando: dá para reservar com a vendedora." : p.vendido || p.disponivel === false ? " Esse está esgotado no momento, mas a vendedora pode encomendar." : ""),
           extra: cartoes([p]) + botaoWhats("Quero o " + p.nome, "Olá! Tenho interesse em: " + [p.tipo, p.nome].filter(Boolean).join(" ") + " (" + p.marca + ")."),
           opcoes: VOLTAR
         });

@@ -104,7 +104,7 @@ const LOJA = {
    destaque    opcional — true mostra o selo "Destaque"
    lancamento  opcional — true mostra o selo "Lançamento" (junto com os outros)
    emBreve     opcional — true mostra o selo "Em breve" (ainda não disponível)
-   vendido     opcional — true mostra o selo "Vendido" (já foi vendido)
+   vendido     opcional — true mostra o selo "Esgotado" (já foi vendido)
    disponivel  opcional — false mostra "Esgotado"
 
    Notas e fotos: site oficial da Wepink (wepink.com.br), consultado em 17/12/2026.
