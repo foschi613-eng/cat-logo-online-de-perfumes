@@ -344,19 +344,8 @@
       if (p.fixacao) linhas.push("Fixação " + minus(p.fixacao) + (p.projecao ? " e projeção " + minus(p.projecao) : "") + ".");
       return linhas.filter(Boolean).join(" ");
     }
-    /* perfume que serve de referência olfativa para cada Lab 8 do catálogo (tabela da própria marca) */
-    var REFERENCIAS = {
-      "lab8-effervescent-summer": "God of Fire",
-      "lab8-windstorm": "Absolu Aventus (Creed)",
-      "lab8-al-zahabi": "Jubilation 40 (Amouage)",
-      "lab8-vanilla": "Vanilla 28 (Kayali)",
-      "lab8-blue-savana": "Bleu + Sauvage",
-      "lab8-diamant": "Chloé",
-      "lab8-dolce-blue": "Light Blue",
-      "lab8-enigma-perfeito": "Prada Paradoxe",
-      "lab8-la-vita": "La Vie Est Belle",
-      "lab8-solene": "Libre Intense"
-    };
+    /* "Inspirado em…" de cada Lab 8: o mesmo texto da segunda foto da ficha (LOJA.fotos2) */
+    var inspiracao = function (p) { return ((LOJA.fotos2 || {})[p.id] || {}).alt || p.familia; };
     var daMarca = function (re) { return ordenar(PRODUTOS.filter(function (p) { return re.test(limpo(p.marca)) && !p.vendido && p.disponivel !== false; })); };
     var consulta = {};
     var ACOES = {
@@ -490,7 +479,7 @@
           anim: "borrifar",
           texto: "A Lab 8 é uma perfumaria brasileira de deo parfums de 100 ml, com alta concentração de essência. Cada criação é original e parte de uma referência olfativa: um perfume famoso que serve de inspiração para o cheiro.",
           extra: '<ul class="deba-dicas"><li><b>Essencial:</b> a linha clássica, para todo dia e toda ocasião.</li><li><b>Niche:</b> perfumaria de nicho, mais marcante e diferente.</li><li><b>Árabe:</b> densos e quentes, com oud, baunilha e especiarias.</li></ul>' +
-            (l.length ? "<p>No catálogo, com a referência olfativa de cada um:</p>" + cartoes(l, l.map(function (p) { return REFERENCIAS[p.id] ? "Referência olfativa: " + REFERENCIAS[p.id] : p.familia; })) +
+            (l.length ? "<p>No catálogo, com a inspiração de cada um:</p>" + cartoes(l, l.map(inspiracao)) +
               '<p class="deba-aviso">As outras marcas são citadas só como referência olfativa. Não há vínculo, equivalência ou associação com elas.</p>' : ""),
           opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
         }, m));
