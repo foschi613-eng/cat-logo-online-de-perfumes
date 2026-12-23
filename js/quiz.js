@@ -100,7 +100,9 @@
     el.addEventListener("error", function () { el.remove(); Cena.estado(ANIMADA[nome] || "parada"); });
     el.src = src; retrato.appendChild(el);
   }
-  function diz(t, pronto, opc) { Cena.escreve(fala, t, pronto, opc); }
+  /* ritmo do quiz: texto ágil (2 letras a cada 14 ms, pausa curta na pontuação) */
+  var RITMO = { ms: 14, letras: 2, pausa: 3 };
+  function diz(t, pronto, opc) { Cena.escreve(fala, t, pronto, Object.assign({}, RITMO, opc)); }
 
   function pergunta() {
     var q = PERGUNTAS[passo];
@@ -119,7 +121,7 @@
           box.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
           var ultima = passo === PERGUNTAS.length - 1;
           if (ultima) reacao("pensando");
-          diz(q.reage, function () { setTimeout(function () { passo++; passo < PERGUNTAS.length ? pergunta() : calcula(); }, ultima ? 700 : 450); }, { falar: !ultima });
+          diz(q.reage, function () { setTimeout(function () { passo++; passo < PERGUNTAS.length ? pergunta() : calcula(); }, ultima ? 450 : 250); }, { falar: !ultima });
         });
       });
       box.querySelector("button").focus({ preventScroll: true });
@@ -130,7 +132,7 @@
     reacao("borrifar");
     corpo.innerHTML = '<div class="qz-gira"></div>';
     diz("Misturando as notas… ✨", null, { falar: false });
-    setTimeout(resultado, 2200);
+    setTimeout(resultado, 1400);
   }
 
   function resultado() {

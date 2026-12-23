@@ -48,7 +48,8 @@
     if (retratoAtual && retratoAtual.offsetParent) beca(retratoAtual);
   });
 
-  /* Texto letra por letra. pronto() é chamado quando termina. */
+  /* Texto letra por letra. pronto() é chamado quando termina.
+     opc: ms = tempo entre passos; letras = quantas aparecem por passo; pausa = quantas vezes o ms na pontuação */
   var vez = 0, pular = null;
   function escreve(el, html, pronto, opc) {
     opc = opc || {};
@@ -63,15 +64,15 @@
       if (!s) return;
       if (s.charAt(0) === "<" || s.charAt(0) === "&") pedacos.push(s); else Array.from(s).forEach(function (c) { pedacos.push(c); });
     });
-    var n = 0, ms = opc.ms || 24;
-    if (deb && opc.falar !== false) deb.falar(pedacos.length * ms + 250);
+    var n = 0, ms = opc.ms || 24, letras = opc.letras || 1, pausa = opc.pausa || 6;
+    if (deb && opc.falar !== false) deb.falar(pedacos.length * ms / letras + 250);
     pular = fim;
     (function passo() {
       if (id !== vez || pular !== fim) return;
-      n++;
+      n += letras;
       while (n < pedacos.length && pedacos[n - 1].charAt(0) === "<") n++;   // tags aparecem de uma vez
       el.innerHTML = pedacos.slice(0, n).join("");
-      if (n >= pedacos.length) fim(); else setTimeout(passo, /[.!?…,]/.test(pedacos[n - 1]) ? ms * 6 : ms);
+      if (n >= pedacos.length) fim(); else setTimeout(passo, /[.!?…,]/.test(pedacos[n - 1]) ? ms * pausa : ms);
     })();
   }
   /* Tocar na caixa completa o texto que está sendo escrito */
