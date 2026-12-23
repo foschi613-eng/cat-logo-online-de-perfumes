@@ -32,14 +32,15 @@ const LOJA = {
     fim: "2026-12-25"
   },
 
-  /* Banner da linha árabe (vem logo depois da campanha). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
+  /* Banner da linha árabe: ocupa, no carrossel do topo, o lugar do produto indicado em "noLugarDe" (que continua à venda na lista). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
      Para desligar, apague "titulo". */
   linhaArabe: {
     selo: "Linha árabe",
     titulo: "Três desejos? Bastam duas borrifadas.",
     texto: "Al Zahabi, o ouro que chega antes de você. Vanilla, a baunilha que arranca elogios.",
     imagem: "img/cenas/linha-arabe.webp",
-    produtos: ["lab8-al-zahabi", "lab8-vanilla"]
+    produtos: ["lab8-al-zahabi", "lab8-vanilla"],
+    noLugarDe: "antitranspirante-heaven-santal-fig"   // roll-on
   },
 
   /* Fotos com cenário (ingredientes das notas) para o banner do topo, por código do produto. */
