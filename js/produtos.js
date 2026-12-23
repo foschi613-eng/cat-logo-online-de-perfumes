@@ -23,17 +23,34 @@ const LOJA = {
      é igual ou menor que este número. 0 = desligados. Para religar, troque por 2, por exemplo. */
   avisoPoucasUnidades: 0,
 
+  /* Ordem da lista: Lab 8 primeiro, depois os body splashes da Wepink, depois o resto; dentro de cada grupo,
+     os mais vendidos na internet antes. São os códigos dos produtos, na ordem "mais vendidos" das lojas oficiais
+     (lab8oficial.com.br e wepink.com.br, consultadas em 23/12/2026). Quem não está aqui fica no fim do seu grupo.
+     Esgotados continuam depois dos disponíveis, e "Em breve" continua na seção do fim. */
+  maisVendidos: [
+    // Lab 8
+    "lab8-effervescent-summer", "lab8-diamant", "lab8-dolce-blue", "lab8-blue-savana", "lab8-enigma-perfeito",
+    "lab8-la-vita", "lab8-windstorm", "lab8-al-zahabi", "lab8-vanilla", "lab8-solene",
+    // Body splashes Wepink
+    "vf-golden", "obsessed-lovely", "fatal-black-for-her", "obsessed", "heaven-v", "heaven-blue", "celebrate-life",
+    "liberte", "heaven", "perfect-pear", "wonderful", "eternal-sucre", "brave-element", "lauv-green", "vf-aqua", "vf",
+    "liberte-affair", "ever-strong", "lion-blanc", "heaven-pink", "lion-noir",
+    // Perfumes, cremes, kits e desodorantes Wepink
+    "vf-golden-perfume", "fatal-black-for-her-perfume", "body-cream-vf-golden", "kit-vf-golden", "kit-vf-golden-splash-cream",
+    "body-cream-fatal-black-for-her", "liberte-perfume", "kit-fatal-black-for-her", "brave-element-perfume",
+    "antitranspirante-heaven-santal-fig", "lion-blanc-perfume", "obsessed-lovely-perfume", "body-cream-heaven-pink"
+  ],
+
   /* Campanha do banner do topo: terceiro slide (depois da Lab 8 e da linha árabe), aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
   campanha: {
     selo: "Especial de Natal",
     titulo: "Presente que perfuma o Natal inteiro",
     texto: "Body splashes e kits originais com preço de Natal. Poucas unidades: escolha o seu antes que acabe.",
     botao: "Escolher meu presente",
-    fim: "2026-12-25",
-    semSlide: ["vf"]                      // já aparecem neste banner: ficam sem slide próprio enquanto a campanha durar
+    fim: "2026-12-25"
   },
 
-  /* Banner "Novidade Lab 8": um só para a marca (com ele ligado, os Lab 8 não ganham banner individual no topo).
+  /* Banner "Novidade Lab 8": um só para a marca.
      O botão filtra o catálogo por "busca"; "produtos" são os frascos da foto. Para desligar, apague "titulo". */
   novidadeLab8: {
     selo: "Novidade no catálogo",
@@ -45,16 +62,31 @@ const LOJA = {
     produtos: ["lab8-al-zahabi", "lab8-effervescent-summer", "lab8-vanilla"]
   },
 
-  /* Banner da linha árabe: segundo slide do topo; o produto indicado em "noLugarDe" sai do carrossel (e continua à venda na lista). "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
+  /* Banner da linha árabe: segundo slide do topo. "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
      Para desligar, apague "titulo". */
   linhaArabe: {
     selo: "Linha árabe",
     titulo: "Três desejos? Bastam duas borrifadas.",
     texto: "Al Zahabi, o ouro que chega antes de você. Vanilla, a baunilha que arranca elogios.",
     imagem: "img/cenas/linha-arabe.webp",
-    produtos: ["lab8-al-zahabi", "lab8-vanilla"],
-    noLugarDe: "antitranspirante-heaven-santal-fig"   // roll-on
+    produtos: ["lab8-al-zahabi", "lab8-vanilla"]
   },
+
+  /* Banner "Novidade Fatal Black For Her": quarto slide do topo (depois do Natal), um só para os três produtos e sem preço.
+     O botão filtra o catálogo por "busca". Para desligar, apague "titulo". */
+  novidadeFatalBlack: {
+    selo: "Novidade",
+    titulo: "Fatal Black For\u00a0Her",
+    texto: "Flores brancas, rosa e um fundo doce de baunilha que não passa despercebido. Para mulheres memoráveis.",
+    botao: "Ver produtos",
+    busca: "Fatal Black",
+    imagem: "img/cenas/fatal-black.webp",
+    produtos: ["fatal-black-for-her-perfume", "body-cream-fatal-black-for-her", "fatal-black-for-her"]
+  },
+
+  /* Produtos com banner próprio no topo, por código e nesta ordem (vêm depois dos banners acima).
+     Produto que não está aqui NÃO ganha banner, mesmo disponível ou em promoção. */
+  produtosNoTopo: ["kit-vf-golden-splash-cream"],
 
   /* Chamada própria no banner do topo, por código do produto (sem ela, o banner usa o nome e a frase da planilha). */
   chamadas: {
