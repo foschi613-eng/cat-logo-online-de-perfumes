@@ -19,6 +19,10 @@ const LOJA = {
   instagram: "",                          // sem @. Ex.: "minhaloja"
   cidade: "Lins · SP",                             // Ex.: "Araçatuba · SP"
 
+  /* Avisos de poucas unidades ("Últimas unidades", "Só 1 unidade"): aparecem quando a Quantidade da planilha
+     é igual ou menor que este número. 0 = desligados. Para religar, troque por 2, por exemplo. */
+  avisoPoucasUnidades: 0,
+
   /* Campanha do banner do topo: primeiro slide, aparece até o dia "fim" (inclusive). Para desligar, apague "titulo". */
   campanha: {
     selo: "Especial de Natal",
