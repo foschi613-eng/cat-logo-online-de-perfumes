@@ -310,6 +310,8 @@
       const ehPromo = p.promo && p.precoDe;
       const desc = pctDesc(p);
       const cena = cenas[p.id];
+      const ch = (LOJA.chamadas || {})[p.id] || {};
+      const titulo = ch.titulo || p.nome, frase = ch.texto || p.frase;
       // escassez real: a quantidade vem da planilha
       const resta = poucas(p) ? `<span class="dq-resta">${p.quantidade === 1 ? "Só 1 unidade" : `Últimas ${p.quantidade} unidades`}</span>` : "";
       const foto = cena
@@ -318,9 +320,9 @@
       return `<a class="dq-slide${ehPromo ? " promo" : ""}${cena ? " com-cena" : ""}" href="#${esc(p.id)}" style="--cor:${esc(p.cor || "#c9a96e")}" role="group" aria-roledescription="banner" aria-label="${esc(p.nome)}">
   <span class="dq-texto">
     <em class="dq-etiqueta">${ehPromo ? (desc > 0 ? `Promoção · ${desc}% off` : "Promoção") : "Pronta entrega"}</em>
-    <small>${esc([p.marca, p.tipo].filter(Boolean).join(" · "))}</small>
-    <strong${p.nome.length > 28 ? ' class="longo"' : ""}>${esc(p.nome)}</strong>
-    ${p.frase ? `<span class="dq-frase">${esc(p.frase)}</span>` : ""}
+    <small>${esc(ch.sobre || [p.marca, p.tipo].filter(Boolean).join(" · "))}</small>
+    <strong${titulo.length > 28 && !ch.titulo ? ' class="longo"' : ""}>${esc(titulo)}</strong>
+    ${frase ? `<span class="dq-frase${ch.texto ? " inteira" : ""}">${esc(frase)}</span>` : ""}
     <span class="dq-preco">${preco(p)}</span>
     ${resta}
     <span class="dq-cta">${ehPromo ? "Garantir o meu" : "Ver produto"}</span>

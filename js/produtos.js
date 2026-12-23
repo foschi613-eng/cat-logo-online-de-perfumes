@@ -56,6 +56,15 @@ const LOJA = {
     noLugarDe: "antitranspirante-heaven-santal-fig"   // roll-on
   },
 
+  /* Chamada própria no banner do topo, por código do produto (sem ela, o banner usa o nome e a frase da planilha). */
+  chamadas: {
+    "kit-vf-golden-splash-cream": {
+      sobre: "Kit VF Golden · Body Splash + Body Cream",
+      titulo: "Dobre o poder do seu perfume.",
+      texto: "Primeiro o hidratante, depois o body splash: a mesma fragrância em duas camadas, para intensificar o aroma e fazer ele durar mais na pele."
+    }
+  },
+
   /* Fotos com cenário (ingredientes das notas) para o banner do topo, por código do produto. */
   cenas: {
     "vf": "img/cenas/vf.webp",
