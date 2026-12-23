@@ -279,26 +279,26 @@
   function destaques() {
     const disp = PRODUTOS.map((p, i) => [p, i]).filter(([p]) => p.imagem && !p.emBreve && !p.vendido && p.disponivel !== false);
     const promo = disp.filter(([p]) => p.promo && p.precoDe);
-    const resto = disp.filter(([p]) => !(p.promo && p.precoDe));
-    /* Linha árabe: tira um produto do carrossel (LOJA.linhaArabe.noLugarDe) */
+    /* Linha árabe */
     const a = LOJA.linhaArabe || {};
     const daLinha = (a.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && !p.vendido && p.disponivel !== false);
     const temArabe = !!(a.titulo && a.imagem && daLinha.length);
-    /* Novidade Lab 8: um banner só para a marca; com ele ligado, os Lab 8 não ganham slide individual */
+    /* Novidade Lab 8: um banner só para a marca */
     const nv = LOJA.novidadeLab8 || {};
     const ehLab8 = (p) => /^lab ?8/i.test(p.marca || "");
     const novos = PRODUTOS.filter((p) => ehLab8(p) && emEstoque(p));
     const naFoto = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
     const temNovidade = !!(nv.titulo && nv.imagem && novos.length);
-    /* Campanha: os produtos de "semSlide" já aparecem no banner dela e não ganham slide individual */
+    /* Novidade Fatal Black For Her: um banner só para a linha */
+    const fb = LOJA.novidadeFatalBlack || {};
+    const daFatal = (fb.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
+    const temFatal = !!(fb.titulo && fb.imagem && daFatal.length);
+    /* Campanha */
     const c = LOJA.campanha || {};
     const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
     const temCampanha = !!(c.titulo && (!fim || hoje <= fim) && disp.length);
-    const semSlide = temCampanha ? c.semSlide || [] : [];
-    const fila = [...promo, ...resto].filter(([p]) => !(temNovidade && ehLab8(p)) && !semSlide.includes(p.id));
-    const vaga = fila.findIndex(([p]) => p.id === a.noLugarDe);
-    if (temArabe && vaga >= 0) fila.splice(vaga, 1);
-    const lista = fila.slice(0, 12);
+    /* Nenhum produto ganha banner sozinho: só os escolhidos em LOJA.produtosNoTopo, na ordem da lista */
+    const lista = (LOJA.produtosNoTopo || []).map((id) => disp.find(([p]) => p.id === id)).filter(Boolean);
     const preco = (p) => {
       const pr = (p.tamanhos || []).map((t) => t.preco).filter((n) => typeof n === "number");
       return pr.length ? `${p.precoDe ? `<s>${brl.format(p.precoDe)}</s> ` : ""}<b>${brl.format(Math.min(...pr))}</b>` : "";
@@ -328,7 +328,20 @@
   ${foto}
 </a>`;
     });
-    /* Ordem do topo (Bruno, 23/12/2026): Lab 8, linha árabe, Natal e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Ordem do topo (Bruno, 23/12/2026): Lab 8, linha árabe, Natal, Fatal Black For Her e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Slide "Novidade Fatal Black For Her": os três produtos juntos, sem preço; o botão filtra o catálogo pela linha. Some quando todos esgotarem */
+    if (temFatal) {
+      const situacao = daFatal.every((p) => p.emBreve) ? " · Em breve" : daFatal.some((p) => p.emBreve) ? "" : " · Pronta entrega";
+      slidesHtml.unshift(`<a class="dq-slide com-cena fatal" href="#catalogo" data-busca="${esc(fb.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc((fb.selo || "Novidade") + ": " + fb.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${esc(fb.selo || "Novidade")}${situacao}</em>
+    <strong>${esc(fb.titulo)}</strong>
+    ${fb.texto ? `<span class="dq-frase">${esc(fb.texto)}</span>` : ""}
+    <span class="dq-cta">${esc(fb.botao || "Ver produtos")}</span>
+  </span>
+  <span class="dq-palco cena"><img src="${esc(fb.imagem)}" alt="Perfume, body cream e body splash Fatal Black For Her, da Wepink, entre flores brancas" decoding="async"></span>
+</a>`);
+    }
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
     if (temCampanha) {
       const maior = Math.max(0, ...promo.map(([p]) => pctDesc(p)));
