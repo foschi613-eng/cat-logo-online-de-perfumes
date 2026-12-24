@@ -145,6 +145,33 @@
 .deba.ativa .deba-deb { transform: none; }
 .deba-deb:focus-visible { outline: 2px solid #8c6d36; outline-offset: -4px; }
 
+/* minimizar a Béca e chamar de volta */
+.deba-min, .deba-volta { position: absolute; padding: 0; background: #fff; border: 1px solid #d8c7a8; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.deba-min {
+  right: calc(var(--h) * var(--min-x, .56));
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  color: #8c6d36;
+  box-shadow: 0 3px 8px rgba(70, 52, 28, .18);
+}
+.deba-min::after { content: ""; position: absolute; inset: -9px -5px -9px -13px; }      /* área de toque maior que o desenho */
+.deba-min svg { display: block; width: 18px; height: 18px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.deba.ativa { --min-x: .8; }
+.deba-volta {
+  right: 8px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 58px;
+  height: 58px;
+  background: #fdeef2 url("../beca/parada.webp") -5px 3px / 74px auto no-repeat;
+  border: 2px solid #b08f55;
+  box-shadow: 0 5px 14px rgba(70, 52, 28, .24);
+}
+.deba-min:focus-visible, .deba-volta:focus-visible { outline: 2px solid #8c6d36; outline-offset: 2px; }
+@media (hover: hover) { .deba-min:hover { background: #f7efe0; } .deba-volta:hover { border-color: #8c6d36; } }
+.deba.saindo .deba-deb, .deba.mini .deba-deb { pointer-events: none; }
+.deba.mini .deba-deb { visibility: hidden; }
+
 .deba-balao {
   position: relative;
   box-sizing: border-box;
@@ -390,7 +417,7 @@
 }
 
 @media (min-width: 720px) {
-  .deba { --h: 206px; right: 14px; }
+  .deba { --h: 206px; --min-x: .8; right: 14px; }
   .deba-deb { transform: none; }
   .deba-balao { width: 370px; }
 }

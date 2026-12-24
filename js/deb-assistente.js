@@ -44,13 +44,16 @@
         '<span class="deba-rabo" aria-hidden="true"><i></i><i></i></span>' +
       '</section>' +
       '<div class="deba-reacao" aria-hidden="true" hidden><span></span></div>' +
-      '<div class="deba-deb" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir a assistente virtual ' + NOME + '"></div>';
+      '<div class="deba-deb" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir a assistente virtual ' + NOME + '"></div>' +
+      '<button type="button" class="deba-min" aria-label="Minimizar a ' + NOME + '" title="Minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>' +
+      '<button type="button" class="deba-volta" aria-label="Chamar a ' + NOME + ' de volta" title="Chamar a ' + NOME + '" hidden></button>';
     document.body.appendChild(raiz);
 
     var q = function (s) { return raiz.querySelector(s); };
     var balao = q(".deba-balao"), conteudo = q(".deba-conteudo"), elVoce = q(".deba-voce"), elDica = q(".deba-dica-topo");
     var elTexto = q(".deba-texto"), elPontos = q(".deba-pontos"), elExtra = q(".deba-extra"), elOpcoes = q(".deba-opcoes");
     var form = q(".deba-form"), campo = form.querySelector("input"), elReacao = q(".deba-reacao"), elDeb = q(".deba-deb");
+    var elMin = q(".deba-min"), elVolta = q(".deba-volta");
     var deb = window.Deb.criar(elDeb);
 
     /* ---------- produtos ---------- */
@@ -594,6 +597,7 @@
     /* ---------- abrir, fechar e convite ---------- */
     function visto() { try { sessionStorage.setItem("deb-visto", "1"); } catch (e) {} }
     function abrir() {
+      if (mini) return;
       visto();
       if (estado === "aberta") return;
       if (!iniciou || estado === "convite") { iniciou = true; ACOES.inicio(); }
@@ -609,7 +613,7 @@
       deb.estado("parada");
     }
     function convidar() {
-      if (estado !== "fechada") return;
+      if (estado !== "fechada" || mini) return;
       visto();
       var id = ++vez;
       estado = "convite";
@@ -619,6 +623,55 @@
       deb.estado("obrigada");   // cumprimento: a reverência
       escreve("Oi! Eu sou a " + NOME + " 💕 Seja bem-vinda(o) ao Cantinho da " + NOME + "! Posso ajudar?", id);
     }
+
+    /* ---------- minimizar: ela dá tchau, rola para baixo da tela e fica só o botãozinho com o rosto ---------- */
+    var mini = false;                     // true desde o toque em minimizar até ela voltar por inteiro
+    function lembrarMini(sim) { try { sim ? sessionStorage.setItem("deb-mini", "1") : sessionStorage.removeItem("deb-mini"); } catch (e) {} }
+    function animar(el, quadros, ms, atraso) {      // resolve no fim; sem animação se o aparelho pede menos movimento
+      if (calmo || !el.animate) return Promise.resolve();
+      return new Promise(function (ok) {
+        var a = el.animate(quadros, { duration: ms, delay: atraso || 0, fill: "both" });
+        a.onfinish = function () { ok(); setTimeout(function () { a.cancel(); }, 0); };
+      });
+    }
+    function guardada() {                 // estado final de quem está minimizada
+      raiz.classList.remove("saindo"); raiz.classList.add("mini");
+      elVolta.hidden = false; deb.pausar(true);
+    }
+    function minimizar() {
+      if (mini) return;
+      visto(); fechar(); mini = true; lembrarMini(true);
+      var comFoco = document.activeElement === elMin;
+      elMin.hidden = true; raiz.classList.add("saindo");
+      if (!calmo) deb.estado("ola");
+      animar(deb.elemento, [
+        { transform: "none", easing: "ease-out" },
+        { transform: "translate(0, -7%) rotate(6deg)", offset: .2, easing: "ease-in" },
+        { transform: "translate(-6%, 22%) rotate(-100deg)", offset: .55, easing: "linear" },
+        { transform: "translate(-10%, 105%) rotate(-330deg)" }
+      ], 1000, 850).then(function () {
+        guardada();
+        if (comFoco) elVolta.focus({ preventScroll: true });
+        animar(elVolta, [{ transform: "translateY(80px) scale(.5)", easing: "cubic-bezier(.3, 1.4, .5, 1)" }, { transform: "none" }], 350);
+      });
+    }
+    function voltar() {
+      if (!raiz.classList.contains("mini") || elVolta.hidden) return;
+      var comFoco = document.activeElement === elVolta;
+      lembrarMini(false);
+      elVolta.hidden = true; raiz.classList.remove("mini"); raiz.classList.add("saindo");
+      deb.pausar(false); deb.estado("ola");
+      animar(deb.elemento, [
+        { transform: "translate(-10%, 105%) rotate(-330deg)", easing: "ease-out" },
+        { transform: "translate(0, -8%) rotate(8deg)", offset: .7, easing: "ease-in-out" },
+        { transform: "none" }
+      ], 850).then(function () {
+        raiz.classList.remove("saindo"); mini = false; elMin.hidden = false;
+        if (comFoco) elDeb.focus({ preventScroll: true });
+      });
+    }
+    elMin.addEventListener("click", minimizar);
+    elVolta.addEventListener("click", voltar);
 
     elDeb.addEventListener("click", function () { estado === "aberta" ? fechar() : abrir(); });
     elDeb.addEventListener("keydown", function (e) {
@@ -651,10 +704,13 @@
     // quem chega pelo cartão de visita (ou pelo quiz) já foi recebido pela Béca lá: aqui ela só cumprimenta, sem abrir o balão
     if (/\/cartao\.html/.test(document.referrer || "")) { jaViu = true; visto(); }
     // ao entrar no site, só um balãozinho de boas-vindas (uma vez por visita); a janela completa abre quando a pessoa toca na Béca ou no balãozinho
-    if (!jaViu && opc.convite !== false) setTimeout(convidar, opc.esperaConvite || 1500);
-    else setTimeout(function () { if (estado === "fechada") deb.estado("obrigada"); }, 1500);   // ao abrir o site, cumprimenta com a reverência
+    var eraMini = false;
+    try { eraMini = sessionStorage.getItem("deb-mini") === "1"; } catch (e) {}
+    if (eraMini) { mini = true; elMin.hidden = true; guardada(); }      // continua minimizada na mesma visita
+    else if (!jaViu && opc.convite !== false) setTimeout(convidar, opc.esperaConvite || 1500);
+    else setTimeout(function () { if (estado === "fechada" && !mini) deb.estado("obrigada"); }, 1500);   // ao abrir o site, cumprimenta com a reverência
 
-    return { deb: deb, abrir: abrir, fechar: fechar, convidar: convidar, dizer: dizer, reagir: reagir, executar: executar, responder: responder, cartoes: cartoes, botaoWhats: botaoWhats };
+    return { deb: deb, abrir: abrir, fechar: fechar, minimizar: minimizar, voltar: voltar, convidar: convidar, dizer: dizer, reagir: reagir, executar: executar, responder: responder, cartoes: cartoes, botaoWhats: botaoWhats };
   }
 
   window.DebAssistente = { iniciar: iniciar };

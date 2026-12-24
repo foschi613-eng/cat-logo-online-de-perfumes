@@ -381,6 +381,7 @@
   let T = 0, tAnt = 0, angAnt = 0, piscaEm = 1.5, piscaT = -1, alvoX = 0, alvoY = 0, toque = -1e9, falaT = 0;
   function quadro(agora) {
     if (!vivo) return;
+    if (pausado) { laco = false; return; }      // minimizada: não gasta bateria desenhando
     const ocupado = seq || falando || falaT > 0 || confs.length || nevoas.length || trocaT < 0.4 || agora - toque < 1500;
     if (perdido || (!ocupado && tAnt && agora - tAnt < 31)) { requestAnimationFrame(quadro); return; }   // parada: ~30 quadros/s
     const dt = Math.min(0.05, tAnt ? (agora - tAnt) / 1000 : 0.016); tAnt = agora; T += dt;
@@ -480,7 +481,7 @@
     for (const k in RIG.bracos) LAY[k] = RIG.bracos[k];
     for (const k in (RIG.pares || {})) { const q = RIG.pares[k]; LAY[k] = q; if (q.maos) LAY[q.maos] = q; }
     for (const l of ['esq', 'dir']) LAY['manga_' + l] = RIG.mangas[l];
-    comeca(); okPronto(true);
+    comeca(); pronta = true; okPronto(true);
   }).catch(() => { raiz.classList.add('deb--sem-rig'); okPronto(false); });
   function comeca() {
     const A = RIG.ancoras;
@@ -499,14 +500,18 @@
     geraFX();
     ajusta();
     if (window.ResizeObserver) new ResizeObserver(ajusta).observe(cv); else addEventListener('resize', ajusta);
-    requestAnimationFrame(quadro);
+    laco = true; requestAnimationFrame(quadro);
+  }
+  function pausar(sim) {
+    pausado = !!sim;
+    if (!pausado && RIG && !laco && pronta) { laco = true; tAnt = 0; requestAnimationFrame(quadro); }
   }
 
   // ---------------- API (a mesma da assistente antiga) ----------------
   const MAPA = { ola: 'ola', acenar: 'acenar', animada: 'empolgada', obrigada: 'agradecer', borrifar: 'borrifar', pensando: 'pensando' };
   const ouvintes = [];
   let pintou = false, proxBorrifo = 14;
-  let estadoAtual = '', falando = false, vivo = true, perdido = false, trocaT = 1, Sv = PADRAO, Sult = PADRAO, vezFala = 0;
+  let estadoAtual = '', falando = false, vivo = true, pausado = false, laco = false, pronta = false, perdido = false, trocaT = 1, Sv = PADRAO, Sult = PADRAO, vezFala = 0;
   function muda(nome) {
     if (nome !== 'falando' && !MAPA[nome]) nome = 'parada';
     if (estadoAtual) raiz.classList.remove('deb--' + estadoAtual);
@@ -522,7 +527,7 @@
   }
   muda(opc.estado || 'parada');
   return {
-    elemento: raiz, estado: muda, falar, pronto,
+    elemento: raiz, estado: muda, falar, pausar, pronto,
     aoMudar: f => { ouvintes.push(f); },
     destruir: () => { vivo = false; raiz.remove(); }
   };
