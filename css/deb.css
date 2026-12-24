@@ -148,16 +148,17 @@
 /* minimizar a Béca e chamar de volta */
 .deba-min, .deba-volta { position: absolute; padding: 0; background: #fff; border: 1px solid #d8c7a8; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .deba-min {
-  right: calc(var(--h) * var(--min-x, .56));
-  bottom: 10px;
+  right: 2px;                                     /* canto superior direito da Béca; acompanha o tamanho dela */
+  bottom: calc(var(--h) * var(--min-y, .72) - 32px);
+  transition: bottom .3s;
   width: 30px;
   height: 30px;
   color: #8c6d36;
   box-shadow: 0 3px 8px rgba(70, 52, 28, .18);
 }
-.deba-min::after { content: ""; position: absolute; inset: -9px -5px -9px -13px; }      /* área de toque maior que o desenho */
+.deba-min::after { content: ""; position: absolute; inset: -9px -4px -7px -7px; }      /* área de toque maior que o desenho */
 .deba-min svg { display: block; width: 18px; height: 18px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.deba.ativa { --min-x: .8; }
+.deba.ativa { --min-y: 1; }
 .deba-volta {
   right: 8px;
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
@@ -417,7 +418,7 @@
 }
 
 @media (min-width: 720px) {
-  .deba { --h: 206px; --min-x: .8; right: 14px; }
+  .deba { --h: 206px; --min-y: 1; right: 14px; }
   .deba-deb { transform: none; }
   .deba-balao { width: 370px; }
 }
