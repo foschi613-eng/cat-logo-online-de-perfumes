@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=32");
+@import url("tema.css?v=33");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -435,7 +435,7 @@ section.breve[hidden], .grade[hidden] { display: none; }
 @media (min-width: 560px) { .dq-slide { padding-left: 64px; } }
 @media (min-width: 560px) and (max-width: 899px) { .dq-slide.arabe strong, .dq-slide.lab8 strong, .dq-slide.fatal strong, .dq-slide.campanha.com-cena strong { font-size: clamp(1.9rem, 6.2vw, 3.2rem); } }
 @media (min-width: 560px) and (max-width: 899px) {
-  /* Natal no tablet: a arte inteira, com os três produtos à vista */
+  /* Natal no tablet: a arte inteira, com os produtos à vista */
   .dq-slide.campanha.com-cena { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
   .dq-slide.campanha .dq-palco.cena img { object-fit: contain; -webkit-mask-image: none; mask-image: none; }
 }

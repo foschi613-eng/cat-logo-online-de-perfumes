@@ -47,12 +47,12 @@ const LOJA = {
   campanha: {
     selo: "Especial de Natal",
     titulo: "Presente que perfuma o Natal inteiro",
-    texto: "Body splashes e kits originais com preço de Natal. Poucas unidades: escolha o seu antes que acabe.",
+    texto: "Body splash e roll-on originais com preço de Natal. Poucas unidades: escolha o seu antes que acabe.",
     botao: "Escolher meu presente",
     fim: "2026-12-25",
-    imagem: "img/cenas/natal.webp",             // celular e tablet
-    imagemLarga: "img/cenas/natal-largo.webp",  // computador: ocupa o banner inteiro, atrás do texto
-    produtos: ["vf", "kit-vf-golden-splash-cream", "antitranspirante-heaven-santal-fig"]  // os da foto; se todos esgotarem, voltam as fotos das promoções
+    imagem: "img/cenas/natal-vf-rollon.webp",             // celular e tablet
+    imagemLarga: "img/cenas/natal-vf-rollon-largo.webp",  // computador: ocupa o banner inteiro, atrás do texto
+    produtos: ["vf", "antitranspirante-heaven-santal-fig"]  // os da foto; se todos esgotarem, voltam as fotos das promoções
   },
 
   /* Banner "Novidade Lab 8": um só para a marca.
