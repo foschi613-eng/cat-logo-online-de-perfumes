@@ -624,7 +624,7 @@
       escreve("Oi! Eu sou a " + NOME + " 💕 Seja bem-vinda(o) ao Cantinho da " + NOME + "! Posso ajudar?", id);
     }
 
-    /* ---------- minimizar: ela dá tchau, rola para baixo da tela e fica só o botãozinho com o rosto ---------- */
+    /* ---------- minimizar: ela dá tchau, desce reto para baixo da tela e fica só o botãozinho com o rosto ---------- */
     var mini = false;                     // true desde o toque em minimizar até ela voltar por inteiro
     function lembrarMini(sim) { try { sim ? sessionStorage.setItem("deb-mini", "1") : sessionStorage.removeItem("deb-mini"); } catch (e) {} }
     function animar(el, quadros, ms, atraso) {      // resolve no fim; sem animação se o aparelho pede menos movimento
@@ -645,11 +645,9 @@
       elMin.hidden = true; raiz.classList.add("saindo");
       if (!calmo) deb.estado("ola");
       animar(deb.elemento, [
-        { transform: "none", easing: "ease-out" },
-        { transform: "translate(0, -7%) rotate(6deg)", offset: .2, easing: "ease-in" },
-        { transform: "translate(-6%, 22%) rotate(-100deg)", offset: .55, easing: "linear" },
-        { transform: "translate(-10%, 105%) rotate(-330deg)" }
-      ], 1000, 850).then(function () {
+        { transform: "none", easing: "ease-in-out" },
+        { transform: "translateY(75%)" }
+      ], 700, 850).then(function () {
         guardada();
         if (comFoco) elVolta.focus({ preventScroll: true });
         animar(elVolta, [{ transform: "translateY(80px) scale(.5)", easing: "cubic-bezier(.3, 1.4, .5, 1)" }, { transform: "none" }], 350);
@@ -662,10 +660,9 @@
       elVolta.hidden = true; raiz.classList.remove("mini"); raiz.classList.add("saindo");
       deb.pausar(false); deb.estado("ola");
       animar(deb.elemento, [
-        { transform: "translate(-10%, 105%) rotate(-330deg)", easing: "ease-out" },
-        { transform: "translate(0, -8%) rotate(8deg)", offset: .7, easing: "ease-in-out" },
+        { transform: "translateY(75%)", easing: "ease-out" },
         { transform: "none" }
-      ], 850).then(function () {
+      ], 600).then(function () {
         raiz.classList.remove("saindo"); mini = false; elMin.hidden = false;
         if (comFoco) elDeb.focus({ preventScroll: true });
       });
