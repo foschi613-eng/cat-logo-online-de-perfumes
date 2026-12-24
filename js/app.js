@@ -354,7 +354,7 @@
         .map(([p]) => `<img src="${esc(p.imagem)}" alt="" decoding="async">`).join("");
       const comArte = !!c.imagem && (!(c.produtos || []).length || c.produtos.some((id) => disp.some(([p]) => p.id === id)));
       const palco = comArte
-        ? `<picture class="dq-palco cena">${c.imagemLarga ? `<source media="(min-width: 900px)" srcset="${esc(c.imagemLarga)}">` : ""}<img src="${esc(c.imagem)}" alt="Body splash VF, body splash e body cream VF Golden e roll-on Heaven Santal &amp; Fig, da Wepink, em cenário de Natal" decoding="async"></picture>`
+        ? `<picture class="dq-palco cena">${c.imagemLarga ? `<source media="(min-width: 900px)" srcset="${esc(c.imagemLarga)}">` : ""}<img src="${esc(c.imagem)}" alt="Body splash VF e roll-on Heaven Santal &amp; Fig, da Wepink, em cenário de Natal" decoding="async"></picture>`
         : `<span class="dq-palco trio">${fotos}</span>`;
       slidesHtml.unshift(`<a class="dq-slide campanha${comArte ? " com-cena" : ""}" href="#catalogo" role="group" aria-roledescription="banner" aria-label="${esc(c.titulo)}">
   <span class="dq-texto">
