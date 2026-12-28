@@ -522,6 +522,55 @@
     }, { passive: true });
   }
 
+  /* ---------- Compartilhar: abre o menu do próprio aparelho (WhatsApp, Instagram, o que houver) ---------- */
+  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const nomeCompleto = (p) => (!p.tipo || semAcento(p.nome).includes(semAcento(p.tipo).split(" ")[0]) ? p.nome : `${p.tipo} ${p.nome}`);
+  // p/<código>.html mostra a foto do produto na prévia do link e leva para a ficha; produto novo ainda sem página usa ./#código
+  const linkProduto = (p) =>
+    new URL(typeof PAGINAS_PRODUTO !== "undefined" && PAGINAS_PRODUTO.includes(p.id) ? `p/${p.id}.html` : `./#${p.id}`, location.href.split("#")[0]).href;
+  let fotoPronta = null;   // { id, arquivo }: preparada ao abrir a ficha, porque o menu tem que abrir no mesmo toque
+  function preparaFoto(p) {
+    fotoPronta = null;
+    // no iPhone vai só o link (a prévia já traz a foto): junto com um arquivo, alguns apps descartam o texto e o link
+    if (iOS || !p.imagem || !navigator.canShare) return;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      const c = document.createElement("canvas"), t = (c.width = c.height = 1080), x = c.getContext("2d");
+      const f = Math.min(t / img.naturalWidth, t / img.naturalHeight), w = img.naturalWidth * f, h = img.naturalHeight * f;
+      x.fillStyle = "#fff"; x.fillRect(0, 0, t, t);
+      x.drawImage(img, (t - w) / 2, (t - h) / 2, w, h);
+      c.toBlob((b) => {   // JPEG: o WhatsApp trata .webp como figurinha
+        if (!b || $("#ficha-corpo").dataset.id !== p.id) return;
+        const arquivo = new File([b], `${p.id}.jpg`, { type: "image/jpeg" });
+        if (navigator.canShare({ files: [arquivo] })) fotoPronta = { id: p.id, arquivo };
+      }, "image/jpeg", 0.9);
+    };
+    img.src = p.imagem;
+  }
+  async function compartilhar(p, botao) {
+    const link = linkProduto(p), nome = nomeCompleto(p) + (p.marca ? ` (${p.marca})` : "");
+    const texto = `Olha o que eu vi no ${LOJA.nome}: ${nome} 💕`;
+    if (navigator.share) {
+      const comFoto = fotoPronta && fotoPronta.id === p.id;
+      try {
+        await navigator.share(comFoto ? { files: [fotoPronta.arquivo], title: nome, text: `${texto}\n${link}` } : { title: nome, text: texto, url: link });
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;   // a pessoa fechou o menu
+      }
+    }
+    // sem menu de compartilhar (alguns computadores e navegadores dentro de apps): copia o link
+    const rotulo = botao.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(`${texto}\n${link}`);
+      rotulo.textContent = "Link copiado";
+      setTimeout(() => { rotulo.textContent = "Compartilhar"; }, 2500);
+    } catch (e) {
+      window.prompt("Copie o link do produto:", link);
+    }
+  }
+
   function abrir(id) {
     const i = PRODUTOS.findIndex((p) => p.id === id);
     if (i < 0) return fechar();
@@ -546,12 +595,14 @@
     const camp = LOJA.campanha || {};
     const natal = !!camp.titulo && (!camp.fim || new Date().toISOString().slice(0, 10) <= camp.fim);
 
+    $("#ficha-corpo").dataset.id = p.id;
     $("#ficha-corpo").innerHTML = `
 <div class="ficha-arte${classeArte(p)}" style="--cor:${esc(p.cor || "#c9a96e")}">${selo(p)}${seloLanca(p)}${foto2(p) ? galeria(p, i) : arte(p, i, "m")}</div>
 <div class="ficha-texto">
   <p class="cartao-marca">${[p.marca, p.tipo].filter(Boolean).map(esc).join(" · ")}</p>
   <h2 id="ficha-nome">${esc(p.nome)}</h2>
   <p class="cartao-meta">${[p.concentracao, p.familia, p.genero].filter(Boolean).map(esc).join(" · ")}</p>
+  <button type="button" class="btn-compartilhar" id="compartilhar">${SVG('<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>')}<span aria-live="polite">Compartilhar</span></button>
   ${p.frase ? `<p class="ficha-frase">${esc(p.frase)}</p>` : ""}
   <p class="ficha-descricao">${esc(p.descricao)}</p>
   ${perfil(p)}
@@ -579,6 +630,8 @@
   ${vende ? `<p class="ficha-confianca"><span>✓ Produto original</span><span>✓ Pix ou dinheiro</span><span>✓ Entrega combinada com a Débora</span></p>` : ""}
 </div>`;
     ligaGaleria();
+    preparaFoto(p);
+    $("#compartilhar").addEventListener("click", (e) => compartilhar(p, e.currentTarget));
     if (!ficha.open) ficha.showModal();
     ficha.scrollTop = 0;
   }

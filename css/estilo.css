@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=33");
+@import url("tema.css?v=34");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -235,6 +235,11 @@ section.breve[hidden], .grade[hidden] { display: none; }
   font-size: 1rem; font-weight: 600; letter-spacing: .02em; text-transform: none;
 }
 .btn-pedir:hover { background: var(--zap-escuro); }
+.btn-compartilhar { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+  font: 500 .95rem var(--sans); color: var(--tinta); background: var(--branco); border: 1px solid var(--borda-opcao); }
+.btn-compartilhar svg { width: 18px; height: 18px; flex: none; color: var(--ouro); }
+.btn-compartilhar:active { background: var(--ouro-fundo); }
+@media (hover: hover) { .btn-compartilhar:hover { border-color: var(--ouro); background: var(--ouro-fundo); } }
 .ficha-resta { margin-top: 18px; font-size: .9rem; font-weight: 600; color: var(--promo); }
 .ficha-presente { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--ouro-fundo); border: 1px solid var(--borda-int); font-size: .9rem; color: var(--ouro-escuro); }
 .ficha-confianca { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 12px; font-size: .8rem; color: var(--tinta-suave); }
