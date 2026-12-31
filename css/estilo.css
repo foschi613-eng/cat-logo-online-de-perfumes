@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=40");
+@import url("tema.css?v=41");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -442,6 +442,12 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .dq-slide.codigo8 small { color: #d8c8a4; }
 .dq-slide.codigo8 .dq-frase { color: #fff; font-style: normal; font-size: 1.7rem; }
 .dq-slide.codigo8 .dq-cta { color: #1a1206; background: linear-gradient(135deg, #f3d993, #c9983f); }
+/* Cherry: mesmo modelo do Código 8, nas cores do rótulo */
+.dq-slide.cherry { background: #10020a; }
+.dq-slide.cherry .dq-etiqueta { color: #fff; background: #a3123a; border-color: #a3123a; }
+.dq-slide.cherry strong { color: #ffc2cd; }
+.dq-slide.cherry small { color: #eab9c3; }
+.dq-slide.cherry .dq-cta { color: #fff; background: linear-gradient(135deg, #c81e4a, #8c0f30); }
 @media (min-width: 560px) and (max-width: 899px) { .dq-slide.querido.codigo8 strong { font-size: clamp(1.6rem, 4.6vw, 2.5rem); } }
 @media (min-width: 900px) { .dq-slide.querido.codigo8:not(.fatal) strong { font-size: clamp(1.9rem, 3.3vw, 3.7rem); } .dq-slide.querido.codigo8 .dq-frase { font-size: 2.1rem; } }
 /* linha árabe: berinjela e dourado dos rótulos, grafismo de estrelas de oito pontas */
