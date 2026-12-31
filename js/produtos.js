@@ -73,12 +73,13 @@ const LOJA = {
      O botão filtra o catálogo por "busca"; "produtos" são os frascos da foto. Para desligar, apague "titulo". */
   novidadeLab8: {
     selo: "Novidade no catálogo",
-    titulo: "A Lab 8 chegou. E\u00a0chegou\u00a0forte.",
-    texto: "Inspirações dos perfumes mais desejados do mundo, em alta concentração. Presença que marca, rastro que fica.",
+    titulo: "Lab 8. O\u00a0rastro que\u00a0fica.",
+    texto: "Inspirações dos perfumes mais desejados do mundo, em alta concentração. Para ela e para ele.",
     botao: "Conhecer a Lab 8",
     busca: "Lab 8",
-    imagem: "img/cenas/lab8-chegou.webp",
-    produtos: ["lab8-al-zahabi", "lab8-effervescent-summer", "lab8-vanilla"]
+    imagem: "img/cenas/lab8-rastro.webp",
+    alt: "Frascos Solène, The Night, Código 8 e Blue Savana, da Lab 8",
+    produtos: ["lab8-solene", "lab8-the-night", "lab8-codigo-8", "lab8-blue-savana"]
   },
 
   /* Banner da linha árabe: segundo slide do topo. "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
@@ -91,18 +92,58 @@ const LOJA = {
     produtos: ["lab8-al-zahabi", "lab8-vanilla"]
   },
 
-  /* Banner "Novidade Fatal Black For Her": quarto slide do topo (depois do Natal), um só para os três produtos e sem preço.
-     O botão filtra o catálogo por "busca". Para desligar, apague "titulo". */
-  novidadeFatalBlack: {
-    selo: "Novidade",
-    titulo: "Fatal Black For\u00a0Her",
-    texto: "Flores brancas, rosa e um fundo doce de baunilha que não passa despercebido. Para mulheres memoráveis.",
-    botao: "Ver produtos",
-    busca: "Fatal Black",
-    imagem: "img/cenas/fatal-black-flores.webp",             // celular e tablet
-    imagemLarga: "img/cenas/fatal-black-flores-largo.webp",  // computador: ocupa o banner inteiro, atrás do texto
-    produtos: ["fatal-black-for-her-perfume", "body-cream-fatal-black-for-her", "fatal-black-for-her"]
-  },
+  /* Banners "Queridinhos da Wepink" (Bruno, 31/12/2026): para a cliente conhecer os mais vendidos. Nesta ordem, depois da Lab 8,
+     da linha árabe e do Natal. Aparecem SEMPRE, mesmo com o produto esgotado, e não mostram preço.
+     O selo ganha "Em breve" ou "Pronta entrega" conforme a planilha. O botão filtra o catálogo por "busca" ou, com "ficha", abre
+     direto a ficha daquele código. "classe" escolhe as cores (css/estilo.css). Para tirar um banner, apague o bloco dele. */
+  queridinhos: [
+    {
+      classe: "golden", selo: "Mais vendido", sobre: "Wepink · VF Golden",
+      titulo: "Seu momento de ouro, todo\u00a0dia.",
+      texto: "Pimenta rosa e mandarina na chegada, jasmim no coração e um final doce de praline.",
+      botao: "Conhecer o VF Golden", busca: "VF Golden",
+      imagem: "img/cenas/queridos-vf-golden.webp",
+      alt: "Body splash e perfume VF Golden, da Wepink, com mandarina, jasmim, peônia e praline",
+      produtos: ["vf-golden", "vf-golden-perfume"]
+    },
+    {
+      classe: "pink", selo: "Queridinho", sobre: "Wepink · Heaven Pink",
+      titulo: "O céu tem cheiro. E\u00a0é\u00a0cor-de-rosa.",
+      texto: "Frutas luminosas, um buquê de flores delicadas e o abraço cremoso da baunilha.",
+      botao: "Conhecer o Heaven Pink", busca: "Heaven Pink",
+      imagem: "img/cenas/queridos-heaven-pink.webp",
+      alt: "Body splash e body cream Heaven Pink, da Wepink, com peônia, rosa e jasmim",
+      produtos: ["heaven-pink", "body-cream-heaven-pink"]
+    },
+    {
+      classe: "fatal", selo: "Mais vendido", sobre: "Wepink · Fatal Black For Her",
+      titulo: "Impossível passar despercebida.",
+      texto: "Flores brancas, rosa e um fundo doce de baunilha. Para mulheres memoráveis.",
+      botao: "Conhecer o Fatal Black", busca: "Fatal Black",
+      imagem: "img/cenas/fatal-black-flores.webp",             // celular e tablet
+      imagemLarga: "img/cenas/fatal-black-flores-largo.webp",  // computador: ocupa o banner inteiro, atrás do texto
+      alt: "Perfume, body cream e body splash Fatal Black For Her, da Wepink, entre jasmins, rosas e favas de baunilha",
+      produtos: ["fatal-black-for-her-perfume", "body-cream-fatal-black-for-her", "fatal-black-for-her"]
+    },
+    {
+      classe: "obsessed", selo: "Mais vendido", sobre: "Wepink · Obsessed",
+      titulo: "Uma borrifada e vira obsessão.",
+      texto: "Cereja e laranja sanguínea, a nobreza da gardênia e a doçura do mel com caramelo.",
+      botao: "Conhecer o Obsessed", ficha: "obsessed",
+      imagem: "img/cenas/queridos-obsessed.webp",
+      alt: "Body splash Obsessed, da Wepink, com gardênia, laranja, baunilha e caramelo",
+      produtos: ["obsessed"]
+    },
+    {
+      classe: "lovely", selo: "Mais vendido", sobre: "Wepink · Obsessed Lovely",
+      titulo: "Amor à primeira borrifada.",
+      texto: "Frutas vermelhas, rosa e magnólia, com um fundo macio de baunilha.",
+      botao: "Conhecer o Obsessed Lovely", busca: "Obsessed Lovely",
+      imagem: "img/cenas/queridos-obsessed-lovely.webp",
+      alt: "Body splash e perfume Obsessed Lovely, da Wepink, com rosa, flores brancas e baunilha",
+      produtos: ["obsessed-lovely", "obsessed-lovely-perfume"]
+    }
+  ],
 
   /* Produtos com banner próprio no topo, por código e nesta ordem (vêm depois dos banners acima).
      Produto que não está aqui NÃO ganha banner, mesmo disponível ou em promoção. */

@@ -292,10 +292,6 @@
     const novos = PRODUTOS.filter((p) => ehLab8(p) && emEstoque(p));
     const naFoto = (nv.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
     const temNovidade = !!(nv.titulo && nv.imagem && novos.length);
-    /* Novidade Fatal Black For Her: um banner só para a linha */
-    const fb = LOJA.novidadeFatalBlack || {};
-    const daFatal = (fb.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
-    const temFatal = !!(fb.titulo && fb.imagem && daFatal.length);
     /* Trilogias das Deusas: um banner para as duas */
     const td = LOJA.novidadeTrilogias || {};
     const trilogias = (td.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
@@ -335,20 +331,23 @@
   ${foto}
 </a>`;
     });
-    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, linha árabe, Natal, Fatal Black For Her e depois os produtos. Cada bloco entra na frente do anterior. */
-    /* Slide "Novidade Fatal Black For Her": os três produtos juntos, sem preço; o botão filtra o catálogo pela linha. Some quando todos esgotarem */
-    if (temFatal) {
-      const situacao = daFatal.every((p) => p.emBreve) ? " · Em breve" : daFatal.some((p) => p.emBreve) ? "" : " · Pronta entrega";
-      slidesHtml.unshift(`<a class="dq-slide com-cena fatal" href="#catalogo" data-busca="${esc(fb.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc((fb.selo || "Novidade") + ": " + fb.titulo)}">
+    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, linha árabe, Natal, queridinhos da Wepink e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Queridinhos da Wepink: um banner por fragrância, sem preço, mesmo esgotada (Bruno, 31/12/2026) */
+    slidesHtml.unshift(...(LOJA.queridinhos || []).filter((q) => q.titulo && q.imagem).map((q) => {
+      const linha = (q.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
+      const vivos = linha.filter(emEstoque);
+      const situacao = !vivos.length ? "" : vivos.every((p) => p.emBreve) ? " · Em breve" : vivos.length === linha.length && !vivos.some((p) => p.emBreve) ? " · Pronta entrega" : "";
+      return `<a class="dq-slide com-cena querido ${esc(q.classe || "")}" href="#${esc(q.ficha || "catalogo")}"${q.busca ? ` data-busca="${esc(q.busca)}"` : ""} role="group" aria-roledescription="banner" aria-label="${esc(q.sobre + ": " + q.titulo)}">
   <span class="dq-texto">
-    <em class="dq-etiqueta">${esc(fb.selo || "Novidade")}${situacao}</em>
-    <strong>${esc(fb.titulo)}</strong>
-    ${fb.texto ? `<span class="dq-frase">${esc(fb.texto)}</span>` : ""}
-    <span class="dq-cta">${esc(fb.botao || "Ver produtos")}</span>
+    <em class="dq-etiqueta">${esc(q.selo || "Queridinho")}${situacao}</em>
+    <small>${esc(q.sobre || "")}</small>
+    <strong>${esc(q.titulo)}</strong>
+    ${q.texto ? `<span class="dq-frase">${esc(q.texto)}</span>` : ""}
+    <span class="dq-cta">${esc(q.botao || "Conhecer")}</span>
   </span>
-  <picture class="dq-palco cena">${fb.imagemLarga ? `<source media="(min-width: 900px)" srcset="${esc(fb.imagemLarga)}">` : ""}<img src="${esc(fb.imagem)}" alt="Perfume, body cream e body splash Fatal Black For Her, da Wepink, entre jasmins, rosas e favas de baunilha" decoding="async"></picture>
-</a>`);
-    }
+  <picture class="dq-palco cena">${q.imagemLarga ? `<source media="(min-width: 900px)" srcset="${esc(q.imagemLarga)}">` : ""}<img src="${esc(q.imagem)}" alt="${esc(q.alt || "")}" loading="lazy" decoding="async"></picture>
+</a>`;
+    }));
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
     if (temCampanha) {
       const maior = Math.max(0, ...promo.map(([p]) => pctDesc(p)));
@@ -393,7 +392,7 @@
     }
     /* Slide "Novidade Lab 8": os frascos mais famosos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
     if (temNovidade) {
-      const situacao = novos.every((p) => p.emBreve) ? " · Em breve" : novos.some((p) => p.emBreve) ? "" : " · Pronta entrega";
+      const situacao = novos.every((p) => p.emBreve) ? " · Em breve" : naFoto.length === (nv.produtos || []).length && naFoto.every((p) => emEstoque(p) && !p.emBreve) ? " · Pronta entrega" : "";   // só promete entrega quando todos os frascos da foto estão disponíveis
       slidesHtml.unshift(`<a class="dq-slide com-cena lab8" href="#catalogo" data-busca="${esc(nv.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc(nv.titulo)}">
   <span class="dq-texto">
     <em class="dq-etiqueta">${esc(nv.selo || "Novidade")}${situacao}</em>
@@ -401,7 +400,7 @@
     ${nv.texto ? `<span class="dq-frase">${esc(nv.texto)}</span>` : ""}
     <span class="dq-cta">${esc(nv.botao || "Ver a linha")}</span>
   </span>
-  <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="${esc("Frascos " + naFoto.map((p) => p.nome).join(", ") + ", da Lab 8")}" decoding="async"></span>
+  <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="${esc(nv.alt || "Frascos " + naFoto.map((p) => p.nome).join(", ") + ", da Lab 8")}" decoding="async"></span>
 </a>`);
     }
     /* Slide das Trilogias das Deusas: o primeiro de todos (Bruno, 31/12/2026) */
