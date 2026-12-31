@@ -331,15 +331,15 @@
   ${foto}
 </a>`;
     });
-    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, linha árabe, Natal, queridinhos da Wepink e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, Código 8, linha árabe, Natal, queridinhos da Wepink e depois os produtos. Cada bloco entra na frente do anterior. */
     /* Queridinhos da Wepink: um banner por fragrância, sem preço, mesmo esgotada (Bruno, 31/12/2026) */
-    slidesHtml.unshift(...(LOJA.queridinhos || []).filter((q) => q.titulo && q.imagem).map((q) => {
+    const slideQuerido = (q) => {
       const linha = (q.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
       const vivos = linha.filter(emEstoque);
       const situacao = !vivos.length ? "" : vivos.every((p) => p.emBreve) ? " · Em breve" : vivos.length === linha.length && !vivos.some((p) => p.emBreve) ? " · Pronta entrega" : "";
       return `<a class="dq-slide com-cena querido ${esc(q.classe || "")}" href="#${esc(q.ficha || "catalogo")}"${q.busca ? ` data-busca="${esc(q.busca)}"` : ""} role="group" aria-roledescription="banner" aria-label="${esc(q.sobre + ": " + q.titulo)}">
   <span class="dq-texto">
-    <em class="dq-etiqueta">${esc(q.selo || "Queridinho")}${situacao}</em>
+    <em class="dq-etiqueta">${q.soSituacao ? esc(situacao.replace(" · ", "")) : esc(q.selo || "Queridinho") + situacao}</em>
     <small>${esc(q.sobre || "")}</small>
     <strong>${esc(q.titulo)}</strong>
     ${q.texto ? `<span class="dq-frase">${esc(q.texto)}</span>` : ""}
@@ -347,7 +347,8 @@
   </span>
   <picture class="dq-palco cena">${q.imagemLarga ? `<source media="(min-width: 900px)" srcset="${esc(q.imagemLarga)}">` : ""}<img src="${esc(q.imagem)}" alt="${esc(q.alt || "")}" loading="lazy" decoding="async"></picture>
 </a>`;
-    }));
+    };
+    slidesHtml.unshift(...(LOJA.queridinhos || []).filter((q) => q.titulo && q.imagem).map(slideQuerido));
     /* Slide da campanha (Natal): só enquanto estiver no prazo; mostra o maior desconto real e as fotos das promoções */
     if (temCampanha) {
       const maior = Math.max(0, ...promo.map(([p]) => pctDesc(p)));
@@ -389,6 +390,12 @@
   </span>
   <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
 </div>`);
+    }
+    /* Código 8: chamada "Em breve", logo depois da Lab 8 (Bruno, 31/12/2026) */
+    const c8 = LOJA.emBreveCodigo8 || {};
+    const codigo8 = PRODUTOS.find((p) => p.id === c8.ficha);
+    if (c8.titulo && c8.imagem && codigo8 && emEstoque(codigo8)) {
+      slidesHtml.unshift(slideQuerido({ ...c8, soSituacao: true, texto: codigo8.emBreve ? c8.texto : c8.textoChegou }));
     }
     /* Slide "Novidade Lab 8": os frascos mais famosos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
     if (temNovidade) {
