@@ -158,6 +158,7 @@
       ["🔮 Descobrir meu perfume ideal", "quiz"],      // em destaque: abre o quiz em popup (js/quiz.js)
       ["Sobre a Lab 8", "lab8"],
       ["Sobre a Wepink", "wepink"],
+      ["Sobre a Aura Beauty", "aura"],
       ["Novidades", "novidades"],
       ["Curiosidades", "curiosidade"],
       ["Falar com a vendedora", "vendedora"]
@@ -473,7 +474,7 @@
         dizer(Object.assign({
           texto: "Aqui no " + LOJA.nome + " você encontra:",
           extra: '<ul class="deba-dicas"><li><b>Wepink:</b> marca brasileira de body splashes, colônias e cremes perfumados, famosa pelos frascos rosa.</li><li><b>Lab 8:</b> perfumaria brasileira com deo parfums de alta fixação, nas linhas Essencial, Niche e Árabe.</li><li><b>Aura Beauty:</b> a marca de beleza da Jade Picon, com body splashes, lotions e perfumes inspirados em deusas.</li></ul><p>Somos revenda independente: os produtos são originais, das próprias marcas.</p>',
-          opcoes: [["Sobre a Lab 8", "lab8"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
+          opcoes: [["Sobre a Lab 8", "lab8"], ["Sobre a Wepink", "wepink"], ["Sobre a Aura Beauty", "aura"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       lab8: function (m) {
@@ -484,7 +485,7 @@
           extra: '<ul class="deba-dicas"><li><b>Essencial:</b> a linha clássica, para todo dia e toda ocasião.</li><li><b>Niche:</b> perfumaria de nicho, mais marcante e diferente.</li><li><b>Árabe:</b> densos e quentes, com oud, baunilha e especiarias.</li></ul>' +
             (l.length ? "<p>No catálogo, com a inspiração de cada um:</p>" + cartoes(l, l.map(inspiracao)) +
               '<p class="deba-aviso">As outras marcas são citadas só como referência olfativa. Não há vínculo, equivalência ou associação com elas.</p>' : ""),
-          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
+          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Wepink", "wepink"], ["Sobre a Aura Beauty", "aura"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       wepink: function (m) {
@@ -494,7 +495,21 @@
           texto: "A Wepink é a marca brasileira da Virginia Fonseca, famosa pelos body splashes e pelas linhas que combinam entre si.",
           extra: '<ul class="deba-dicas"><li><b>Body splash:</b> leve, para o corpo todo e para reaplicar durante o dia.</li><li><b>Perfume (colônia):</b> a mesma fragrância, mais concentrada.</li><li><b>Body cream:</b> hidrata e ajuda o perfume a durar mais.</li></ul>' +
             (l.length ? "<p>Alguns do catálogo:</p>" + cartoes(l) : "") + '<p class="deba-aviso">Somos revenda independente: os produtos são originais, da própria marca.</p>',
-          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Lab 8", "lab8"], ["Voltar ao início", "inicio"]]
+          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Lab 8", "lab8"], ["Sobre a Aura Beauty", "aura"], ["Voltar ao início", "inicio"]]
+        }, m));
+      },
+      aura: function (m) {
+        var l = daMarca(/^aura/), esgotada = !l.length;
+        if (esgotada) l = ordenar(PRODUTOS.filter(function (p) { return /^aura/.test(limpo(p.marca)); }));
+        var chegando = l.some(function (p) { return p.emBreve; });   // "chegando" e "reservar" seguem a planilha
+        dizer(Object.assign({
+          anim: "borrifar",
+          texto: "A Aura Beauty é a marca de beleza da Jade Picon. Cada body splash é inspirado em uma deusa, e as fragrâncias foram feitas para combinar entre si.",
+          extra: '<ul class="deba-dicas"><li><b>Afrodite Garden:</b> abacaxi, flor de laranjeira e um fundo cremoso de baunilha.</li><li><b>Aurora Shine:</b> flores brancas, pera e maçã, com madeiras e baunilha.</li><li><b>Radiant Hera:</b> framboesa, amêndoa e pêssego, com caramelo.</li><li><b>Athena Glow:</b> mandarina, jasmim, leite e caramelo.</li><li><b>Diana Glam:</b> água de coco, banana, gardênia e baunilha.</li></ul>' +
+            (l.length ? "<p>" + (esgotada ? "Já passou por aqui:" : l.every(function (p) { return p.emBreve; }) ? ((LOJA.novidadeTrilogias || {}).chegada || "Em breve") + ":" : "No catálogo:") + "</p>" + cartoes(l) : "") +
+            (chegando || esgotada ? botaoWhats("Quero reservar", "Olá! Vi o catálogo e quero reservar um produto da Aura Beauty.") : "") +
+            '<p class="deba-aviso">Somos revenda independente: os produtos são originais, da própria marca.</p>',
+          opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Lab 8", "lab8"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
         }, m));
       },
       vendedora: function (m) {
@@ -543,6 +558,7 @@
       [/preco|valor|quanto|custa/, "precos"],
       [/lab ?8/, "lab8"],
       [/wepink|we pink|virginia/, "wepink"],
+      [/\baura\b|jade picon|deusa/, "aura"],
       [/dispon|estoque|tem o que|quais/, "disponiveis"],
       [/entrega|frete|pagamento|pagar|pix|cartao|parcel/, "pagamento"],
       [/durar|fixa|duracao/, "dicas"],
@@ -556,7 +572,7 @@
       [/escolh|indica|sugest|presente/, "escolher"],
       [/novidad|chegando|em breve|lancament|reserv/, "novidades"],
       [/curios|sabia/, "curiosidade"],
-      [/marca|aura|original/, "marcas"],
+      [/marca|original/, "marcas"],
       [/coloni|parfum|concentra|diferenca/, "concentracao"],
       [/piramide|notas de topo|topo e coracao/, "piramide"],
       [/familia/, "familias"],
@@ -576,7 +592,7 @@
           opcoes: VOLTAR
         });
       }
-      var FAQ = /preco|valor|quanto|custa|entrega|frete|pagamento|pagar|pix|cartao|parcel|o que e|diferenca|piramide|familia|curios|novidad|chegando|em breve|marca|lab ?8|wepink|we pink|virginia|original|vendedor|whats/;
+      var FAQ = /preco|valor|quanto|custa|entrega|frete|pagamento|pagar|pix|cartao|parcel|o que e|diferenca|piramide|familia|curios|novidad|chegando|em breve|marca|lab ?8|wepink|we pink|virginia|\baura\b|jade picon|deusa|original|vendedor|whats/;
       var pedido = entender(t);
       if (!FAQ.test(t) && !/como (fazer|usar|aplicar|fixar)/.test(t) && pedido.sinais >= 1) {
         pedido.voce = pergunta;
