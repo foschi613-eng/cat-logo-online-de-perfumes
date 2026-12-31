@@ -296,6 +296,10 @@
     const fb = LOJA.novidadeFatalBlack || {};
     const daFatal = (fb.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
     const temFatal = !!(fb.titulo && fb.imagem && daFatal.length);
+    /* Trilogias das Deusas: um banner para as duas */
+    const td = LOJA.novidadeTrilogias || {};
+    const trilogias = (td.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter((p) => p && emEstoque(p));
+    const temTrilogias = !!(td.titulo && td.imagem && trilogias.length);
     /* Campanha */
     const c = LOJA.campanha || {};
     const hoje = new Date(), fim = c.fim ? new Date(c.fim + "T23:59:59") : null;
@@ -331,7 +335,7 @@
   ${foto}
 </a>`;
     });
-    /* Ordem do topo (Bruno, 23/12/2026): Lab 8, linha árabe, Natal, Fatal Black For Her e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, linha árabe, Natal, Fatal Black For Her e depois os produtos. Cada bloco entra na frente do anterior. */
     /* Slide "Novidade Fatal Black For Her": os três produtos juntos, sem preço; o botão filtra o catálogo pela linha. Some quando todos esgotarem */
     if (temFatal) {
       const situacao = daFatal.every((p) => p.emBreve) ? " · Em breve" : daFatal.some((p) => p.emBreve) ? "" : " · Pronta entrega";
@@ -398,6 +402,19 @@
     <span class="dq-cta">${esc(nv.botao || "Ver a linha")}</span>
   </span>
   <span class="dq-palco cena"><img src="${esc(nv.imagem)}" alt="${esc("Frascos " + naFoto.map((p) => p.nome).join(", ") + ", da Lab 8")}" decoding="async"></span>
+</a>`);
+    }
+    /* Slide das Trilogias das Deusas: o primeiro de todos (Bruno, 31/12/2026) */
+    if (temTrilogias) {
+      const situacao = trilogias.every((p) => p.emBreve) ? td.chegada || "Em breve" : trilogias.some((p) => p.emBreve) ? td.selo || "Novidade" : "Pronta entrega";
+      slidesHtml.unshift(`<a class="dq-slide com-cena deusas" href="#catalogo" data-busca="${esc(td.busca || "")}" role="group" aria-roledescription="banner" aria-label="${esc(situacao + ": " + td.titulo)}">
+  <span class="dq-texto">
+    <em class="dq-etiqueta">${esc(situacao)}</em>
+    <strong>${esc(td.titulo)}</strong>
+    ${td.texto ? `<span class="dq-frase">${esc(td.texto)}</span>` : ""}
+    <span class="dq-cta">${esc(td.botao || "Ver produtos")}</span>
+  </span>
+  <span class="dq-palco cena"><img src="${esc(td.imagem)}" alt="Caixas da Trilogia das Deusas I e II, da Aura Beauty, com três body splashes cada" decoding="async"></span>
 </a>`);
     }
     dq.trilho.innerHTML = slidesHtml.join("");
@@ -510,7 +527,7 @@
   <div class="galeria-foto"><img src="${esc(foto2(p).img)}" alt="${esc(foto2(p).alt)}" decoding="async"></div>
 </div>
 <button class="galeria-seta ant" type="button" data-passo="-1" aria-label="Foto anterior" hidden>‹</button>
-<button class="galeria-seta prox" type="button" data-passo="1" aria-label="Ver a inspiração">›</button>`;
+<button class="galeria-seta prox" type="button" data-passo="1" aria-label="${esc(foto2(p).seta || "Ver a inspiração")}">›</button>`;
   function ligaGaleria() {
     const g = $("#galeria");
     if (!g) return;

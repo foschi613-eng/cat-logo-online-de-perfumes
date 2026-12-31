@@ -55,6 +55,20 @@ const LOJA = {
     produtos: ["vf", "antitranspirante-heaven-santal-fig"]  // os da foto; se todos esgotarem, voltam as fotos das promoções
   },
 
+  /* Banner das Trilogias das Deusas: PRIMEIRO slide do topo (Bruno, 31/12/2026), sem preço.
+     "chegada" aparece enquanto as duas estiverem "Em breve" na planilha; depois vira "Pronta entrega".
+     O botão filtra o catálogo por "busca". Some quando as duas esgotarem. Para desligar, apague "titulo". */
+  novidadeTrilogias: {
+    selo: "Novidade",
+    chegada: "Chegando em janeiro",
+    titulo: "Trilogia das Deusas I\u00a0e\u00a0II",
+    texto: "Seis minis de body splash da Aura Beauty, com 60 ml cada, para levar uma deusa diferente na bolsa todo dia.",
+    botao: "Conhecer as trilogias",
+    busca: "Trilogia",
+    imagem: "img/cenas/trilogias-deusas.webp",
+    produtos: ["aura-trilogia-deusas", "aura-trilogia-deusas-ii"]
+  },
+
   /* Banner "Novidade Lab 8": um só para a marca.
      O botão filtra o catálogo por "busca"; "produtos" são os frascos da foto. Para desligar, apague "titulo". */
   novidadeLab8: {
@@ -110,8 +124,11 @@ const LOJA = {
     "kit-vf-golden-splash-cream": "img/cenas/vf-golden.webp"
   },
 
-  /* Segunda foto da ficha (Lab 8): o mesmo frasco ao lado do perfume em que ele é inspirado. */
+  /* Segunda foto da ficha. Lab 8: o mesmo frasco ao lado do perfume em que ele é inspirado. Trilogias: qual é cada fragrância.
+     "seta" é o que o leitor de tela diz no botão que leva à segunda foto. */
   fotos2: {
+    "aura-trilogia-deusas": { img: "img/produtos/aura-trilogia-fragrancias.webp", seta: "Ver cada fragrância", alt: "Afrodite Garden: floral fresco. Aurora Shine: frutado gourmand. Radiant Hera: gourmand amendoado." },
+    "aura-trilogia-deusas-ii": { img: "img/produtos/aura-trilogia-ii-fragrancias.webp", seta: "Ver cada fragrância", alt: "Afrodite Garden: floral fresco. Athena Glow: floral gourmand. Diana Glam: floral aquático." },
     "lab8-al-zahabi": { img: "img/produtos/lab8-al-zahabi-inspiracao.webp", alt: "Inspirado em Jubilation 40, da Amouage" },
     "lab8-blue-savana": { img: "img/produtos/lab8-blue-savana-inspiracao.webp", alt: "Inspirado em Bleu de Chanel e Sauvage, da Dior" },
     "lab8-diamant": { img: "img/produtos/lab8-diamant-inspiracao.webp", alt: "Inspirado em Chloé Eau de Parfum" },
