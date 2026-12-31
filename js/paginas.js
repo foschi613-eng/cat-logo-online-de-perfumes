@@ -2,6 +2,7 @@
 const PAGINAS_PRODUTO = [
 "antitranspirante-heaven-santal-fig",
 "aura-trilogia-deusas",
+"aura-trilogia-deusas-ii",
 "body-cream-fatal-black-for-her",
 "body-cream-heaven-pink",
 "brave-element",
