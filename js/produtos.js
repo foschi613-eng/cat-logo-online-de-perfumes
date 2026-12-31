@@ -82,6 +82,20 @@ const LOJA = {
     produtos: ["lab8-solene", "lab8-the-night", "lab8-codigo-8", "lab8-blue-savana"]
   },
 
+  /* Banner "Em breve" do Código 8 (Bruno, 31/12/2026): arte e frase enviadas por ele. Vem logo depois da Lab 8 e abre a ficha.
+     "Em breve" sai da planilha: quando o perfume chegar, o selo vira "Pronta entrega" e "textoChegou" entra no lugar de "texto".
+     Some se esgotar. Para desligar, apague "titulo". */
+  emBreveCodigo8: {
+    classe: "codigo8", sobre: "Lab 8 · Código 8",
+    titulo: "Algumas fragrâncias não\u00a0se\u00a0esquecem.\nElas\u00a0te\u00a0marcam.",
+    texto: "Em breve...",
+    textoChegou: "Chegou.",
+    botao: "Conhecer o Código 8", ficha: "lab8-codigo-8",
+    imagem: "img/cenas/codigo-8-em-breve.webp",
+    alt: "Frasco preto com o número 8 em dourado, envolto em fumaça dourada",
+    produtos: ["lab8-codigo-8"]
+  },
+
   /* Banner da linha árabe: segundo slide do topo. "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.
      Para desligar, apague "titulo". */
   linhaArabe: {

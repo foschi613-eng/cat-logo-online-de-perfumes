@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=39");
+@import url("tema.css?v=40");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -435,6 +435,15 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .dq-slide.obsessed .dq-frase, .dq-slide.obsessed small { color: #ffd9c9; }
 .dq-slide.obsessed .dq-cta { background: #c8102e; }
 .dq-slide.querido:not(.fatal) .dq-palco.cena img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%); mask-image: linear-gradient(90deg, transparent 0, #000 12%); }
+/* Código 8: preto e dourado da arte enviada pelo Bruno */
+.dq-slide.codigo8 { background: #000; }
+.dq-slide.codigo8 .dq-etiqueta { color: #1a1206; background: #e0b65c; border-color: #e0b65c; }
+.dq-slide.codigo8 strong { color: #e9c678; white-space: pre-line; }
+.dq-slide.codigo8 small { color: #d8c8a4; }
+.dq-slide.codigo8 .dq-frase { color: #fff; font-style: normal; font-size: 1.7rem; }
+.dq-slide.codigo8 .dq-cta { color: #1a1206; background: linear-gradient(135deg, #f3d993, #c9983f); }
+@media (min-width: 560px) and (max-width: 899px) { .dq-slide.querido.codigo8 strong { font-size: clamp(1.6rem, 4.6vw, 2.5rem); } }
+@media (min-width: 900px) { .dq-slide.querido.codigo8:not(.fatal) strong { font-size: clamp(1.9rem, 3.3vw, 3.7rem); } .dq-slide.querido.codigo8 .dq-frase { font-size: 2.1rem; } }
 /* linha árabe: berinjela e dourado dos rótulos, grafismo de estrelas de oito pontas */
 .dq-slide.arabe { color: #fff; background: linear-gradient(100deg, rgba(42, 14, 48, .94) 0%, rgba(58, 20, 64, .86) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23d9b36a'%3E%3Cpath d='M80.0 40.0L68.3 51.7L68.3 68.3L51.7 68.3L40.0 80.0L28.3 68.3L11.7 68.3L11.7 51.7L0.0 40.0L11.7 28.3L11.7 11.7L28.3 11.7L40.0 0.0L51.7 11.7L68.3 11.7L68.3 28.3zM65.0 40.0L57.7 47.3L57.7 57.7L47.3 57.7L40.0 65.0L32.7 57.7L22.3 57.7L22.3 47.3L15.0 40.0L22.3 32.7L22.3 22.3L32.7 22.3L40.0 15.0L47.3 22.3L57.7 22.3L57.7 32.7z' stroke-width='1.4'/%3E%3C/svg%3E") 0 0 / 80px, #2a0e30; }
 .dq-slide.arabe .dq-etiqueta { color: #2a0e30; background: var(--ouro-brilho); border-color: var(--ouro-brilho); }
