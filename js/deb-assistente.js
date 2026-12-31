@@ -501,13 +501,12 @@
       aura: function (m) {
         var l = daMarca(/^aura/), esgotada = !l.length;
         if (esgotada) l = ordenar(PRODUTOS.filter(function (p) { return /^aura/.test(limpo(p.marca)); }));
-        var chegando = new Date() < new Date(2027, 1, 1);   // aviso "chegam em janeiro" some sozinho em 01/02/2027
+        var chegando = l.some(function (p) { return p.emBreve; });   // "chegando" e "reservar" seguem a planilha
         dizer(Object.assign({
           anim: "borrifar",
           texto: "A Aura Beauty é a marca de beleza da Jade Picon. Cada body splash é inspirado em uma deusa, e as fragrâncias foram feitas para combinar entre si.",
-          extra: '<ul class="deba-dicas"><li><b>Afrodite Garden:</b> abacaxi, flor de laranjeira e um fundo cremoso de baunilha.</li><li><b>Aurora Shine:</b> flores brancas, pera e maçã, com madeiras e baunilha.</li><li><b>Radiant Hera:</b> framboesa, amêndoa e pêssego, com caramelo.</li><li><b>Athena Glow:</b> mandarina, jasmim, leite e caramelo.</li></ul>' +
-            (chegando ? "<p><b>Chegando em janeiro:</b> as Trilogias das Deusas I e II, cada uma com 3 body splashes de 60 ml.</p>" : "") +
-            (l.length ? "<p>" + (esgotada ? "Já passou por aqui:" : "No catálogo:") + "</p>" + cartoes(l) : "") +
+          extra: '<ul class="deba-dicas"><li><b>Afrodite Garden:</b> abacaxi, flor de laranjeira e um fundo cremoso de baunilha.</li><li><b>Aurora Shine:</b> flores brancas, pera e maçã, com madeiras e baunilha.</li><li><b>Radiant Hera:</b> framboesa, amêndoa e pêssego, com caramelo.</li><li><b>Athena Glow:</b> mandarina, jasmim, leite e caramelo.</li><li><b>Diana Glam:</b> água de coco, banana, gardênia e baunilha.</li></ul>' +
+            (l.length ? "<p>" + (esgotada ? "Já passou por aqui:" : l.every(function (p) { return p.emBreve; }) ? ((LOJA.novidadeTrilogias || {}).chegada || "Em breve") + ":" : "No catálogo:") + "</p>" + cartoes(l) : "") +
             (chegando || esgotada ? botaoWhats("Quero reservar", "Olá! Vi o catálogo e quero reservar um produto da Aura Beauty.") : "") +
             '<p class="deba-aviso">Somos revenda independente: os produtos são originais, da própria marca.</p>',
           opcoes: [["🔮 Descobrir meu perfume ideal", "quiz"], ["Sobre a Lab 8", "lab8"], ["Sobre a Wepink", "wepink"], ["Voltar ao início", "inicio"]]
