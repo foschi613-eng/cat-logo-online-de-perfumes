@@ -1,6 +1,6 @@
 /* As cores e fontes ficam em tema.css. O @import garante o tema mesmo se o navegador
    tiver guardado uma versão antiga do index.html (que não chamava o tema.css). */
-@import url("tema.css?v=38");
+@import url("tema.css?v=39");
 
 :root {
   color-scheme: only light;       /* sempre claro: impede o navegador de escurecer a página no modo escuro */
@@ -513,7 +513,7 @@ section.breve[hidden], .grade[hidden] { display: none; }
 .desconto { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #b8323f; color: #fff; font-size: 0.72em; font-weight: 600; vertical-align: middle; }
 
 /* ---------- Avaliações das clientes (js/avaliacoes.js) ---------- */
-.avaliacoes { max-width: 1240px; margin: 0 auto; padding: 44px clamp(16px, 4vw, 40px) 56px; }
+.avaliacoes { max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px) 20px; }
 .avaliacoes[hidden] { display: none; }
 .avaliacoes h2 { font-family: var(--serifa); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.05; }
 .av-resumo, .av-media { margin-top: 6px; color: var(--tinta-suave); }
