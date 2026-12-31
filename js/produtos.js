@@ -32,7 +32,7 @@ const LOJA = {
   maisVendidos: [
     // Lab 8
     "lab8-effervescent-summer", "lab8-codigo-8", "lab8-diamant", "lab8-dolce-blue", "lab8-blue-savana", "lab8-enigma-perfeito",
-    "lab8-la-vita", "lab8-the-night", "lab8-windstorm", "lab8-al-zahabi", "lab8-vanilla", "lab8-solene",
+    "lab8-la-vita", "lab8-the-night", "lab8-cherry-intense", "lab8-windstorm", "lab8-al-zahabi", "lab8-vanilla", "lab8-solene",
     // Body splashes Wepink
     "vf-golden", "obsessed-lovely", "fatal-black-for-her", "obsessed", "heaven-v", "heaven-blue", "celebrate-life",
     "liberte", "heaven", "perfect-pear", "wonderful", "eternal-sucre", "brave-element", "lauv-green", "vf-aqua", "vf",
@@ -94,6 +94,19 @@ const LOJA = {
     imagem: "img/cenas/codigo-8-em-breve.webp",
     alt: "Frasco preto com o número 8 em dourado, envolto em fumaça dourada",
     produtos: ["lab8-codigo-8"]
+  },
+
+  /* Banner "Em breve" do Cherry Intense, linha Fluy da Lab 8 (Bruno, 31/12/2026): mesmo modelo do Código 8 e logo depois dele.
+     Foto oficial da Lab 8. Para desligar, apague "titulo". */
+  emBreveCherry: {
+    classe: "codigo8 cherry", sobre: "Lab 8 · Cherry Intense",
+    titulo: "Doce como cereja.\nIrresistível como\u00a0você.",
+    texto: "Em breve...",
+    textoChegou: "Chegou.",
+    botao: "Conhecer o Cherry", ficha: "lab8-cherry-intense",
+    imagem: "img/cenas/cherry-em-breve.webp",
+    alt: "Frasco do Cherry Intense entre cerejas, envolto em fumaça vermelha",
+    produtos: ["lab8-cherry-intense"]
   },
 
   /* Banner da linha árabe: segundo slide do topo. "Em breve" ou "Pronta entrega" sai da situação dos produtos na planilha.

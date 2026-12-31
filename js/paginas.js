@@ -20,6 +20,7 @@ const PAGINAS_PRODUTO = [
 "kit-vf-golden-splash-cream",
 "lab8-al-zahabi",
 "lab8-blue-savana",
+"lab8-cherry-intense",
 "lab8-codigo-8",
 "lab8-diamant",
 "lab8-dolce-blue",

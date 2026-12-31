@@ -331,7 +331,7 @@
   ${foto}
 </a>`;
     });
-    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, Código 8, linha árabe, Natal, queridinhos da Wepink e depois os produtos. Cada bloco entra na frente do anterior. */
+    /* Ordem do topo (Bruno, 23 e 31/12/2026): Trilogias das Deusas, Lab 8, Código 8, Cherry, linha árabe, Natal, queridinhos da Wepink e depois os produtos. Cada bloco entra na frente do anterior. */
     /* Queridinhos da Wepink: um banner por fragrância, sem preço, mesmo esgotada (Bruno, 31/12/2026) */
     const slideQuerido = (q) => {
       const linha = (q.produtos || []).map((id) => PRODUTOS.find((p) => p.id === id)).filter(Boolean);
@@ -391,12 +391,11 @@
   <span class="dq-palco cena"><img src="${esc(a.imagem)}" alt="${esc("Frascos " + daLinha.map((p) => p.nome).join(" e ") + " entre arcos, lanternas e grafismos árabes")}" decoding="async"></span>
 </div>`);
     }
-    /* Código 8: chamada "Em breve", logo depois da Lab 8 (Bruno, 31/12/2026) */
-    const c8 = LOJA.emBreveCodigo8 || {};
-    const codigo8 = PRODUTOS.find((p) => p.id === c8.ficha);
-    if (c8.titulo && c8.imagem && codigo8 && emEstoque(codigo8)) {
-      slidesHtml.unshift(slideQuerido({ ...c8, soSituacao: true, texto: codigo8.emBreve ? c8.texto : c8.textoChegou }));
-    }
+    /* Código 8 e Cherry: chamadas "Em breve", nesta ordem, logo depois da Lab 8 (Bruno, 31/12/2026) */
+    slidesHtml.unshift(...[LOJA.emBreveCodigo8, LOJA.emBreveCherry].flatMap((b) => {
+      const p = b && PRODUTOS.find((x) => x.id === b.ficha);
+      return b && b.titulo && b.imagem && p && emEstoque(p) ? [slideQuerido({ ...b, soSituacao: true, texto: p.emBreve ? b.texto : b.textoChegou })] : [];
+    }));
     /* Slide "Novidade Lab 8": os frascos mais famosos; o botão filtra o catálogo pela marca. Some quando nenhum estiver disponível ou chegando */
     if (temNovidade) {
       const situacao = novos.every((p) => p.emBreve) ? " · Em breve" : naFoto.length === (nv.produtos || []).length && naFoto.every((p) => emEstoque(p) && !p.emBreve) ? " · Pronta entrega" : "";   // só promete entrega quando todos os frascos da foto estão disponíveis
