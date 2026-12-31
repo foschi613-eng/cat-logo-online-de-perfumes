@@ -31,8 +31,8 @@ const LOJA = {
      Esgotados continuam depois dos disponíveis, e "Em breve" continua na seção do fim. */
   maisVendidos: [
     // Lab 8
-    "lab8-effervescent-summer", "lab8-diamant", "lab8-dolce-blue", "lab8-blue-savana", "lab8-enigma-perfeito",
-    "lab8-la-vita", "lab8-windstorm", "lab8-al-zahabi", "lab8-vanilla", "lab8-solene",
+    "lab8-effervescent-summer", "lab8-codigo-8", "lab8-diamant", "lab8-dolce-blue", "lab8-blue-savana", "lab8-enigma-perfeito",
+    "lab8-la-vita", "lab8-the-night", "lab8-windstorm", "lab8-al-zahabi", "lab8-vanilla", "lab8-solene",
     // Body splashes Wepink
     "vf-golden", "obsessed-lovely", "fatal-black-for-her", "obsessed", "heaven-v", "heaven-blue", "celebrate-life",
     "liberte", "heaven", "perfect-pear", "wonderful", "eternal-sucre", "brave-element", "lauv-green", "vf-aqua", "vf",
@@ -74,7 +74,7 @@ const LOJA = {
   novidadeLab8: {
     selo: "Novidade no catálogo",
     titulo: "Lab 8. O\u00a0rastro que\u00a0fica.",
-    texto: "Inspirações dos perfumes mais desejados do mundo, em alta concentração. Para ela e para ele.",
+    texto: "Inspirações dos perfumes mais desejados do mundo, em alta concentração. E muitas outras novidades...",
     botao: "Conhecer a Lab 8",
     busca: "Lab 8",
     imagem: "img/cenas/lab8-rastro.webp",
