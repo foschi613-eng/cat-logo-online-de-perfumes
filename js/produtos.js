@@ -97,15 +97,15 @@ const LOJA = {
   },
 
   /* Banner "Em breve" do Cherry Intense, linha Fluy da Lab 8 (Bruno, 31/12/2026): mesmo modelo do Código 8 e logo depois dele.
-     Foto oficial da Lab 8. Para desligar, apague "titulo". */
+     Foto oficial da Lab 8 com os ingredientes das notas embaixo, junto das cerejas (Bruno, 31/12/2026). Para desligar, apague "titulo". */
   emBreveCherry: {
     classe: "codigo8 cherry", sobre: "Lab 8 · Cherry Intense",
     titulo: "Doce como cereja.\nIrresistível como\u00a0você.",
     texto: "Em breve...",
     textoChegou: "Chegou.",
     botao: "Conhecer o Cherry", ficha: "lab8-cherry-intense",
-    imagem: "img/cenas/cherry-em-breve.webp",
-    alt: "Frasco do Cherry Intense entre cerejas, envolto em fumaça vermelha",
+    imagem: "img/cenas/cherry-ingredientes.webp",
+    alt: "Frasco do Cherry Intense com cerejas, melancia, maçã, limão, jasmim, baunilha, âmbar e cedro",
     produtos: ["lab8-cherry-intense"]
   },
 
